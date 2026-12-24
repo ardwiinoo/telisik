@@ -96,6 +96,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "phishing-quiz": dynamic(() => import("./phishing-quiz/phishing-quiz").then((m) => m.PhishingQuiz)),
   "online-shop-checklist": dynamic(() => import("./online-shop-checklist/online-shop-checklist").then((m) => m.OnlineShopChecklist)),
   "pdf-metadata": dynamic(() => import("./pdf-metadata/pdf-metadata").then((m) => m.PdfMetadata)),
+  "office-metadata": dynamic(() => import("./office-metadata/office-metadata").then((m) => m.OfficeMetadata)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
