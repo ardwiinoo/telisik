@@ -19,4 +19,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "url-scanner": dynamic(() => import("./url-scanner/url-scanner").then((m) => m.UrlScanner)),
   "file-hash-checker": dynamic(() => import("./file-hash-checker/file-hash-checker").then((m) => m.FileHashChecker)),
   "short-link-expander": dynamic(() => import("./short-link-expander/short-link-expander").then((m) => m.ShortLinkExpander)),
+  "security-headers": dynamic(() => import("./security-headers/security-headers").then((m) => m.SecurityHeaders)),
 };
