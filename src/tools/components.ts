@@ -30,4 +30,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "base64": dynamic(() => import("./base64/base64").then((m) => m.Base64)),
   "base32": dynamic(() => import("./base32/base32").then((m) => m.Base32)),
   "hex-binary": dynamic(() => import("./hex-binary/hex-binary").then((m) => m.HexBinary)),
+  "url-encoder": dynamic(() => import("./url-encoder/url-encoder").then((m) => m.UrlEncoder)),
 };
