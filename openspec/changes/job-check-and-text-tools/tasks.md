@@ -8,8 +8,8 @@
 
 ## 2. Job Offer Checker
 
-- [ ] 2.1 Text rules for payment, salary and chat apps; verify tests with honest and fake offers in Indonesian and English, including denied payments
-- [ ] 2.2 Email, link and domain age checks; verify tests for each sign and for failed lookups
+- [x] 2.1 Text rules for payment, salary and chat apps; verify tests with honest and fake offers in Indonesian and English, including denied payments
+- [x] 2.2 Email, link and domain age checks; verify tests for each sign and for failed lookups
 - [ ] 2.3 Page with risk, reasons, manual checks and export; verify in a browser that only domain names are sent
 
 ## 3. Text tools (one commit each)

@@ -23,4 +23,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "tech-detector": dynamic(() => import("./tech-detector/tech-detector").then((m) => m.TechDetector)),
   "web-archive": dynamic(() => import("./web-archive/web-archive").then((m) => m.WebArchive)),
   "lookalike-characters": dynamic(() => import("./lookalike-characters/lookalike-characters").then((m) => m.LookalikeCharacters)),
+  "job-offer-checker": dynamic(() => import("./job-offer-checker/job-offer-checker").then((m) => m.JobOfferChecker)),
 };
