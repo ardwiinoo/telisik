@@ -86,6 +86,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "bcrypt", name: "Bcrypt", summary: "Hash a password, or check one against a hash.", category: "Encoding", alsoKnownAs: "hash kata sandi", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "aes-encryption", name: "AES Encryption", summary: "Encrypt text with a password, or decrypt it.", category: "Encoding", alsoKnownAs: "enkripsi dekripsi teks rahasia", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "reverse-dns", name: "Reverse DNS", summary: "Find the name that belongs to an IP address.", category: "Domain", alsoKnownAs: "ptr nama host dari ip", accepts: ["ip"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "mx-lookup", name: "MX Lookup", summary: "See which servers receive the email of a domain.", category: "Domain", alsoKnownAs: "cek server email surat", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
