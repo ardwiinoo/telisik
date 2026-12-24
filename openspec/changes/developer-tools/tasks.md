@@ -17,7 +17,7 @@
 - [x] 2.8 UUID Generator; verify tests for versions 4 and 7 and for reading the time
 - [x] 2.9 Timestamp Converter; verify tests for units, time zones and impossible dates
 - [x] 2.10 Cron Explainer; verify tests for descriptions and next runs, including impossible schedules
-- [ ] 2.11 User-Agent Parser; verify tests with real user agents
+- [x] 2.11 User-Agent Parser; verify tests with real user agents
 - [ ] 2.12 Chmod Calculator; verify tests in every notation
 
 ## 3. Passwords and secrets

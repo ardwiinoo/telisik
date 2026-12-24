@@ -47,4 +47,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "uuid-generator": dynamic(() => import("./uuid-generator/uuid-generator").then((m) => m.UuidGenerator)),
   "timestamp-converter": dynamic(() => import("./timestamp-converter/timestamp-converter").then((m) => m.TimestampConverter)),
   "cron-explainer": dynamic(() => import("./cron-explainer/cron-explainer").then((m) => m.CronExplainer)),
+  "user-agent-parser": dynamic(() => import("./user-agent-parser/user-agent-parser").then((m) => m.UserAgentParser)),
 };
