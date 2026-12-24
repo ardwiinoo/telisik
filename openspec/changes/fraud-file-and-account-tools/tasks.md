@@ -27,7 +27,7 @@
 
 ## 4. Accounts (one commit each)
 
-- [ ] 4.1 Passphrase Generator; verify tests for list sizes and even draws
+- [x] 4.1 Passphrase Generator; verify tests for list sizes and even draws
 - [ ] 4.2 Password Strength; verify tests for common, Indonesian and strong passwords
 - [ ] 4.3 TOTP Codes; verify the test values of RFC 6238
 
