@@ -88,3 +88,14 @@ The system SHALL make links, domains, IP addresses and email addresses in a text
 #### Scenario: Link in a sentence
 - **WHEN** the input is `Open https://evil.example.com/a.php now.`
 - **THEN** the result is `Open hxxps://evil[.]example[.]com/a.php now.`
+
+### Requirement: Punycode Converter
+The system SHALL convert international domain names to their ASCII form and back in the browser, using the same rules as browsers, for one or several names.
+
+#### Scenario: Both directions
+- **WHEN** a user enters `münchen.de` or `xn--mnchen-3ya.de`
+- **THEN** the page shows the other form
+
+#### Scenario: Damaged name
+- **WHEN** a part starts with `xn--` but cannot be decoded
+- **THEN** the page says which name is damaged
