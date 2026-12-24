@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { FavouriteButton } from "@/components/favourite-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useFavourites } from "@/lib/favourites";
 import { plural } from "@/lib/format";
-import { CATEGORIES, toolHref, type ToolMeta } from "@/tools/registry";
+import { CATEGORIES, findTool, toolHref, type ToolMeta } from "@/tools/registry";
 import { searchTools } from "@/tools/search";
 
 /** The whole catalog, narrowed down by words and category. */
@@ -13,6 +15,9 @@ export function ToolList() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const tools = searchTools(query, category);
+  // Names of tools that no longer exist are skipped.
+  const favourites = useFavourites().flatMap((slug) => findTool(slug) ?? []);
+  const isNarrowed = query.trim() !== "" || category !== "";
 
   return (
     <>
@@ -54,15 +59,9 @@ export function ToolList() {
 
       {tools.length > 0 ? (
         <div className="divide-y border-y">
+          {!isNarrowed && favourites.length > 0 && <ToolGroup name="Favourites" tools={favourites} />}
           {CATEGORIES.filter((name) => tools.some((tool) => tool.category === name)).map((name) => (
-            <section key={name} className="py-3 sm:grid sm:grid-cols-[8rem_1fr]">
-              <h3 className="mb-1 font-mono text-sm leading-6 text-muted-foreground">{name}</h3>
-              <ul className="space-y-1.5">
-                {tools.filter((tool) => tool.category === name).map((tool) => (
-                  <ToolRow key={tool.slug} tool={tool} />
-                ))}
-              </ul>
-            </section>
+            <ToolGroup key={name} name={name} tools={tools.filter((tool) => tool.category === name)} />
           ))}
         </div>
       ) : (
@@ -81,18 +80,34 @@ export function ToolList() {
   );
 }
 
+function ToolGroup({ name, tools }: { name: string; tools: ToolMeta[] }) {
+  return (
+    <section className="py-3 sm:grid sm:grid-cols-[8rem_1fr]">
+      <h3 className="mb-1 font-mono text-sm leading-7 text-muted-foreground">{name}</h3>
+      <ul className="space-y-0.5">
+        {tools.map((tool) => (
+          <ToolRow key={tool.slug} tool={tool} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function ToolRow({ tool }: { tool: ToolMeta }) {
   return (
-    <li className="text-sm leading-6 sm:grid sm:grid-cols-[12rem_1fr_auto] sm:gap-x-4">
-      {tool.available ? (
-        <Link href={toolHref(tool.slug)} className="font-medium text-primary underline-offset-4 hover:underline">
-          {tool.name}
-        </Link>
-      ) : (
-        <span className="font-medium">{tool.name}</span>
-      )}
-      <p className="text-muted-foreground">{tool.summary}</p>
-      {!tool.available && <span className="text-xs leading-6 text-muted-foreground">Not available yet</span>}
+    <li className="flex items-start gap-x-2 text-sm leading-7">
+      <div className="min-w-0 flex-1 sm:grid sm:grid-cols-[12rem_1fr_auto] sm:gap-x-4">
+        {tool.available ? (
+          <Link href={toolHref(tool.slug)} className="font-medium text-primary underline-offset-4 hover:underline">
+            {tool.name}
+          </Link>
+        ) : (
+          <span className="font-medium">{tool.name}</span>
+        )}
+        <p className="text-muted-foreground">{tool.summary}</p>
+        {!tool.available && <span className="text-xs leading-6 text-muted-foreground">Not available yet</span>}
+      </div>
+      {tool.available && <FavouriteButton slug={tool.slug} name={tool.name} compact />}
     </li>
   );
 }

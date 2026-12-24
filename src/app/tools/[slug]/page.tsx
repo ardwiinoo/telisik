@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { FavouriteButton } from "@/components/favourite-button";
 import { NotConfigured } from "@/components/not-configured";
 import { TOOL_COMPONENTS } from "@/tools/components";
 import { findTool, processingNote, TOOLS } from "@/tools/registry";
@@ -23,7 +24,10 @@ export default async function ToolPage({ params }: Props) {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold tracking-tight">{tool.name}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <h1 className="text-2xl font-semibold tracking-tight">{tool.name}</h1>
+        <FavouriteButton slug={tool.slug} name={tool.name} />
+      </div>
       <p className="mt-1">{tool.summary}</p>
       <p className="mt-1 mb-6 text-sm text-muted-foreground">{processingNote(tool)}</p>
       {tool.needsKey && <NotConfigured slug={tool.slug} service={tool.service} />}
