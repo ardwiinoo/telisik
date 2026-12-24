@@ -21,7 +21,7 @@
 - [x] 3.4 File Type Checker; verify tests for signatures and misleading names
 - [x] 3.5 Image Redactor; verify in a browser that covered pixels are gone and that the keyboard works
 - [x] 3.6 Image Compare; verify tests for equal, scaled and different pixels
-- [ ] 3.7 Error Level Analysis; verify that an edited area stands out in a made-up image
+- [x] 3.7 Error Level Analysis; verify that an edited area stands out in a made-up image
 - [ ] 3.8 Video Frames; verify size and moment of a saved frame in a browser
 - [ ] 3.9 Text from Image; verify Indonesian and English text in a browser with requests only to the site
 
