@@ -16,7 +16,7 @@ const answerSchema = z.object({
 });
 
 type Failure = "timeout" | "rate_limited" | "error";
-type Outcome = { records: DnsRecord[]; missing: boolean } | { failure: Failure };
+export type DnsOutcome = { records: DnsRecord[]; missing: boolean } | { failure: Failure };
 
 /** TXT data arrives as one or more quoted strings that together form one value. */
 export function decodeTxt(data: string): string {
@@ -25,12 +25,13 @@ export function decodeTxt(data: string): string {
   return parts.map(([, part]) => part.replace(/\\(["\\])/g, "$1")).join("");
 }
 
-async function query(
+/** Asks for one type of record. Never throws, so one failure does not hide the other answers. */
+export async function queryDns(
   domain: string,
   type: RecordType,
-  fetcher: typeof fetch,
   signal: AbortSignal,
-): Promise<Outcome> {
+  fetcher: typeof fetch = fetch,
+): Promise<DnsOutcome> {
   try {
     const response = await fetcher(`${ENDPOINT}?name=${encodeURIComponent(domain)}&type=${type}`, {
       headers: { accept: "application/dns-json" },
@@ -63,7 +64,7 @@ export async function lookupDns(
 ): Promise<DnsResult> {
   const signal = AbortSignal.timeout(timeoutMs);
   const outcomes = await Promise.all(
-    RECORD_TYPES.map((type) => query(domain, type, fetcher, signal)),
+    RECORD_TYPES.map((type) => queryDns(domain, type, signal, fetcher)),
   );
 
   const failures = outcomes.flatMap((o) => ("failure" in o ? [o.failure] : []));

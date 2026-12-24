@@ -13,4 +13,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "lost-phone-guide": dynamic(() => import("./lost-phone-guide/lost-phone-guide").then((m) => m.LostPhoneGuide)),
   "whois": dynamic(() => import("./whois/whois").then((m) => m.Whois)),
   "subdomain-finder": dynamic(() => import("./subdomain-finder/subdomain-finder").then((m) => m.SubdomainFinder)),
+  "email-auth-checker": dynamic(() => import("./email-auth-checker/email-auth-checker").then((m) => m.EmailAuthChecker)),
 };
