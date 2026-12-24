@@ -74,6 +74,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "up-or-down": dynamic(() => import("./up-or-down/up-or-down").then((m) => m.UpOrDown)),
   "response-time": dynamic(() => import("./response-time/response-time").then((m) => m.ResponseTime)),
   "http-headers": dynamic(() => import("./http-headers/http-headers").then((m) => m.HttpHeaders)),
+  "redirect-checker": dynamic(() => import("./redirect-checker/redirect-checker").then((m) => m.RedirectChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */

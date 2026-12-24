@@ -11,7 +11,7 @@
 - [x] 2.1 Up or Down; verify tests for up, refused, error, down and unknown
 - [x] 2.2 Response Time; verify tests for the median and the rating
 - [x] 2.3 HTTP Headers; verify tests for known, unknown and repeated headers
-- [ ] 2.4 Redirect Checker; verify tests for loops, temporary steps and the four forms of a home page
+- [x] 2.4 Redirect Checker; verify tests for loops, temporary steps and the four forms of a home page
 - [ ] 2.5 SSL Checker; verify against valid, expired, self-signed, wrong-name and incomplete certificates
 - [ ] 2.6 Robots.txt Checker; verify tests for groups, longest match and wildcards
 - [ ] 2.7 Sitemap Checker; verify tests for lists, indexes, gzip and mistakes

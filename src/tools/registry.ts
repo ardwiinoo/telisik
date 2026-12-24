@@ -105,6 +105,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "up-or-down", name: "Up or Down", summary: "Find out whether a website is down for everyone or just for you.", category: "Website", alsoKnownAs: "cek web down mati error tidak bisa dibuka uptime", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
   { slug: "response-time", name: "Response Time", summary: "Measure how fast a website answers.", category: "Website", alsoKnownAs: "waktu respons kecepatan web lambat ttfb", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
   { slug: "http-headers", name: "HTTP Headers", summary: "Read the headers a website sends, with explanations.", category: "Website", alsoKnownAs: "lihat header http respons", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "redirect-checker", name: "Redirect Checker", summary: "Follow the redirects of a page and find mistakes in them.", category: "Website", alsoKnownAs: "rantai pengalihan redirect chain 301 302 www", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
