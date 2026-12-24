@@ -1,0 +1,116 @@
+/* The one place where gradients are allowed. See openspec: verdicts. */
+
+@property --aura {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: oklch(0.55 0.04 250);
+}
+
+.aura {
+  --aura: oklch(0.55 0.04 250);
+  --aura-ink: oklch(0.82 0.03 250);
+  position: relative;
+  isolation: isolate;
+  transition: --aura 800ms ease-out;
+}
+.aura[data-level="safe"] {
+  --aura: oklch(0.62 0.13 162);
+  --aura-ink: oklch(0.82 0.13 162);
+}
+.aura[data-level="caution"] {
+  --aura: oklch(0.72 0.14 85);
+  --aura-ink: oklch(0.86 0.13 88);
+}
+.aura[data-level="danger"] {
+  --aura: oklch(0.52 0.19 24);
+  --aura-ink: oklch(0.78 0.13 24);
+}
+.aura[data-level="failed"] {
+  --aura: oklch(0.42 0 0);
+  --aura-ink: oklch(0.82 0 0);
+}
+/* The colour comes in from neutral. */
+@starting-style {
+  .aura {
+    --aura: oklch(0.55 0.04 250);
+  }
+}
+
+/* As wide as the page allows on a phone, so it never makes the page scroll sideways. */
+.aura-light {
+  position: absolute;
+  inset: -2.5rem -1rem;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 28% 45%, color-mix(in oklab, var(--aura) 48%, transparent), transparent),
+    radial-gradient(closest-side at 74% 55%, color-mix(in oklab, var(--aura) 34%, transparent), transparent),
+    radial-gradient(closest-side at 50% 50%, color-mix(in oklab, var(--aura) 30%, transparent), transparent);
+}
+@media (min-width: 40rem) {
+  .aura-light {
+    inset: -4rem -5rem;
+  }
+}
+/* Grain hides the steps between dark colours. One small tile, drawn once. */
+.aura-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+}
+
+.aura-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--aura) 65%, var(--border));
+  border-radius: var(--radius-xl);
+  background: var(--popover);
+}
+.aura[data-level="failed"] .aura-card {
+  border-style: dashed;
+  border-color: oklch(0.6 0 0);
+}
+.aura-ink {
+  color: var(--aura-ink);
+}
+
+/* One pass of light when the result arrives. */
+.aura:not([data-loading])[data-level] .aura-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in oklab, var(--aura) 22%, transparent) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: aura-sweep 900ms ease-out 1 both;
+}
+.aura[data-level="failed"] .aura-card::after {
+  display: none;
+}
+.aura[data-loading] .aura-light {
+  animation: aura-pulse 2.8s ease-in-out infinite;
+}
+@keyframes aura-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes aura-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura,
+  .aura-light {
+    transition: none;
+    animation: none !important;
+  }
+  .aura .aura-card::after {
+    display: none;
+  }
+}
