@@ -29,8 +29,8 @@ export function createReader(onProgress: (progress: Progress) => void) {
       workerBlobURL: false,
       logger: ({ status, progress }) => STEPS[status] && onProgress({ step: STEPS[status], share: progress }),
     });
-    // Screenshots have blocks of text in several places.
-    await started.setParameters({ tessedit_pageseg_mode: PSM.AUTO });
+    // Screenshots have blocks of text in several places. The engine writes its remarks to the console otherwise.
+    await started.setParameters({ tessedit_pageseg_mode: PSM.AUTO, debug_file: "/dev/null" });
     return started;
   }
 

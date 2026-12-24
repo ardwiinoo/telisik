@@ -2,7 +2,7 @@
 
 ## 1. Shared groundwork
 
-- [ ] 1.1 Add the libraries, the script that copies the text recognition files, and the new policies; verify the headers on a production build
+- [x] 1.1 Add the libraries, the script that copies the text recognition files, and the new policies; verify the headers on a production build
 - [x] 1.2 Build the shared file field and ZIP reader; verify tests for stored, compressed, oversized and damaged archives
 
 ## 2. Anti-fraud (one commit each)
@@ -33,7 +33,7 @@
 
 ## 5. Integration
 
-- [ ] 5.1 Run lint, typecheck, tests, build and strict validation; verify all pass
-- [ ] 5.2 Check every tool at 360 px and on desktop, by keyboard and with an accessibility scan; verify no sideways scrolling, console errors or violations
-- [ ] 5.3 Check that browser tools send no input; verify earlier waves still pass
-- [ ] 5.4 Update the README and record decisions
+- [x] 5.1 Run lint, typecheck, tests, build and strict validation; verify all pass
+- [x] 5.2 Check every tool at 360 px and on desktop, by keyboard and with an accessibility scan; verify no sideways scrolling, console errors or violations
+- [x] 5.3 Check that browser tools send no input; verify earlier waves still pass
+- [x] 5.4 Update the README and record decisions
