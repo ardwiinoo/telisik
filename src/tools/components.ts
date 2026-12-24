@@ -1,7 +1,14 @@
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
-import { DnsLookup } from "./dns-lookup/dns-lookup";
 
-/** Page component of every available tool, by slug. */
+/** Page component of every available tool, by slug. Each one is downloaded only on its own page. */
 export const TOOL_COMPONENTS: Record<string, ComponentType> = {
-  "dns-lookup": DnsLookup,
+  "dns-lookup": dynamic(() => import("./dns-lookup/dns-lookup").then((m) => m.DnsLookup)),
+  "email-header-analyzer": dynamic(() => import("./email-header-analyzer/email-header-analyzer").then((m) => m.EmailHeaderAnalyzer)),
+  "password-breach-check": dynamic(() => import("./password-breach-check/password-breach-check").then((m) => m.PasswordBreachCheck)),
+  "password-generator": dynamic(() => import("./password-generator/password-generator").then((m) => m.PasswordGenerator)),
+  "exif-reader": dynamic(() => import("./exif-reader/exif-reader").then((m) => m.ExifReader)),
+  "jwt-decoder": dynamic(() => import("./jwt-decoder/jwt-decoder").then((m) => m.JwtDecoder)),
+  "dork-builder": dynamic(() => import("./dork-builder/dork-builder").then((m) => m.DorkBuilder)),
+  "lost-phone-guide": dynamic(() => import("./lost-phone-guide/lost-phone-guide").then((m) => m.LostPhoneGuide)),
 };

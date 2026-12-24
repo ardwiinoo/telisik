@@ -43,14 +43,15 @@
 
 ## 7. Server preparation (done by the owner)
 
-- [ ] 7.1 Point DNS for `telisik.ardwiinoo.my.id` at the server; verify with `nslookup`
-- [ ] 7.2 Confirm port 3002 is free, then run `newdb.sh`, `05-app-deploy.sh` and `06-caddy.sh` with the values in design.md; verify HTTPS responds 502 before the first release
-- [ ] 7.3 Create the Infisical project `telisik` (environment `prod`, OIDC identity) with `DATABASE_URL` and `IP_HASH_SALT`; verify the workflow's secret-fetching step succeeds
+- [x] 7.1 Point DNS for `telisik.ardwiinoo.my.id` at the server; verify with `nslookup`
+- [x] 7.2 Confirm port 3002 is free, then run `newdb.sh`, `05-app-deploy.sh` and `06-caddy.sh` with the values in design.md; verify HTTPS responds 502 before the first release
+- [x] 7.3 Create the Infisical project `telisik` (environment `prod`, OIDC identity) with `DATABASE_URL` and `IP_HASH_SALT`; verify the workflow's secret-fetching step succeeds
 - [ ] 7.4 Create the GitHub environment `production`, restricted to `main`, with the secrets and variables the workflow uses; verify every name in the workflow is filled in
 
 ## 8. Release and final checks
 
-- [ ] 8.1 Make the first release by pushing to `main` once the owner approves, and make the GHCR package public; verify the workflow is green and `/api/health` responds 200 over HTTPS
-- [ ] 8.2 Check the production site at 360 px and desktop, by keyboard, and with reduced motion; verify every `tool-catalog` and `dns-lookup` scenario holds
-- [ ] 8.3 Check the rate limit in production with a forged `X-Forwarded-For`; verify the 31st request is still rejected
-- [ ] 8.4 Check the git history, image layers and container logs; verify they contain no secret values, `docs/` content or user input, and container memory stays under 512 MB
+- [x] 8.1 Make the first release by pushing to `main` once the owner approves, and make the GHCR package public; verify the workflow is green and `/api/health` responds 200 over HTTPS
+- [x] 8.2 Check the production site at 360 px and desktop, by keyboard, and with reduced motion; verify every `tool-catalog` and `dns-lookup` scenario holds
+- [x] 8.3 Check the rate limit in production with a forged `X-Forwarded-For`; verify the 31st request is still rejected
+- [x] 8.4 Check the git history and image layers; verify they contain no secret values or `docs/` content
+- [ ] 8.5 Check the production container (needs `sudo` on the server); verify its logs contain no user input and memory stays under 512 MB

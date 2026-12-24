@@ -3,9 +3,15 @@
 import { DownloadIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function ExportJsonButton({ data, filename }: { data: unknown; filename: string }) {
+type Props = { filename: string } & (
+  | { data: unknown; json?: never }
+  /** Ready-made JSON text, for when parsing it would change large numbers. */
+  | { json: string; data?: never }
+);
+
+export function ExportJsonButton({ data, json, filename }: Props) {
   function download() {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const blob = new Blob([json ?? JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
