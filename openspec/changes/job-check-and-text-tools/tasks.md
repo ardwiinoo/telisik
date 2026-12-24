@@ -26,7 +26,7 @@
 - [x] 3.10 ROT13; verify tests
 - [x] 3.11 Morse Code; verify tests for both directions and unknown characters
 - [x] 3.12 Hash Identifier; verify tests for each format
-- [ ] 3.13 URL Defanger; verify tests for both directions
+- [x] 3.13 URL Defanger; verify tests for both directions
 - [ ] 3.14 Log Extractor; verify tests for duplicates, defanged input and false matches
 
 ## 4. Integration

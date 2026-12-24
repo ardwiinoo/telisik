@@ -35,4 +35,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "rot13": dynamic(() => import("./rot13/rot13").then((m) => m.Rot13)),
   "morse-code": dynamic(() => import("./morse-code/morse-code").then((m) => m.MorseCode)),
   "hash-identifier": dynamic(() => import("./hash-identifier/hash-identifier").then((m) => m.HashIdentifier)),
+  "url-defanger": dynamic(() => import("./url-defanger/url-defanger").then((m) => m.UrlDefanger)),
 };

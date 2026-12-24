@@ -69,6 +69,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "rot13", name: "ROT13", summary: "Hide or reveal text by moving letters 13 places.", category: "Encoding", alsoKnownAs: "sandi caesar", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "morse-code", name: "Morse Code", summary: "Translate text to Morse code, or back.", category: "Encoding", alsoKnownAs: "sandi morse", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "hash-identifier", name: "Hash Identifier", summary: "Find out what kind of hash you are looking at.", category: "Encoding", alsoKnownAs: "identifikasi jenis hash", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "url-defanger", name: "URL Defanger", summary: "Make dangerous links safe to share in a report.", category: "Research", alsoKnownAs: "defang url ioc jinakkan link", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
