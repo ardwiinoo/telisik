@@ -12,7 +12,7 @@
 - [x] 2.3 SQL Formatter; verify tests for each dialect and broken input
 - [x] 2.4 YAML Converter; verify tests in both directions, several documents and alias bombs
 - [x] 2.5 JSON to CSV; verify tests for quoting, nesting, missing fields and long numbers
-- [ ] 2.6 Regex Tester; verify tests for groups and flags, and in a browser that a runaway pattern is stopped
+- [x] 2.6 Regex Tester; verify tests for groups and flags, and in a browser that a runaway pattern is stopped
 - [ ] 2.7 Text Diff; verify tests, including two large different texts
 - [ ] 2.8 UUID Generator; verify tests for versions 4 and 7 and for reading the time
 - [ ] 2.9 Timestamp Converter; verify tests for units, time zones and impossible dates
