@@ -55,6 +55,22 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "chmod-calculator": dynamic(() => import("./chmod-calculator/chmod-calculator").then((m) => m.ChmodCalculator)),
   "bcrypt": dynamic(() => import("./bcrypt/bcrypt").then((m) => m.Bcrypt)),
   "aes-encryption": dynamic(() => import("./aes-encryption/aes-encryption").then((m) => m.AesEncryption)),
+  "reverse-dns": dynamic(() => import("./reverse-dns/reverse-dns").then((m) => m.ReverseDns)),
+  "mx-lookup": dynamic(() => import("./mx-lookup/mx-lookup").then((m) => m.MxLookup)),
+  "txt-lookup": dynamic(() => import("./txt-lookup/txt-lookup").then((m) => m.TxtLookup)),
+  "ns-lookup": dynamic(() => import("./ns-lookup/ns-lookup").then((m) => m.NsLookup)),
+  "caa-lookup": dynamic(() => import("./caa-lookup/caa-lookup").then((m) => m.CaaLookup)),
+  "dns-propagation": dynamic(() => import("./dns-propagation/dns-propagation").then((m) => m.DnsPropagation)),
+  "dnssec-checker": dynamic(() => import("./dnssec-checker/dnssec-checker").then((m) => m.DnssecChecker)),
+  "domain-age": dynamic(() => import("./domain-age/domain-age").then((m) => m.DomainAge)),
+  "domain-availability": dynamic(() => import("./domain-availability/domain-availability").then((m) => m.DomainAvailability)),
+  "punycode-converter": dynamic(() => import("./punycode-converter/punycode-converter").then((m) => m.PunycodeConverter)),
+  "username-checker": dynamic(() => import("./username-checker/username-checker").then((m) => m.UsernameChecker)),
+  "dkim-checker": dynamic(() => import("./dkim-checker/dkim-checker").then((m) => m.DkimChecker)),
+  "bimi-checker": dynamic(() => import("./bimi-checker/bimi-checker").then((m) => m.BimiChecker)),
+  "spf-generator": dynamic(() => import("./spf-generator/spf-generator").then((m) => m.SpfGenerator)),
+  "dmarc-generator": dynamic(() => import("./dmarc-generator/dmarc-generator").then((m) => m.DmarcGenerator)),
+  "disposable-email-checker": dynamic(() => import("./disposable-email-checker/disposable-email-checker").then((m) => m.DisposableEmailChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */

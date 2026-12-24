@@ -1,4 +1,5 @@
 import { getDomain } from "tldts";
+import { readTags } from "@/lib/tags";
 import { ToolError } from "@/lib/tool-error";
 import { queryDns, type DnsOutcome } from "@/tools/dns-lookup/doh";
 import type { Dmarc, EmailAuthResult, Mail, Policy, Spf, SpfAll, Verdict } from "./types";
@@ -85,18 +86,19 @@ export function readDmarc(txt: string[] | null, inheritedFrom?: string): Dmarc {
   if (records.length > 1)
     return { ...base, status: "several", problems: ["Only one DMARC record is allowed. With more than one, receivers ignore them all."] };
 
-  const tags = new Map(records[0].split(";").map((tag) => {
-    const [name, ...value] = tag.split("=");
-    return [name.trim().toLowerCase(), value.join("=").trim()];
-  }));
+  const tags = readTags(records[0]);
   const asked = ((inheritedFrom && tags.get("sp")) || tags.get("p"))?.toLowerCase();
-  const policy = ["none", "quarantine", "reject"].includes(asked ?? "") ? (asked as Policy) : null;
+  const written = ["none", "quarantine", "reject"].includes(asked ?? "") ? (asked as Policy) : null;
+  // Test mode asks receivers for one level less (RFC 9989, section 4.7).
+  const isTest = tags.get("t")?.toLowerCase() === "y" && written !== null && written !== "none";
+  const policy = isTest ? (written === "reject" ? "quarantine" : "none") : written;
   const percent = /^\d{1,3}$/.test(tags.get("pct") ?? "") ? Math.min(100, Number(tags.get("pct"))) : 100;
   const reportsTo = (tags.get("rua") ?? "").split(",").map((uri) => uri.trim().replace(/^mailto:/i, "")).filter(Boolean);
 
   const problems: string[] = [];
   if (!policy) problems.push("The record has no valid policy (p=), so receivers do nothing with forged mail.");
-  if (policy === "none") problems.push("The policy is none, which only watches. Move to quarantine and then reject once your own mail passes.");
+  if (isTest) problems.push(`Test mode is on (t=y), so receivers apply ${policy} instead of ${written}.`);
+  if (written === "none") problems.push("The policy is none, which only watches. Move to quarantine and then reject once your own mail passes.");
   if (policy && policy !== "none" && percent < 100) problems.push(`The policy covers only ${percent}% of forged mail.`);
   if (reportsTo.length === 0) problems.push("No address for reports (rua=), so the owner does not see who sends mail in this name.");
   return { status: "found", records, ...(inheritedFrom && { inheritedFrom }), policy, percent, reportsTo, problems };
@@ -119,26 +121,26 @@ function readMail(outcome: DnsOutcome): Mail {
   return { status: "found", servers: servers.sort((a, b) => priority(a) - priority(b)) };
 }
 
-export async function checkEmailAuth(domain: string, ask: Ask = askCloudflare()): Promise<EmailAuthResult> {
+/** The DMARC record of a name, or the one it inherits from its registered domain. */
+export async function findDmarc(domain: string, ask: Ask): Promise<Dmarc> {
   const parent = getDomain(domain);
-  const [txt, mx, own, parents] = await Promise.all([
-    ask(domain, "TXT"),
-    ask(domain, "MX"),
-    ask(`_dmarc.${domain}`, "TXT"),
-    parent && parent !== domain ? ask(`_dmarc.${parent}`, "TXT") : null,
-  ]);
+  const [own, parents] = await Promise.all([ask(`_dmarc.${domain}`, "TXT"), parent && parent !== domain ? ask(`_dmarc.${parent}`, "TXT") : null]);
+  const dmarc = readDmarc(values(own));
+  return dmarc.status === "missing" && parents ? readDmarc(values(parents), parent!) : dmarc;
+}
+
+export async function checkEmailAuth(domain: string, ask: Ask = askCloudflare()): Promise<EmailAuthResult> {
+  const [txt, mx, dmarc] = await Promise.all([ask(domain, "TXT"), ask(domain, "MX"), findDmarc(domain, ask)]);
   const checkedAt = new Date().toISOString();
   if ([txt, mx].some((outcome) => "missing" in outcome && outcome.missing)) return { status: "not_found", domain, checkedAt };
-  if ([txt, mx, own].every((outcome) => "failure" in outcome))
+  if ("failure" in txt && "failure" in mx && dmarc.status === "failed")
     throw new ToolError(502, "upstream_error", "The DNS service is having problems. Try again in a moment.");
 
-  let dmarc = readDmarc(values(own));
-  if (dmarc.status === "missing" && parents) dmarc = { ...readDmarc(values(parents), parent!) };
   const spf = await checkSpf(values(txt), ask);
   return { status: "checked", domain, checkedAt, verdict: judge(dmarc), spf, dmarc, mail: readMail(mx) };
 }
 
-function askCloudflare(): Ask {
+export function askCloudflare(fetcher: typeof fetch = fetch): Ask {
   const signal = AbortSignal.timeout(TIMEOUT_MS);
-  return (name, type) => queryDns(name, type, signal);
+  return (name, type) => queryDns(name, type, signal, fetcher);
 }

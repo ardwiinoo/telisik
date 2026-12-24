@@ -2,21 +2,27 @@ import { z } from "zod";
 import { ToolError } from "@/lib/tool-error";
 import { RECORD_TYPES, type DnsGroup, type DnsRecord, type DnsResult, type RecordType } from "./types";
 
-const ENDPOINT = "https://cloudflare-dns.com/dns-query";
+const CLOUDFLARE = "https://cloudflare-dns.com/dns-query";
 const TIMEOUT_MS = 8_000;
-const TYPE_NUMBER: Record<RecordType, number> = {
-  A: 1, AAAA: 28, CNAME: 5, MX: 15, NS: 2, TXT: 16, SOA: 6, CAA: 257,
+/** What other tools ask for besides the types DNS Lookup shows. */
+export type LookupType = RecordType | "PTR" | "DS" | "DNSKEY";
+const TYPE_NUMBER: Record<LookupType, number> = {
+  A: 1, AAAA: 28, CNAME: 5, MX: 15, NS: 2, TXT: 16, SOA: 6, CAA: 257, PTR: 12, DS: 43, DNSKEY: 48,
 };
 const NO_ERROR = 0;
+const SERVER_FAILURE = 2;
 const NAME_ERROR = 3;
 
 const answerSchema = z.object({
   Status: z.number(),
+  AD: z.boolean().default(false),
   Answer: z.array(z.object({ type: z.number(), TTL: z.number(), data: z.string() })).default([]),
 });
 
-type Failure = "timeout" | "rate_limited" | "error";
-export type DnsOutcome = { records: DnsRecord[]; missing: boolean } | { failure: Failure };
+/** "refused" means that the resolver itself could not get a trustworthy answer. */
+type Failure = "timeout" | "rate_limited" | "refused" | "error";
+/** `validated`: the resolver checked the DNSSEC signatures. */
+export type DnsOutcome = { records: DnsRecord[]; missing: boolean; validated: boolean } | { failure: Failure };
 
 /** TXT data arrives as one or more quoted strings that together form one value. */
 export function decodeTxt(data: string): string {
@@ -28,12 +34,13 @@ export function decodeTxt(data: string): string {
 /** Asks for one type of record. Never throws, so one failure does not hide the other answers. */
 export async function queryDns(
   domain: string,
-  type: RecordType,
+  type: LookupType,
   signal: AbortSignal,
   fetcher: typeof fetch = fetch,
+  { resolver = CLOUDFLARE, skipValidation = false } = {},
 ): Promise<DnsOutcome> {
   try {
-    const response = await fetcher(`${ENDPOINT}?name=${encodeURIComponent(domain)}&type=${type}`, {
+    const response = await fetcher(`${resolver}?name=${encodeURIComponent(domain)}&type=${type}${skipValidation ? "&cd=1" : ""}`, {
       headers: { accept: "application/dns-json" },
       cache: "no-store",
       signal,
@@ -41,7 +48,8 @@ export async function queryDns(
     if (response.status === 429) return { failure: "rate_limited" };
     if (!response.ok) return { failure: "error" };
 
-    const { Status, Answer } = answerSchema.parse(await response.json());
+    const { Status, AD, Answer } = answerSchema.parse(await response.json());
+    if (Status === SERVER_FAILURE) return { failure: "refused" };
     if (Status !== NO_ERROR && Status !== NAME_ERROR) return { failure: "error" };
     return {
       // An answer can include the CNAMEs that led to it, so keep only the asked type.
@@ -51,6 +59,7 @@ export async function queryDns(
       })),
       // With an alias in the answer, it is the target that is missing, not this name.
       missing: Status === NAME_ERROR && Answer.length === 0,
+      validated: AD,
     };
   } catch {
     return { failure: signal.aborted ? "timeout" : "error" };
@@ -68,7 +77,7 @@ export async function lookupDns(
   );
 
   const failures = outcomes.flatMap((o) => ("failure" in o ? [o.failure] : []));
-  if (failures.length === outcomes.length) throw allFailed(failures);
+  if (failures.length === outcomes.length) throw dnsError(failures);
 
   const lookedUpAt = new Date().toISOString();
   if (outcomes.some((o) => "missing" in o && o.missing))
@@ -83,10 +92,19 @@ export async function lookupDns(
   return { status: "found", domain, lookedUpAt, groups };
 }
 
-function allFailed(failures: Failure[]): ToolError {
+/** One answer, or an error for the user. */
+export async function askDns(domain: string, type: LookupType, fetcher: typeof fetch = fetch) {
+  const outcome = await queryDns(domain, type, AbortSignal.timeout(TIMEOUT_MS), fetcher);
+  if ("failure" in outcome) throw dnsError([outcome.failure]);
+  return outcome;
+}
+
+export function dnsError(failures: Failure[]): ToolError {
   if (failures.includes("rate_limited"))
     return new ToolError(503, "upstream_rate_limited", "The DNS service is limiting our requests. Wait a minute, then try again.");
   if (failures.includes("timeout"))
     return new ToolError(504, "upstream_timeout", "The DNS service took too long to answer. Try again in a moment.");
+  if (failures.every((failure) => failure === "refused"))
+    return new ToolError(502, "dns_broken", "The DNS of this domain does not answer correctly. Its name servers may be down, or its DNSSEC may be broken.");
   return new ToolError(502, "upstream_error", "The DNS service is having problems. Try again in a moment.");
 }

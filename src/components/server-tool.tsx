@@ -137,52 +137,96 @@ type ServerToolProps<Result> = Omit<OutputProps<Result>, "state" | "onRetry"> & 
   /** Off when the user has to read something before the input is sent. */
   runFromAddress?: boolean;
   run?: Run<Result>;
+  /** A second input. Its name is also used in the address. */
+  second?: { field: string; label: string; initial?: string; choices?: readonly string[] };
 };
 
 /** Page of a tool with one text field whose answer comes from the server. */
 export function ServerTool<Result>({
-  slug, field, label, button, example, parse, invalid, hint, runFromAddress = true, run, ...output
+  slug, field, label, button, example, parse, invalid, hint, runFromAddress = true, run, second, ...output
 }: ServerToolProps<Result>) {
   const [text, setText] = useState("");
   const [isInvalid, setIsInvalid] = useState(false);
+  const [secondText, setSecondText] = useState(second?.initial ?? "");
+  // What was last submitted. The state above can already hold something newer.
+  const secondValue = useRef("");
+  const secondField = second?.field;
   const { state, start, reset } = useToolRun<Result>(
-    run ?? ((value, signal) => callTool<Result>(slug, { [field]: value }, signal)),
+    run ?? ((value, signal) => callTool<Result>(slug, { [field]: value, ...(secondField && { [secondField]: secondValue.current }) }, signal)),
   );
 
+  const choices = second?.choices;
+  const initial = second?.initial ?? "";
+
   const submit = useCallback(
-    (input: string) => {
+    (input: string, other: string) => {
       setText(input);
       const value = parse(input);
       setIsInvalid(!value);
       if (!value) return reset();
       // Keeps the address shareable. The fragment is never sent to the server.
-      history.replaceState(null, "", `#q=${encodeURIComponent(value)}`);
+      history.replaceState(null, "", `#q=${encodeURIComponent(value)}${secondField && other ? `&${secondField}=${encodeURIComponent(other)}` : ""}`);
+      secondValue.current = other;
       void start(value);
     },
-    [parse, start, reset],
+    [parse, start, reset, secondField],
   );
 
   useEffect(() => {
     function readAddress() {
-      const input = new URLSearchParams(location.hash.slice(1)).get("q");
+      const values = new URLSearchParams(location.hash.slice(1));
+      const input = values.get("q");
       if (!input) return;
-      if (runFromAddress) submit(input);
+      const given = secondField ? values.get(secondField) : null;
+      const other = given !== null && (!choices || choices.includes(given)) ? given : initial;
+      setSecondText(other);
+      if (runFromAddress) submit(input, other);
       else setText(input);
     }
     readAddress();
     window.addEventListener("hashchange", readAddress);
     return () => window.removeEventListener("hashchange", readAddress);
-  }, [submit, runFromAddress]);
+  }, [submit, runFromAddress, secondField, choices, initial]);
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
-    submit(text);
+    submit(text, secondText.trim());
   }
 
   return (
     <>
       {/* The field has no name, so a form sent before the page is ready cannot put it in the address. */}
       <form onSubmit={onSubmit} noValidate>
+        {second && (
+          <div className="mb-4">
+            <label htmlFor="tool-second" className="mb-2 block text-sm text-muted-foreground">
+              {second.label}
+            </label>
+            {second.choices ? (
+              <select
+                id="tool-second"
+                value={secondText}
+                onChange={(event) => setSecondText(event.target.value)}
+                className="h-11 rounded-md border border-input bg-background px-3 font-mono text-base"
+              >
+                {second.choices.map((choice) => (
+                  <option key={choice}>{choice}</option>
+                ))}
+              </select>
+            ) : (
+              <Input
+                id="tool-second"
+                value={secondText}
+                onChange={(event) => setSecondText(event.target.value)}
+                autoCapitalize="none"
+                autoComplete="off"
+                autoCorrect="off"
+                spellCheck={false}
+                className="h-11 font-mono text-base md:text-base"
+              />
+            )}
+          </div>
+        )}
         <label htmlFor="tool-input" className="mb-2 block text-sm text-muted-foreground">
           {label}
         </label>
@@ -213,14 +257,14 @@ export function ServerTool<Result>({
           Try{" "}
           <button
             type="button"
-            onClick={() => submit(example)}
+            onClick={() => submit(example, secondText.trim())}
             className="font-mono text-foreground underline underline-offset-4 wrap-anywhere"
           >
             {example}
           </button>
         </div>
       </form>
-      <ToolOutput state={state} onRetry={submit} {...output} />
+      <ToolOutput state={state} onRetry={(value) => submit(value, secondText.trim())} {...output} />
     </>
   );
 }

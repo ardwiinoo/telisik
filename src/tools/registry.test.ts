@@ -19,12 +19,19 @@ test("exactly the available tools have a component", () => {
   );
 });
 
-test("suggests DNS Lookup first for domains and for the host of a URL", () => {
-  for (const input of ["example.com", "https://example.com/login?x=1"]) {
-    const [first] = suggestTools(detectInput(input)!);
-    assert.equal(first.tool.slug, "dns-lookup");
-    assert.equal(first.input, "example.com");
-  }
+test("suggests DNS Lookup first for domains", () => {
+  const [first] = suggestTools(detectInput("example.com")!);
+  assert.equal(first.tool.slug, "dns-lookup");
+  assert.equal(first.input, "example.com");
+});
+
+test("suggests tools for the whole URL before tools for its domain", () => {
+  const url = "https://example.com/login?x=1";
+  const suggestions = suggestTools(detectInput(url)!);
+  assert.equal(suggestions[0].input, url);
+  const dns = suggestions.findIndex(({ tool }) => tool.slug === "dns-lookup");
+  assert.ok(dns < 6, "visible without pressing the button");
+  assert.equal(suggestions[dns].input, "example.com");
 });
 
 test("puts the input in the fragment", () => {

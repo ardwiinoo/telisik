@@ -14,6 +14,7 @@ export type Dmarc = {
   records: string[];
   /** Set when the record of the registered domain is used. */
   inheritedFrom?: string;
+  /** What receivers apply. In test mode that is one level below the record. */
   policy: Policy | null;
   percent: number;
   reportsTo: string[];

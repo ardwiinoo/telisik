@@ -10,8 +10,12 @@ import { suggestTools, toolHref } from "@/tools/registry";
 
 const KIND_LABEL = { domain: "a domain", ip: "an IP address", url: "a URL", username: "a username" };
 
+/** A domain matches many tools. The rest is one press away. */
+const SHOWN = 6;
+
 export function SmartInput() {
   const [text, setText] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const router = useRouter();
   const detection = detectInput(text);
   const suggestions = detection ? suggestTools(detection) : [];
@@ -32,7 +36,10 @@ export function SmartInput() {
           <Input
             id="smart-input"
             value={text}
-            onChange={(event) => setText(event.target.value)}
+            onChange={(event) => {
+              setText(event.target.value);
+              setShowAll(false);
+            }}
             placeholder="example.com"
             autoCapitalize="none"
             autoComplete="off"
@@ -64,7 +71,7 @@ export function SmartInput() {
 
       {suggestions.length > 0 && (
         <ul aria-label="Suggested tools" className="mt-2 divide-y border-y">
-          {suggestions.map(({ tool, input }) => (
+          {suggestions.slice(0, showAll ? undefined : SHOWN).map(({ tool, input }) => (
             <li key={tool.slug}>
               {tool.available ? (
                 <Link
@@ -83,6 +90,11 @@ export function SmartInput() {
             </li>
           ))}
         </ul>
+      )}
+      {!showAll && suggestions.length > SHOWN && (
+        <Button variant="outline" className="mt-3" onClick={() => setShowAll(true)}>
+          Show {suggestions.length - SHOWN} more
+        </Button>
       )}
     </div>
   );

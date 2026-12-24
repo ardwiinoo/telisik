@@ -50,7 +50,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "security-headers", name: "Security Headers", summary: "Check which browser protections a website turns on.", category: "Website", alsoKnownAs: "cek keamanan situs web", accepts: ["url", "domain"], runsIn: "server", service: null, available: true },
   { slug: "tech-detector", name: "Tech Detector", summary: "Identify the software a website is built with.", category: "Website", alsoKnownAs: "teknologi situs web", accepts: ["url", "domain"], runsIn: "server", service: null, available: true },
   { slug: "web-archive", name: "Web Archive", summary: "Find older copies of a web page.", category: "Website", alsoKnownAs: "arsip web", accepts: ["url", "domain"], runsIn: "server", service: "Wayback Machine", available: true },
-  { slug: "username-checker", name: "Username Checker", summary: "See which sites have an account with a given username.", category: "Username", alsoKnownAs: "cek nama pengguna", accepts: ["username"], runsIn: "server", service: "Many sites", available: false },
+  { slug: "username-checker", name: "Username Checker", summary: "See which sites have an account with a given username.", category: "Username", alsoKnownAs: "cek nama pengguna", accepts: ["username"], runsIn: "server", service: "the public pages of about 270 sites", available: true },
   { slug: "password-breach-check", name: "Password Breach Check", summary: "Check whether a password has appeared in a data breach.", category: "Account", alsoKnownAs: "cek kata sandi bocor", accepts: [], runsIn: "browser", service: "Pwned Passwords", available: true },
   { slug: "password-generator", name: "Password Generator", summary: "Create a strong random password.", category: "Account", alsoKnownAs: "buat kata sandi", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "exif-reader", name: "EXIF Reader & Remover", summary: "See and remove hidden data in a photo, such as its location.", category: "File", alsoKnownAs: "hapus metadata foto lokasi", accepts: [], runsIn: "browser", service: null, available: true },
@@ -85,19 +85,40 @@ export const TOOLS: ToolMeta[] = [
   { slug: "chmod-calculator", name: "Chmod Calculator", summary: "Work out the permissions of a file on Linux or macOS.", category: "Developer", alsoKnownAs: "hitung izin berkas hak akses", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "bcrypt", name: "Bcrypt", summary: "Hash a password, or check one against a hash.", category: "Encoding", alsoKnownAs: "hash kata sandi", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "aes-encryption", name: "AES Encryption", summary: "Encrypt text with a password, or decrypt it.", category: "Encoding", alsoKnownAs: "enkripsi dekripsi teks rahasia", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "reverse-dns", name: "Reverse DNS", summary: "Find the name that belongs to an IP address.", category: "Domain", alsoKnownAs: "ptr nama host dari ip", accepts: ["ip"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "mx-lookup", name: "MX Lookup", summary: "See which servers receive the email of a domain.", category: "Domain", alsoKnownAs: "cek server email surat", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "txt-lookup", name: "TXT Lookup", summary: "Read the TXT records of a domain and what they are for.", category: "Domain", alsoKnownAs: "verifikasi domain catatan teks", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "ns-lookup", name: "NS Lookup", summary: "See which name servers run a domain, and whether they exist.", category: "Domain", alsoKnownAs: "cek nameserver nslookup", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "caa-lookup", name: "CAA Lookup", summary: "See who may make certificates for a domain.", category: "Domain", alsoKnownAs: "izin penerbit sertifikat ssl", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "dns-propagation", name: "DNS Propagation", summary: "Compare what public DNS services answer after a change.", category: "Domain", alsoKnownAs: "propagasi dns perubahan menyebar", accepts: ["domain"], runsIn: "server", service: "six public DNS services", available: true },
+  { slug: "dnssec-checker", name: "DNSSEC Checker", summary: "Check whether the DNS of a domain is signed and valid.", category: "Domain", alsoKnownAs: "cek tanda tangan dns", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "domain-age", name: "Domain Age", summary: "Find out how old a domain is.", category: "Domain", alsoKnownAs: "umur domain usia kapan dibuat", accepts: ["domain"], runsIn: "server", service: "domain registries (RDAP)", available: true },
+  { slug: "domain-availability", name: "Domain Availability", summary: "Check whether a domain name is still free.", category: "Domain", alsoKnownAs: "ketersediaan domain kosong tersedia beli", accepts: [], runsIn: "server", service: "Cloudflare DoH and domain registries (RDAP)", available: true },
+  { slug: "punycode-converter", name: "Punycode Converter", summary: "Convert international domain names to xn-- and back.", category: "Domain", alsoKnownAs: "ubah domain idn xn", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "dkim-checker", name: "DKIM Checker", summary: "Look up the keys that sign the email of a domain.", category: "Email", alsoKnownAs: "cek dkim selector kunci email", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "bimi-checker", name: "BIMI Checker", summary: "Check the logo that mail apps show for a domain.", category: "Email", alsoKnownAs: "cek logo email", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH and the site with the logo", available: true },
+  { slug: "spf-generator", name: "SPF Generator", summary: "Write an SPF record for your domain.", category: "Email", alsoKnownAs: "buat spf record email", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "dmarc-generator", name: "DMARC Generator", summary: "Write a DMARC record for your domain.", category: "Email", alsoKnownAs: "buat dmarc record email", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "disposable-email-checker", name: "Disposable Email Checker", summary: "Find out whether an address is from a throwaway email service.", category: "Email", alsoKnownAs: "email sekali pakai sementara temp mail", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
 
 export type Suggestion = { tool: ToolMeta; input: string };
 
-/** Tools that fit the input, available ones first, each with the input in the form it takes. */
+/**
+ * Tools that fit the input, each with the input in the form it takes. Available ones come first, then
+ * tools for the whole input before tools for the domain in it, then tools that work without a key.
+ */
 export function suggestTools({ kind, value, domain }: Detection): Suggestion[] {
   return TOOLS.flatMap((tool): Suggestion[] => {
     if (tool.accepts.includes(kind)) return [{ tool, input: value }];
     if (domain && tool.accepts.includes("domain")) return [{ tool, input: domain }];
     return [];
-  }).sort((a, b) => Number(b.tool.available) - Number(a.tool.available));
+  }).sort((a, b) => rank(a) - rank(b));
+  function rank({ tool, input }: Suggestion) {
+    return (tool.available ? 0 : 4) + (input === value ? 0 : 2) + (tool.needsKey ? 1 : 0);
+  }
 }
 
 /** The input goes in the fragment, which browsers never send to the server. */

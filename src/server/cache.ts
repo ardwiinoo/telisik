@@ -7,6 +7,19 @@ import { readEnv } from "./env";
 const hashInput = (tool: string, input: string) =>
   createHmac("sha256", readEnv().IP_HASH_SALT).update(`cache\0${tool}\0${input}`).digest("hex");
 
+/** Returns a recent result of a lookup, if there is one. */
+export async function readCache<Result>(tool: string, input: string): Promise<Result | undefined> {
+  try {
+    const [row] = await db()
+      .select({ result: cache.result })
+      .from(cache)
+      .where(and(eq(cache.tool, tool), eq(cache.inputHash, hashInput(tool, input)), gt(cache.expiresAt, sql`now()`)));
+    return row?.result as Result | undefined;
+  } catch {
+    console.error(`[cache] ${tool} could not be read`);
+  }
+}
+
 /**
  * Returns a recent result of the same lookup, or runs it and keeps the result.
  * Failures are not kept. A cache that is down only costs speed.
@@ -18,15 +31,8 @@ export async function cached<Result>(
   run: () => Promise<Result>,
 ): Promise<Result> {
   const inputHash = hashInput(tool, input);
-  try {
-    const [row] = await db()
-      .select({ result: cache.result })
-      .from(cache)
-      .where(and(eq(cache.tool, tool), eq(cache.inputHash, inputHash), gt(cache.expiresAt, sql`now()`)));
-    if (row) return row.result as Result;
-  } catch {
-    console.error(`[cache] ${tool} could not be read`);
-  }
+  const kept = await readCache<Result>(tool, input);
+  if (kept !== undefined) return kept;
 
   const result = await run();
   const lifetime = typeof seconds === "number" ? seconds : seconds(result);
