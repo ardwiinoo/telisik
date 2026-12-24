@@ -19,7 +19,7 @@
 - [x] 3.3 Text Hash; verify tests against Node's hashes
 - [x] 3.4 HMAC; verify tests against RFC 4231
 - [x] 3.5 Base64; verify tests for UTF-8, URL-safe input, binary data and broken input
-- [ ] 3.6 Base32; verify tests against RFC 4648
+- [x] 3.6 Base32; verify tests against RFC 4648
 - [ ] 3.7 Hex & Binary; verify tests for both directions and broken input
 - [ ] 3.8 URL Encoder; verify tests for both directions and broken input
 - [ ] 3.9 HTML Entities; verify tests for named, numeric and unknown entities
