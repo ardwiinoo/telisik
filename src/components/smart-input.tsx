@@ -6,12 +6,22 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { detectInput } from "@/lib/detect-input";
-import { suggestTools, toolHref } from "@/tools/registry";
+import { suggestTools, toolHref, type ToolMeta } from "@/tools/registry";
+import { searchTools } from "@/tools/search";
 
 const KIND_LABEL = { domain: "a domain", ip: "an IP address", url: "a URL", username: "a username" };
 
 /** A domain matches many tools. The rest is one press away. */
 const SHOWN = 6;
+/** Shorter texts match half of the catalog. */
+const MIN_NAME = 2;
+const MAX_NAMED = 4;
+
+/** Many people type what they want to do. A bare word can also be a username, so both are offered. */
+function toolsNamed(text: string, kind?: string): ToolMeta[] {
+  if (text.trim().length < MIN_NAME || (kind && kind !== "username")) return [];
+  return searchTools(text).filter(({ available }) => available).slice(0, MAX_NAMED);
+}
 
 export function SmartInput() {
   const [text, setText] = useState("");
@@ -19,7 +29,8 @@ export function SmartInput() {
   const router = useRouter();
   const detection = detectInput(text);
   const suggestions = detection ? suggestTools(detection) : [];
-  const first = suggestions.find(({ tool }) => tool.available);
+  const named = toolsNamed(text, detection?.kind);
+  const first = suggestions.find(({ tool }) => tool.available) ?? (named[0] && { tool: named[0], input: undefined });
 
   function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -29,10 +40,10 @@ export function SmartInput() {
   return (
     <div>
       <form onSubmit={onSubmit} role="search">
-        <label htmlFor="smart-input" className="mb-2 block text-sm text-muted-foreground">
+        <label htmlFor="smart-input" className="sr-only">
           What do you want to check?
         </label>
-        <div className="flex gap-2">
+        <div className="flex items-center gap-2 rounded-xl border border-input bg-popover p-2 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
           <Input
             id="smart-input"
             value={text}
@@ -40,15 +51,15 @@ export function SmartInput() {
               setText(event.target.value);
               setShowAll(false);
             }}
-            placeholder="example.com"
+            placeholder="Link, domain, IP or username"
             autoCapitalize="none"
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
             aria-describedby="smart-input-result"
-            className="h-11 font-mono text-base md:text-base"
+            className="h-10 min-w-0 flex-1 border-0 bg-transparent font-mono placeholder:font-sans max-sm:placeholder:text-sm text-base shadow-none focus-visible:ring-0 md:text-base dark:bg-transparent"
           />
-          <Button type="submit" disabled={!first} className="h-11 px-4">
+          <Button type="submit" disabled={!first} className="h-10 px-4">
             Check
           </Button>
         </div>
@@ -62,9 +73,9 @@ export function SmartInput() {
           </p>
         ) : (
           <p className="text-muted-foreground">
-            {text.trim() && "Not recognised. "}
-            Accepts a domain (example.com), an IP address (1.1.1.1), a URL (https://example.com/login)
-            or a username (@budi_santoso).
+            {named.length > 0
+              ? "Tools that match:"
+              : `${text.trim() ? "Not recognised. " : ""}For example example.com, 1.1.1.1, https://example.com/login or @budi_santoso.`}
           </p>
         )}
       </div>
@@ -87,6 +98,18 @@ export function SmartInput() {
                   <span>Not available yet</span>
                 </div>
               )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {named.length > 0 && (
+        <ul aria-label="Tools with this name" className="mt-2 divide-y border-y">
+          {named.map(({ slug, name, summary }) => (
+            <li key={slug}>
+              <Link href={toolHref(slug)} className="flex flex-wrap items-baseline gap-x-3 px-2 py-2.5 hover:bg-muted">
+                <span className="font-medium text-primary">{name}</span>
+                <span className="text-sm text-muted-foreground">{summary}</span>
+              </Link>
             </li>
           ))}
         </ul>

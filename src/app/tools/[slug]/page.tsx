@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FavouriteButton } from "@/components/favourite-button";
 import { NotConfigured } from "@/components/not-configured";
+import { RememberTool } from "@/components/remember-tool";
 import { ToolStatus } from "@/components/service-status";
 import { servicesOf } from "@/lib/services";
 import { ToolView } from "@/tools/components";
@@ -25,6 +26,7 @@ export default async function ToolPage({ params }: Props) {
 
   return (
     <>
+      <RememberTool slug={tool.slug} />
       <div className="flex flex-wrap items-center justify-between gap-x-2">
         <h1 className="text-2xl font-semibold tracking-tight">{tool.name}</h1>
         <FavouriteButton slug={tool.slug} name={tool.name} />

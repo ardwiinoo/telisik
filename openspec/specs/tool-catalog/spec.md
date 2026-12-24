@@ -25,7 +25,7 @@ The system SHALL mark tools that are not built yet with the text "Not available 
 - **THEN** the system responds with status 404 and a page that links back to the tool list
 
 ### Requirement: Home input recognises the kind of data
-The home page input SHALL recognise whether its content is a domain, IP address, URL or username, then show that kind and the matching tools. Recognition MUST happen in the browser without sending the input to the server.
+The home page input SHALL recognise whether its content is a domain, IP address, URL or username, then show that kind and the matching tools. When the text can also be the name or purpose of a tool, those tools SHALL be shown as well. Recognition MUST happen in the browser without sending the input to the server.
 
 #### Scenario: Domain
 - **WHEN** a user types `example.com`
@@ -43,8 +43,12 @@ The home page input SHALL recognise whether its content is a domain, IP address,
 - **WHEN** a user types `budi_santoso` or `@budi_santoso`
 - **THEN** the input is recognised as a username
 
+#### Scenario: Name of a tool
+- **WHEN** a user types `cek loker` or `qr`
+- **THEN** Job Offer Checker or QR Code Reader is offered
+
 #### Scenario: Not recognised
-- **WHEN** the input matches no known kind
+- **WHEN** the input matches no known kind and no tool
 - **THEN** the system shows examples of supported input and suggests no tool
 
 ### Requirement: Suggestions carry the input to the tool
@@ -110,19 +114,19 @@ Tools that run in the browser MUST NOT send files, passwords, tokens or email co
 - **THEN** the input does not appear in the page address
 
 ### Requirement: Search and filter the catalog
-The home page SHALL offer a search field and a category filter that work together. Search SHALL match names, descriptions, categories and Indonesian names, whatever the order or case of the words. The number of matches SHALL be stated, also to screen readers.
+The tool search SHALL match names, descriptions, categories and Indonesian names, whatever the order or case of the words. On phones the home page SHALL show a field that opens it.
 
 #### Scenario: Indonesian name
 - **WHEN** a user searches for `cek loker`
 - **THEN** Job Offer Checker is listed
 
 #### Scenario: Category
-- **WHEN** a user picks the category "Encoding"
-- **THEN** only tools in that category are listed
+- **WHEN** a user searches for `encoding`
+- **THEN** the tools of that category are listed
 
 #### Scenario: No match
 - **WHEN** nothing matches
-- **THEN** the page says so and offers to clear the search and filter
+- **THEN** the search says so and what to try instead
 
 ### Requirement: Short list of suggestions
 The home page SHALL show at most six suggested tools at first, the most general ones first, and offer a button that shows the rest.
@@ -141,3 +145,25 @@ The home page SHALL suggest tools that answer a narrow question after the genera
 #### Scenario: URL
 - **WHEN** a user types a web address
 - **THEN** DNS Lookup is among the first six suggestions, and tools such as Compression Checker follow after the button
+
+### Requirement: Categories stay in view
+The home page SHALL list the categories in a navigation that stays visible while the user scrolls through the tools. A category SHALL lead to its section, and the section on screen SHALL be marked, also for screen readers.
+
+#### Scenario: Jumping to a category
+- **WHEN** a user picks "Encoding"
+- **THEN** that section comes into view and "Encoding" is marked in the navigation
+
+#### Scenario: Phone
+- **WHEN** the page is 360 px wide
+- **THEN** the categories form one row that scrolls sideways by itself, and the page does not
+
+### Requirement: Recently opened tools
+The home page SHALL offer the tools that were opened last, five at most, and a way to clear them. Only names of tools may be kept, in the browser, and they MUST NOT be sent.
+
+#### Scenario: Coming back
+- **WHEN** a user opens DNS Lookup and returns to the home page
+- **THEN** DNS Lookup is under "Recent"
+
+#### Scenario: Clearing
+- **WHEN** a user clears the recent tools
+- **THEN** nothing about them is left in the browser
