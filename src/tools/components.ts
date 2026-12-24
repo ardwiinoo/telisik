@@ -88,6 +88,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "email-blocklist-checker": dynamic(() => import("./email-blocklist-checker/email-blocklist-checker").then((m) => m.EmailBlocklistChecker)),
   "subnet-calculator": dynamic(() => import("./subnet-calculator/subnet-calculator").then((m) => m.SubnetCalculator)),
   "cidr-converter": dynamic(() => import("./cidr-converter/cidr-converter").then((m) => m.CidrConverter)),
+  "ipv4-to-ipv6": dynamic(() => import("./ipv4-to-ipv6/ipv4-to-ipv6").then((m) => m.Ipv4ToIpv6)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */

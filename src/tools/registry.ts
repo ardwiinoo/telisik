@@ -119,6 +119,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "email-blocklist-checker", name: "Email Blocklist Checker", summary: "Check whether a mail server is on a spam list.", category: "Network", alsoKnownAs: "cek blacklist ip email daftar hitam rbl dnsbl", accepts: ["ip"], narrow: true, runsIn: "server", service: "ten blocklists, through Cloudflare DoH", available: true },
   { slug: "subnet-calculator", name: "Subnet Calculator", summary: "Work out the addresses of a network, and split it.", category: "Network", alsoKnownAs: "kalkulator subnet mask netmask hitung", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "cidr-converter", name: "CIDR Converter", summary: "Turn network blocks into ranges, and ranges into blocks.", category: "Network", alsoKnownAs: "cidr ke range rentang ip", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "ipv4-to-ipv6", name: "IPv4 to IPv6", summary: "Write an IPv4 address in its IPv6 forms, and back.", category: "Network", alsoKnownAs: "ubah ipv4 ke ipv6 konversi", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
