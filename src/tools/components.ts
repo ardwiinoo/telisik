@@ -26,4 +26,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "job-offer-checker": dynamic(() => import("./job-offer-checker/job-offer-checker").then((m) => m.JobOfferChecker)),
   "tracking-link-cleaner": dynamic(() => import("./tracking-link-cleaner/tracking-link-cleaner").then((m) => m.TrackingLinkCleaner)),
   "text-hash": dynamic(() => import("./text-hash/text-hash").then((m) => m.TextHash)),
+  "hmac": dynamic(() => import("./hmac/hmac").then((m) => m.Hmac)),
 };

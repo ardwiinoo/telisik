@@ -17,7 +17,7 @@
 - [x] 3.1 Tracking Link Cleaner; verify tests that only trackers are removed and the rest stays the same
 - [x] 3.2 Lookalike Characters; verify tests for mixed scripts, invisible characters, `xn--` names and real Cyrillic text
 - [x] 3.3 Text Hash; verify tests against Node's hashes
-- [ ] 3.4 HMAC; verify tests against RFC 4231
+- [x] 3.4 HMAC; verify tests against RFC 4231
 - [ ] 3.5 Base64; verify tests for UTF-8, URL-safe input, binary data and broken input
 - [ ] 3.6 Base32; verify tests against RFC 4648
 - [ ] 3.7 Hex & Binary; verify tests for both directions and broken input
