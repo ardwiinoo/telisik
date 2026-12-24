@@ -7,7 +7,7 @@ Prevents Telisik's tools from being abused as a relay for bulk third-party reque
 ## Requirements
 
 ### Requirement: Limit per IP and per tool
-The system SHALL limit the number of requests from each IP address to each tool that runs on the server, counting each tool separately. The DNS Lookup limit is 30 lookups per minute.
+The system SHALL limit the number of requests from each IP address to each tool that runs on the server, counting each tool separately. The DNS Lookup limit is 30 lookups per minute. Tools that use a service with a daily quota SHALL be limited per hour: IP Reputation to 30, File Hash Checker to 10 and URL Scanner to 5 new scans.
 
 #### Scenario: Within the limit
 - **WHEN** one IP makes 30 DNS lookups within one minute
@@ -21,12 +21,20 @@ The system SHALL limit the number of requests from each IP address to each tool 
 - **WHEN** one IP sends 40 lookups at the same time
 - **THEN** exactly 30 are processed and 10 are rejected
 
+#### Scenario: Tool with a quota
+- **WHEN** one IP submits a sixth new scan to URL Scanner within an hour
+- **THEN** the system responds with status 429 and does not contact urlscan.io
+
 ### Requirement: Limit message states the wait
-When the limit is reached, the tool page SHALL tell the user how many seconds remain until they can try again.
+When the limit is reached, the tool page SHALL tell the user how long remains until they can try again, in seconds, or in minutes when it is 2 minutes or more.
 
 #### Scenario: User hits the limit
 - **WHEN** the server responds with 429 and a wait of 20 seconds
 - **THEN** the page says the limit was reached and to try again in 20 seconds
+
+#### Scenario: Long wait
+- **WHEN** the wait is 1,800 seconds
+- **THEN** the page says to try again in 30 minutes
 
 ### Requirement: Original IP is not stored
 The system MUST store IP addresses only as a hash keyed with a secret, and SHALL delete expired limit records within one hour of their expiry while the app is running.

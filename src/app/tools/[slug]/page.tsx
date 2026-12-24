@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { NotConfigured } from "@/components/not-configured";
 import { TOOL_COMPONENTS } from "@/tools/components";
 import { findTool, processingNote, TOOLS } from "@/tools/registry";
 
@@ -25,6 +26,7 @@ export default async function ToolPage({ params }: Props) {
       <h1 className="text-2xl font-semibold tracking-tight">{tool.name}</h1>
       <p className="mt-1">{tool.summary}</p>
       <p className="mt-1 mb-6 text-sm text-muted-foreground">{processingNote(tool)}</p>
+      {tool.needsKey && <NotConfigured slug={tool.slug} service={tool.service} />}
       <ToolComponent />
     </>
   );

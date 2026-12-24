@@ -1,3 +1,4 @@
+import { formatTime } from "@/lib/format";
 import { CopyButton } from "./copy-button";
 
 const TONES = { danger: "border-destructive", accent: "border-primary", neutral: "border-input" };
@@ -65,5 +66,39 @@ export function ExampleButton({ onClick, children }: { onClick: () => void; chil
     <button type="button" onClick={onClick} className="text-foreground underline underline-offset-4">
       {children}
     </button>
+  );
+}
+
+/** One value per row, each with its own copy button and an optional note. */
+export function RowList({ items, what }: { items: { value: string; note?: React.ReactNode }[]; what: string }) {
+  return (
+    <ul className="divide-y border-y">
+      {items.map(({ value, note }, index) => (
+        <li key={index} className="flex flex-wrap items-start justify-end gap-x-3 py-1.5">
+          <span className="min-w-0 flex-1 basis-40 font-mono text-sm leading-7 wrap-anywhere">{value}</span>
+          {note && <span className="text-xs leading-7 text-muted-foreground">{note}</span>}
+          <CopyButton value={value} what={`${what} ${value}`} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 wrap-anywhere">
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+/** Small print under results: when they were fetched and what they do not cover. */
+export function Footnote({ checkedAt, children }: { checkedAt?: string; children?: React.ReactNode }) {
+  return (
+    <p className="mt-6 text-sm text-muted-foreground">
+      {checkedAt && `Checked ${formatTime(checkedAt)}. `}
+      {children}
+    </p>
   );
 }

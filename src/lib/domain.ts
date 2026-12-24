@@ -26,3 +26,5 @@ export function parseDomain(input: string): string | null {
     !/^\d+$/.test(labels.at(-1)!);
   return isName ? host : null;
 }
+
+export const INVALID_DOMAIN = "Enter a domain name, such as example.com.";

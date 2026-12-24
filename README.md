@@ -1,9 +1,10 @@
 # Telisik
 
 Check before you trust: a set of OSINT and security tools for links, domains, files and accounts.
-No login, and lookups are not stored.
+No login. Recent results are cached for up to a day without any trace of who asked.
 
 20 tools are planned. Those that are not built yet are listed in the app as "Not available yet".
+Three tools need a free API key, see `.env.example`. Without it they say "Not configured".
 
 ## Run it locally
 
@@ -20,7 +21,7 @@ Open http://localhost:3000. Database migrations run when the server starts.
 
 | Command | What it does |
 |---|---|
-| `pnpm test` | Unit tests, plus rate limit tests that need `pnpm db:up` |
+| `pnpm test` | Unit tests, plus rate limit and cache tests that need `pnpm db:up` |
 | `pnpm lint` and `pnpm typecheck` | Static checks |
 | `pnpm db:generate` | Create a migration after changing `src/db/schema.ts` |
 | `pnpm db:down` | Stop the local database |
@@ -36,7 +37,11 @@ Rules for every tool:
 
 - Never log what the user typed, and never put it in a path or query string. Pass it in the URL fragment or a POST body.
 - Files, passwords and tokens stay in the browser. Give their fields no `name`, so the browser cannot submit them.
+- Open an address that came from a user only with `safeFetch`. It refuses private networks, also behind redirects.
+- Ask fixed third parties with `askService`, and wrap slow or limited ones in `cached`.
 - Throw `ToolError` with a message that tells the user what to do next.
+
+VirusTotal's public API and Shodan InternetDB are for non-commercial use only.
 
 ## Deploy
 

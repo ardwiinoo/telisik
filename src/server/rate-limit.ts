@@ -27,7 +27,8 @@ export async function consumeRateLimit(
     })
     .returning({
       count: rateLimits.count,
-      retryAfterSeconds: sql<number>`greatest(1, ceil(extract(epoch from ${rateLimits.resetAt} - now())))::int`,
+      // Requests that waited for each other can see a start time slightly later than their own.
+      retryAfterSeconds: sql<number>`least(${limit.windowSeconds}, greatest(1, ceil(extract(epoch from ${rateLimits.resetAt} - now()))))::int`,
     });
   return { allowed: row.count <= limit.max, retryAfterSeconds: row.retryAfterSeconds };
 }
