@@ -22,4 +22,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "security-headers": dynamic(() => import("./security-headers/security-headers").then((m) => m.SecurityHeaders)),
   "tech-detector": dynamic(() => import("./tech-detector/tech-detector").then((m) => m.TechDetector)),
   "web-archive": dynamic(() => import("./web-archive/web-archive").then((m) => m.WebArchive)),
+  "lookalike-characters": dynamic(() => import("./lookalike-characters/lookalike-characters").then((m) => m.LookalikeCharacters)),
 };

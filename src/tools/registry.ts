@@ -55,6 +55,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "jwt-decoder", name: "JWT Decoder", summary: "Read the contents and expiry of a JSON Web Token.", category: "Developer", alsoKnownAs: "baca token", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "dork-builder", name: "Dork Builder", summary: "Build precise search engine queries.", category: "Research", alsoKnownAs: "pencarian google", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "lost-phone-guide", name: "Lost Phone Guide", summary: "Steps to secure your accounts after losing your phone.", category: "Guide", alsoKnownAs: "hp hilang ponsel dicuri", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "lookalike-characters", name: "Lookalike Characters", summary: "Find letters that imitate others, and invisible ones.", category: "Anti-fraud", alsoKnownAs: "karakter tiruan homoglyph punycode huruf palsu", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
