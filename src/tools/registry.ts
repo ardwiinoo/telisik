@@ -92,6 +92,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "caa-lookup", name: "CAA Lookup", summary: "See who may make certificates for a domain.", category: "Domain", alsoKnownAs: "izin penerbit sertifikat ssl", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
   { slug: "dns-propagation", name: "DNS Propagation", summary: "Compare what public DNS services answer after a change.", category: "Domain", alsoKnownAs: "propagasi dns perubahan menyebar", accepts: ["domain"], runsIn: "server", service: "six public DNS services", available: true },
   { slug: "dnssec-checker", name: "DNSSEC Checker", summary: "Check whether the DNS of a domain is signed and valid.", category: "Domain", alsoKnownAs: "cek tanda tangan dns", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "domain-age", name: "Domain Age", summary: "Find out how old a domain is.", category: "Domain", alsoKnownAs: "umur domain usia kapan dibuat", accepts: ["domain"], runsIn: "server", service: "domain registries (RDAP)", available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

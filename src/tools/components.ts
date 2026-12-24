@@ -62,6 +62,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "caa-lookup": dynamic(() => import("./caa-lookup/caa-lookup").then((m) => m.CaaLookup)),
   "dns-propagation": dynamic(() => import("./dns-propagation/dns-propagation").then((m) => m.DnsPropagation)),
   "dnssec-checker": dynamic(() => import("./dnssec-checker/dnssec-checker").then((m) => m.DnssecChecker)),
+  "domain-age": dynamic(() => import("./domain-age/domain-age").then((m) => m.DomainAge)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */

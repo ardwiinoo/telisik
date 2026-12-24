@@ -15,7 +15,7 @@
 - [x] 2.5 CAA Lookup; verify tests for inheritance and `;`
 - [x] 2.6 DNS Propagation; verify tests for order, differences and failing services
 - [x] 2.7 DNSSEC Checker; verify against a valid, an unsigned and a broken domain
-- [ ] 2.8 Domain Age; verify tests for new, old and unknown dates
+- [x] 2.8 Domain Age; verify tests for new, old and unknown dates
 - [ ] 2.9 Domain Availability; verify tests for taken, free and unknown
 - [ ] 2.10 Punycode Converter; verify tests in both directions
 
