@@ -70,6 +70,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "morse-code", name: "Morse Code", summary: "Translate text to Morse code, or back.", category: "Encoding", alsoKnownAs: "sandi morse", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "hash-identifier", name: "Hash Identifier", summary: "Find out what kind of hash you are looking at.", category: "Encoding", alsoKnownAs: "identifikasi jenis hash", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "url-defanger", name: "URL Defanger", summary: "Make dangerous links safe to share in a report.", category: "Research", alsoKnownAs: "defang url ioc jinakkan link", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "log-extractor", name: "Log Extractor", summary: "Pull links, IP addresses and emails out of a log.", category: "Research", alsoKnownAs: "ekstrak url ip email dari log ioc", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
