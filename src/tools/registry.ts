@@ -49,7 +49,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "password-generator", name: "Password Generator", summary: "Create a strong random password.", category: "Account", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "exif-reader", name: "EXIF Reader & Remover", summary: "See and remove hidden data in a photo, such as its location.", category: "File", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "jwt-decoder", name: "JWT Decoder", summary: "Read the contents and expiry of a JSON Web Token.", category: "Developer", accepts: [], runsIn: "browser", service: null, available: true },
-  { slug: "dork-builder", name: "Dork Builder", summary: "Build precise search engine queries.", category: "Research", accepts: [], runsIn: "browser", service: null, available: false },
+  { slug: "dork-builder", name: "Dork Builder", summary: "Build precise search engine queries.", category: "Research", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "lost-phone-guide", name: "Lost Phone Guide", summary: "Steps to secure your accounts after losing your phone.", category: "Guide", accepts: [], runsIn: "browser", service: null, available: false },
 ];
 
