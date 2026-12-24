@@ -1,11 +1,15 @@
+import type { Judgement } from "@/lib/verdict";
 import { makeReport, type Report } from "@/lib/report";
 import { decodeNames, inspect } from "@/tools/lookalike-characters/lookalikes";
 import { findImitation } from "@/tools/lookalike-domains/brands";
+import { isShortLink } from "@/tools/job-offer-checker/address-rules";
 import { parseDomain } from "@/lib/domain";
 import { toolHref } from "@/tools/registry";
 import { readPayment, type Payment } from "./qris";
 
 type Row = { label: string; value: string };
+/** For codes that are explained but not judged: nothing in them shows who made them. */
+const info = (title: string, text: string): Judgement => ({ level: "neutral", title, reasons: [text] });
 type Parts = Omit<Report, "subject" | "checkedAt">;
 
 /** Shown in full and never opened. */
@@ -24,26 +28,30 @@ function readPairs(text: string): Map<string, string> {
 function explainLink(text: string): Parts {
   const url = new URL(text);
   const host = decodeNames(url.hostname);
-  const imitation = findImitation(url.hostname);
-  const remarks = [
-    ...(url.protocol === "http:" ? ["The connection is not encrypted. Do not enter anything there."] : []),
-    ...(url.username ? [`The part before the @ is only decoration. The link goes to ${host}.`] : []),
-    ...(/\.(?:apk|xapk|apks|exe|msi|scr)$/i.test(url.pathname) ? ["It downloads a program. Do not install apps from a QR code."] : []),
-  ];
-  const domain = parseDomain(url.hostname);
-  const isSuspicious = imitation !== null || inspect(host).findings.length > 0;
   return {
-    notice: isSuspicious
-      ? { tone: "danger", title: "This link imitates another name", text: imitation ? `It resembles ${imitation.name}, whose official address is ${imitation.official}. Do not open it.` : "It has letters that only look like ordinary ones. Do not open it." }
-      : { tone: "neutral", title: `A link to ${host}`, text: "Is that the site you expect? A sticker can be put over the real code, so check the name before you open it." },
+    notice: judgeLink(url, host),
     rows: [content(text), { label: "Domain", value: host }],
-    remarks,
     links: [
       { label: "Open it in a remote browser with URL Scanner", href: toolHref("url-scanner", text) },
       { label: "See where a short link leads", href: toolHref("short-link-expander", text) },
-      ...(domain ? [{ label: "See how old the domain is", href: toolHref("domain-age", domain) }] : []),
+      ...(parseDomain(url.hostname) ? [{ label: "See how old the domain is", href: toolHref("domain-age", parseDomain(url.hostname)!) }] : []),
     ],
   };
+}
+
+function judgeLink(url: URL, host: string): Judgement {
+  const imitation = findImitation(url.hostname);
+  const isProgram = /\.(?:apk|xapk|apks|exe|msi|scr)$/i.test(url.pathname);
+  const doubts = [
+    ...(inspect(host).findings.length > 0 ? ["It has letters that only look like ordinary ones"] : []),
+    ...(url.username ? [`The part before the @ is only decoration. The link goes to ${host}`] : []),
+    ...(isShortLink(url.hostname) ? ["It is a short link, which hides where it leads"] : []),
+    ...(url.protocol === "http:" ? ["The connection is not encrypted"] : []),
+  ];
+  if (imitation) return { level: "danger", title: "This link imitates another name", reasons: [`It resembles ${imitation.name}, whose official address is ${imitation.official}`, ...doubts], advice: "Do not open it." };
+  if (isProgram) return { level: "danger", title: "This link downloads a program", reasons: ["The address ends in the name of a program", ...doubts], advice: "Do not install apps from a QR code. Use the official app shop." };
+  if (doubts.length > 0) return { level: "caution", title: `A link to ${host}`, reasons: doubts, advice: "Look closer with the tools below before you open it, and enter nothing there until you are sure." };
+  return { level: "safe", title: `A link to ${host}`, reasons: ["It imitates no well-known name, and hides nothing in the address"], advice: "Check that it is the site you expect, because a sticker can be put over the real code. This result is no guarantee." };
 }
 
 function explainPayment(text: string, payment: Payment): Parts {
@@ -58,9 +66,9 @@ function explainPayment(text: string, payment: Payment): Parts {
     content(text),
   ];
   if (!isIntact)
-    return { notice: { tone: "danger", title: "Do not pay this code", text: "Its checksum is wrong, so it was changed or read incorrectly. Ask the shop for another way to pay." }, rows };
+    return { notice: { level: "danger", title: "Do not pay this code", reasons: ["Its checksum is wrong, so it was changed or read incorrectly"], advice: "Ask the shop for another way to pay." }, rows };
   return {
-    notice: { tone: "neutral", title: `${isQris ? "A QRIS payment" : "A payment"} to ${merchant}`, text: "Compare this name with the shop, and again in your banking app before you confirm. Fraudsters put stickers with their own code over the real one." },
+    notice: info(`${isQris ? "A QRIS payment" : "A payment"} to ${merchant}`, "Compare this name with the shop, and again in your banking app before you confirm. Fraudsters put stickers with their own code over the real one."),
     rows,
     remarks: isQris ? [] : ["This is a payment code from outside the Indonesian QRIS system."],
   };
@@ -70,7 +78,7 @@ function explainWifi(text: string): Parts {
   const pairs = readPairs(text.slice(5));
   const isOpen = !pairs.get("P") || /^nopass$/i.test(pairs.get("T") ?? "nopass");
   return {
-    notice: { tone: "neutral", title: `Joins the Wi-Fi network ${pairs.get("S") ?? "without a name"}`, text: "Join only when you know who runs it. The owner of a network can see which sites you visit." },
+    notice: info(`Joins the Wi-Fi network ${pairs.get("S") ?? "without a name"}`, "Join only when you know who runs it. The owner of a network can see which sites you visit."),
     rows: [
       { label: "Network", value: pairs.get("S") ?? "not given" },
       { label: "Security", value: isOpen ? "none" : pairs.get("T")! },
@@ -91,7 +99,7 @@ function explainContact(text: string): Parts {
       });
   const hasFullName = lines.some(([name]) => name === "FN");
   const rows = lines.filter(([name, value]) => CARD[name] && value && !(name === "N" && hasFullName)).map(([name, value]) => ({ label: CARD[name], value }));
-  return { notice: { tone: "neutral", title: "A contact", text: "Anyone can write any name in it. Check a phone number or account on the official site before you trust it." }, rows };
+  return { notice: info("A contact", "Anyone can write any name in it. Check a phone number or account on the official site before you trust it."), rows };
 }
 
 const SCHEMES: Record<string, [title: string, text: string]> = {
@@ -108,14 +116,14 @@ function explainOther(text: string): Parts {
   const scheme = /^[a-z][a-z0-9+.-]*:/i.exec(text)?.[0].toLowerCase() ?? "";
   if (scheme === "otpauth:")
     return {
-      notice: { tone: "danger", title: "The key of a two-step login", text: "Whoever has this code can make your one-time codes. Do not share the picture, and delete it when you no longer need it." },
+      notice: { level: "caution", title: "The key of a two-step login", reasons: ["Whoever has this code can make your one-time codes"], advice: "Do not share the picture, and delete it when you no longer need it." },
       rows: [content(text)],
       links: [{ label: "Get its codes with TOTP Codes", href: "/tools/totp-codes" }],
     };
-  if (SCHEMES[scheme]) return { notice: { tone: "neutral", title: SCHEMES[scheme][0], text: SCHEMES[scheme][1] }, rows: [content(text)] };
+  if (SCHEMES[scheme]) return { notice: info(SCHEMES[scheme][0], SCHEMES[scheme][1]), rows: [content(text)] };
   if (scheme && !/^https?:$/.test(scheme) && /^[a-z][a-z0-9+.-]*:\S+$/i.test(text) && !/^\w+:\d+$/.test(text))
-    return { notice: { tone: "neutral", title: "Opens an app", text: `It starts whichever app handles "${scheme}" on your phone. Scan it only inside the app it is meant for.` }, rows: [content(text)] };
-  return { notice: { tone: "neutral", title: "Plain text", text: "It does nothing by itself." }, rows: [content(text)] };
+    return { notice: info("Opens an app", `It starts whichever app handles "${scheme}" on your phone. Scan it only inside the app it is meant for.`), rows: [content(text)] };
+  return { notice: info("Plain text", "It does nothing by itself."), rows: [content(text)] };
 }
 
 export function explainCode(text: string): Report {

@@ -17,7 +17,7 @@ Tools that judge a risk say so in a line of text with a thin edge in red, amber 
 
 ### Modified Capabilities
 
-None.
+- `domain-registration`, `job-offer-checker`, `scam-awareness`: they use the levels instead of their own words, and a domain counts as new under 30 days instead of 90.
 
 ## Impact
 

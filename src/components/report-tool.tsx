@@ -31,12 +31,14 @@ type Options<Result extends Report> = {
   /** Small print under the result: what it does not cover. */
   about?: ReactNode;
   exported?: (result: Result) => unknown;
+  /** The tool judges a risk: every report of it has a level. */
+  risk?: true;
   /** Shown between the conclusion and the facts. */
   extra?: (result: Result) => ReactNode;
 };
 
 /** Makes the page of a server tool that answers with a report. */
-export function reportTool<Result extends Report = Report>({ slug, field, example, button = "Check", about, extra, ...options }: Options<Result>) {
+export function reportTool<Result extends Report = Report>({ slug, field, example, button = "Check", about, risk, extra, ...options }: Options<Result>) {
   const known = FIELDS[field as keyof typeof FIELDS] as (typeof FIELDS)["url"] | undefined;
   const { label = known!.label, parse = known!.parse, invalid = known!.invalid, ...rest } = options;
   return function ReportTool() {
@@ -51,6 +53,7 @@ export function reportTool<Result extends Report = Report>({ slug, field, exampl
         invalid={invalid}
         title={(report) => report.subject}
         filename={(report) => `telisik-${slug}-${fileName(report.subject)}.json`}
+        judge={risk && (({ notice }) => (notice.level ? notice : null))}
         {...rest}
       >
         {(report) => (
@@ -69,9 +72,12 @@ export function ReportView({ report, about, children }: { report: Report; about?
   const { notice, rows = [], lists = [], remarks = [], links = [], checkedAt } = report;
   return (
     <>
-      <Notice tone={notice.tone} title={notice.title}>
-        {notice.text}
-      </Notice>
+      {/* A verdict stands above the report, where it is also seen while loading. */}
+      {notice.level === undefined && (
+        <Notice tone={notice.tone} title={notice.title}>
+          {notice.text}
+        </Notice>
+      )}
       {children}
       {rows.length > 0 && (
         <div className="mt-6">

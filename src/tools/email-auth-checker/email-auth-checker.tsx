@@ -5,15 +5,9 @@ import { Footnote, Notice, ResultSection, RowList } from "@/components/result";
 import { ServerTool } from "@/components/server-tool";
 import { INVALID_DOMAIN, parseDomain } from "@/lib/domain";
 import { toolHref } from "@/tools/registry";
-import type { Dmarc, EmailAuthResult, Mail, Spf, SpfAll, Verdict } from "./types";
+import { judgeEmailAuth } from "./judge";
+import type { Dmarc, EmailAuthResult, Mail, Spf, SpfAll } from "./types";
 
-const VERDICTS: Record<Verdict, { tone: "danger" | "accent" | "neutral"; title: string; text: string }> = {
-  rejected: { tone: "accent", title: "Forged mail is rejected", text: "Receivers that follow DMARC refuse mail that pretends to come from this domain." },
-  marked: { tone: "accent", title: "Forged mail is marked as spam", text: "Receivers that follow DMARC put mail that pretends to come from this domain in spam." },
-  partly: { tone: "danger", title: "Some forged mail gets through", text: "The policy covers only part of the mail that pretends to come from this domain." },
-  open: { tone: "danger", title: "Forged mail can still arrive", text: "Nothing tells receivers to stop mail that pretends to come from this domain. To start, publish a DMARC record at _dmarc with v=DMARC1; p=none; rua=mailto: and your address, then tighten the policy." },
-  unknown: { tone: "neutral", title: "No conclusion", text: "The DMARC record could not be fetched. Check again in a moment." },
-};
 const ALL: Record<SpfAll, string> = {
   "-": "Mail from other servers fails the check (-all).",
   "~": "Mail from other servers is suspicious (~all).",
@@ -32,6 +26,7 @@ export function EmailAuthChecker() {
       example="example.com"
       parse={parseDomain}
       invalid={INVALID_DOMAIN}
+      judge={(result) => (result.status === "checked" ? judgeEmailAuth(result) : null)}
       title={(result) => result.domain}
       filename={(result) => (result.status === "checked" ? `telisik-email-${result.domain}.json` : null)}
     >
@@ -40,9 +35,6 @@ export function EmailAuthChecker() {
           <Notice title="Not found in DNS">Check the spelling. If it is right, the domain is not registered or has been turned off.</Notice>
         ) : (
           <>
-            <Notice tone={VERDICTS[result.verdict].tone} title={VERDICTS[result.verdict].title}>
-              {VERDICTS[result.verdict].text}
-            </Notice>
             <DmarcSection dmarc={result.dmarc} />
             <SpfSection spf={result.spf} />
             <MailSection mail={result.mail} />

@@ -9,6 +9,7 @@ import { callTool } from "@/lib/call-tool";
 import { formatDate } from "@/lib/format";
 import { ToolError } from "@/lib/tool-error";
 import { hashFile } from "./hash-file";
+import { judgeHash } from "./judge";
 import { INVALID_HASH, parseHash, type HashResult } from "./types";
 
 /** EICAR, a harmless file that every antivirus flags on purpose. */
@@ -114,6 +115,7 @@ export function FileHashChecker() {
       <ToolOutput
         state={state}
         onRetry={(hash) => void start(hash)}
+        judge={judgeHash}
         title={(result) => result.hash}
         filename={(result) => (result.status === "known" ? `telisik-file-${result.hash.slice(0, 12)}.json` : null)}
       >
@@ -125,15 +127,7 @@ export function FileHashChecker() {
 
 function Report({ result }: { result: HashResult }) {
   if (result.status === "unknown")
-    return (
-      <>
-        <Notice title="Never seen before">
-          VirusTotal does not know this file. That is neither good nor bad: your own documents are unknown too, and so is brand new malware. Do
-          not open a program from someone you do not trust.
-        </Notice>
-        <Footnote checkedAt={result.checkedAt} />
-      </>
-    );
+    return <Footnote checkedAt={result.checkedAt} />;
   const { flagged, engines, threat, type, analysedAt, sha256 } = result;
   const rows = [
     ["Flagged by", `${flagged} of ${engines} antivirus engines`],
@@ -143,22 +137,7 @@ function Report({ result }: { result: HashResult }) {
   ].flatMap(([label, value]) => (value ? [{ label: label!, value }] : []));
   return (
     <>
-      {flagged === 0 && (
-        <Notice title="No engine flags this file">New malware is often not recognised yet, so this is a good sign but no guarantee.</Notice>
-      )}
-      {flagged > 0 && flagged < 5 && (
-        <Notice tone="danger" title="A few engines flag this file">
-          It can be a false alarm, which is common for small or new programs. Do not open it until you are sure where it came from.
-        </Notice>
-      )}
-      {flagged >= 5 && (
-        <Notice tone="danger" title="This file is known as malware">
-          Do not open it. Delete it, and scan your device if you already did open it.
-        </Notice>
-      )}
-      <div className="mt-6">
-        <ValueList items={rows} />
-      </div>
+      <ValueList items={rows} />
       <Footnote checkedAt={result.checkedAt}>
         <ExternalLink href={`https://www.virustotal.com/gui/file/${sha256}`}>Full report on VirusTotal</ExternalLink>
       </Footnote>

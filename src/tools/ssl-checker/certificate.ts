@@ -1,6 +1,7 @@
 import type { DetailedPeerCertificate } from "node:tls";
 import { formatTime, plural } from "@/lib/format";
 import { makeReport, type Report } from "@/lib/report";
+import type { Judgement } from "@/lib/verdict";
 import { ToolError } from "@/lib/tool-error";
 import { readTls, type TlsAnswer } from "@/server/safe-tls";
 
@@ -82,12 +83,12 @@ export async function checkCertificate(domain: string, read: (domain: string) =>
   });
 }
 
-function judge(problem: string | null, daysLeft: number): Report["notice"] {
+function judge(problem: string | null, daysLeft: number): Judgement {
   if (problem) {
     const [title, text] = PROBLEMS[problem] ?? ["The certificate is not trusted", `Browsers will probably show a warning. The reason given is ${problem}.`];
-    return { tone: "danger", title, text };
+    return { level: "danger", title, reasons: [text], advice: "As a visitor, do not enter anything there. As the owner, fix it now." };
   }
   if (daysLeft < SOON_DAYS)
-    return { tone: "danger", title: daysLeft < 1 ? "Valid, but expires today" : `Valid, but expires in ${plural(daysLeft, "day")}`, text: "Most sites renew earlier, so check that the automatic renewal works." };
-  return { tone: "accent", title: `Valid for another ${plural(daysLeft, "day")}`, text: "This shows that the connection is encrypted and belongs to this domain. It does not show that the site is honest." };
+    return { level: "caution", title: daysLeft < 1 ? "Valid, but expires today" : `Valid, but expires in ${plural(daysLeft, "day")}`, reasons: ["Most sites renew earlier"], advice: "If it is your site, check that the automatic renewal works." };
+  return { level: "safe", title: `Valid for another ${plural(daysLeft, "day")}`, reasons: ["The connection is encrypted and belongs to this domain"], advice: "Still check who runs the site. This is no guarantee, because dishonest sites have valid certificates too." };
 }

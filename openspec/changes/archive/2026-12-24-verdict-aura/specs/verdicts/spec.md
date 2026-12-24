@@ -33,9 +33,13 @@ The colour SHALL change from neutral to the level once, within 900 ms. While loa
 - **WHEN** the device asks for reduced motion
 - **THEN** no light moves or pulses
 
-### Requirement: Approval before use
-The five levels SHALL be shown on a preview page that is not linked and not indexed. Tools MUST NOT use the component before the owner has approved it.
+### Requirement: Fixed rules per tool
+Every tool that judges a risk SHALL derive its level from fixed, tested rules, and use the same component to show it. Changes to the levels need the approval of the owner.
 
-#### Scenario: Opening the preview
-- **WHEN** the owner opens `/preview/verdict`
-- **THEN** all five levels, the loading state and a view without colour can be seen
+#### Scenario: The same input twice
+- **WHEN** a service gives the same answer twice
+- **THEN** the level is the same
+
+#### Scenario: Tool without a judgement
+- **WHEN** a tool only explains or converts something, such as a DNS lookup
+- **THEN** its result has no verdict

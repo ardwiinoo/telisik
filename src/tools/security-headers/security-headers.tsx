@@ -2,10 +2,11 @@
 
 import { CircleAlertIcon, CircleCheckIcon, CircleXIcon } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
-import { Footnote, Notice, ResultSection } from "@/components/result";
+import { Footnote, ResultSection } from "@/components/result";
 import { ServerTool } from "@/components/server-tool";
 import { plural } from "@/lib/format";
 import { INVALID_URL, parseWebUrl } from "@/lib/web-url";
+import { judgeHeaders } from "./judge";
 import type { Check, HeadersResult, Rating } from "./types";
 
 const RATINGS: Record<Rating, { label: string; Icon: typeof CircleCheckIcon; className: string }> = {
@@ -24,21 +25,12 @@ export function SecurityHeaders() {
       example="example.com"
       parse={parseWebUrl}
       invalid={INVALID_URL}
+      judge={judgeHeaders}
       title={(result) => result.url}
       filename={(result) => `telisik-headers-${new URL(result.url).hostname}.json`}
     >
-      {({ checks, cookies, status, checkedAt }) => (
+      {({ checks, cookies, checkedAt }) => (
         <>
-          <p className="mb-4">
-            {checks.filter((check) => check.rating === "good").length} of {checks.length} protections are good.
-          </p>
-          {status >= 400 && (
-            <div className="mb-4">
-              <Notice tone="neutral" title={`The site answered with an error (${status})`}>
-                It may block automatic visits, so a browser could get different headers.
-              </Notice>
-            </div>
-          )}
           <ul className="divide-y border-y">
             {checks.map((check) => (
               <Row key={check.name} check={check} />

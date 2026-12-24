@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { CheckBox } from "@/components/form";
-import { ExampleButton, Footnote, Notice, ResultSection } from "@/components/result";
+import { ExampleButton, Footnote, ResultSection } from "@/components/result";
 import { Input } from "@/components/ui/input";
+import { VerdictAura, VerdictRegion } from "@/components/verdict-aura";
+import { failedCheck } from "@/lib/verdict";
 import { loadEstimator, type Strength } from "./estimate";
 
 type Estimator = Awaited<ReturnType<typeof loadEstimator>>;
@@ -55,15 +57,11 @@ export function PasswordStrength() {
         </p>
       </div>
 
-      <div aria-live="polite" className="mt-8 empty:hidden">
-        {state.status === "loading" && <p className="text-muted-foreground">Loading the word lists</p>}
-        {state.status === "failed" && <Notice tone="danger">The word lists could not be loaded. Check your connection, then type again.</Notice>}
-        {state.status === "done" && (
-          <Notice tone={state.strength.tone} title={state.strength.title}>
-            {state.strength.text}
-          </Notice>
-        )}
-      </div>
+      <VerdictRegion>
+        {state.status === "loading" && <VerdictAura key="aura" loading="Loading the word lists" />}
+        {state.status === "failed" && <VerdictAura key="aura" {...failedCheck("The word lists could not be loaded. Check your connection, then type again.")} />}
+        {state.status === "done" && <VerdictAura key="aura" {...state.strength.judgement} />}
+      </VerdictRegion>
       {state.status === "done" && <Details strength={state.strength} isShown={isShown} />}
       <Footnote>
         An estimate. It knows nothing about you, so your own names and dates are weaker than shown. A strong password can still be known from a leak:{" "}

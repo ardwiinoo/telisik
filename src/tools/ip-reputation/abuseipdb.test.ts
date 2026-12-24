@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mock, test } from "node:test";
 import { checkReputation } from "./abuseipdb";
-import { levelOf } from "./types";
+import { judgeReputation } from "./judge";
 
 // Shortened from the documentation, with the fields of a real answer.
 const data = {
@@ -30,5 +30,6 @@ test("explains a used up quota and a rejected key without showing it", async () 
 });
 
 test("grades the score", () => {
-  assert.deepEqual([[0, 0], [0, 3], [10, 5], [30, 9], [80, 120]].map(([score, reports]) => levelOf({ score, reports })), ["none", "low", "low", "medium", "high"]);
+  const level = (score: number, reports: number) => judgeReputation({ score, reports, reporters: 1, lastReportedAt: null }).level;
+  assert.deepEqual([level(0, 0), level(0, 3), level(1, 0), level(49, 9), level(50, 9), level(100, 120)], ["safe", "caution", "caution", "caution", "danger", "danger"]);
 });

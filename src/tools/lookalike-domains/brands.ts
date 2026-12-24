@@ -104,6 +104,11 @@ export function findImitation(host: string): Imitation | null {
   const spelled = BRANDS.find(({ official }) => official.some((domain) => `.${host}`.includes(`.${domain}.`)));
   if (spelled) return { name: spelled.name, official: spelled.official[0] };
 
+  // The official address itself, in letters that only look like it.
+  const { plain: readAs, findings } = inspect(decodeNames(host));
+  const copied = findings.length > 0 && BRANDS.find(({ official }) => official.some((domain) => isOn(readAs, domain)));
+  if (copied) return { name: copied.name, official: copied.official[0] };
+
   const shown = inspect(decodeNames(before)).plain.normalize("NFD").replace(/\p{M}/gu, "");
   const parts = shown.split(/[.-]/).filter((part) => part && part !== "www");
   const plain = parts.map((part) => (/[a-z]/.test(part) ? part.replace(/[013458]/g, (digit) => DIGITS[digit]).replaceAll("vv", "w").replaceAll("rn", "m") : part));

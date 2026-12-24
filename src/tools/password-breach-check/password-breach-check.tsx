@@ -2,9 +2,11 @@
 
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Notice } from "@/components/result";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { VerdictAura, VerdictRegion } from "@/components/verdict-aura";
+import { failedCheck } from "@/lib/verdict";
+import { judgeCount } from "./judge";
 import { countBreaches } from "./pwned";
 
 type State =
@@ -84,32 +86,17 @@ export function PasswordBreachCheck() {
         </p>
       </form>
 
-      <div role="status" className="mt-8">
-        {state.status === "loading" && <p className="text-muted-foreground">Checking known breaches</p>}
+      <VerdictRegion>
+        {state.status === "loading" && <VerdictAura key="aura" loading="Checking known breaches" />}
         {state.status === "failed" && (
-          <Notice tone="danger">
-            <p>{state.message}</p>
+          <VerdictAura key="aura" {...failedCheck(state.message)}>
             <Button variant="outline" className="mt-3" onClick={() => void check()}>
               Try again
             </Button>
-          </Notice>
+          </VerdictAura>
         )}
-        {state.status === "done" &&
-          (state.count > 0 ? (
-            <Notice
-              tone="danger"
-              title={`Seen ${state.count.toLocaleString("en-US")} ${state.count === 1 ? "time" : "times"} in known breaches`}
-            >
-              Stop using this password everywhere. Attackers try leaked passwords first. Choose a different one for
-              each account and turn on two-step verification.
-            </Notice>
-          ) : (
-            <Notice title="Not found in known breaches">
-              This does not make it a strong password. A short or common one can still be guessed, and new breaches
-              keep appearing.
-            </Notice>
-          ))}
-      </div>
+        {state.status === "done" && <VerdictAura key="aura" {...judgeCount(state.count)} />}
+      </VerdictRegion>
     </>
   );
 }

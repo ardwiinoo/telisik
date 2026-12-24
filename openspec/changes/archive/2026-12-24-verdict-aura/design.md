@@ -12,7 +12,7 @@ PRD phase 3 sets the levels, the light behind the card and the conditions. It li
 - **Failed has a dashed edge and no colour**, so it cannot be mistaken for a good result.
 - **Info for tools without a judgement** stays as it is today: DNS, formatters and decoders do not get a card around their result.
 
-## Rules per tool, for approval
+## Rules per tool, approved on 2026-12-24
 
 | Tool | High risk | Needs a look | No signs of danger |
 |---|---|---|---|
@@ -33,6 +33,19 @@ PRD phase 3 sets the levels, the light behind the card and the conditions. It li
 | Security Headers, HSTS, Cookie, SPF/DMARC | | something is missing | complete |
 
 A level never gets better because something could not be checked. When the main check fails, the level is Could not be checked.
+
+Cases the table leaves open:
+
+- **QR Code Reader:** a link to a program and a payment code with a wrong checksum are High risk. The key of a two-step login and a link over http need a look. Payments, Wi-Fi, contacts and plain text are Info, because nothing in them shows who made them.
+- **File Type Checker:** a program under its own name needs a look, and so does a damaged archive. An unknown type could not be checked.
+- **Email Header Analyzer:** when DMARC passed, a failed SPF or DKIM only needs a look, because forwarding breaks them for honest mail.
+- **Online Shop Checklist:** Info until the first answer.
+- **Domain Age:** an unregistered domain is Info, an unknown age could not be checked.
+- **Cookie Checker:** missing means tracking without consent, no Secure, a session that scripts can read, or a cookie that browsers refuse.
+- **SPF and DMARC:** a missing address for reports does not count, because it does not let forged mail through.
+- **HSTS:** a domain on the preload list is complete whatever its header says.
+
+Where it is: a tool returns a `Judgement` (level, title, reasons, advice). Server tools pass it as `judge`, reports carry it as their `notice`. The card stays on the page from loading to result, so the light goes from one into the other. A report in the cache keeps its old shape, so the cache name of Lookalike Domains got a number.
 
 ## Risks
 

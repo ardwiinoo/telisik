@@ -1,10 +1,12 @@
+import type { Conclusion } from "@/lib/verdict";
+
 /** What most server tools answer: a conclusion, facts, lists and advice. Shown by `reportTool`. */
 export type Report = {
   /** What was checked, such as a domain. */
   subject: string;
   checkedAt: string;
-  /** The answer in one sentence. */
-  notice: { tone: "danger" | "accent" | "neutral"; title: string; text?: string };
+  /** The answer. It has a level when the tool judges a risk. */
+  notice: Conclusion;
   rows?: { label: string; value: string }[];
   lists?: ReportList[];
   /** Things worth fixing or knowing. */

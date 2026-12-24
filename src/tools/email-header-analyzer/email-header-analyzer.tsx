@@ -4,7 +4,9 @@ import { useState } from "react";
 import { ExportJsonButton } from "@/components/export-json-button";
 import { ExampleButton, Notice, ResultSection, ValueList } from "@/components/result";
 import { Textarea } from "@/components/ui/textarea";
+import { VerdictAura, VerdictRegion } from "@/components/verdict-aura";
 import { analyzeHeaders, METHODS, type Analysis, type Hop } from "./analyze";
+import { judgeHeaders } from "./judge";
 import { EXAMPLE_HEADERS } from "./example";
 
 export function EmailHeaderAnalyzer() {
@@ -30,37 +32,17 @@ export function EmailHeaderAnalyzer() {
         <ExampleButton onClick={() => setText(EXAMPLE_HEADERS)}>Try an example</ExampleButton>
       </p>
 
-      <div aria-live="polite" className="mt-8">
+      <div aria-live="polite" className="mt-8 empty:hidden">
         {text.trim() && !analysis && (
           <Notice title="These do not look like email headers">
             Copy the text that starts with lines such as Received: and From:, not the message itself. Most
             mail apps call it Show original, View source or Internet headers.
           </Notice>
         )}
-        {analysis && <Signs warnings={analysis.warnings} />}
       </div>
+      <VerdictRegion>{analysis && <VerdictAura {...judgeHeaders(analysis)} />}</VerdictRegion>
       {analysis && <Details analysis={analysis} />}
     </>
-  );
-}
-
-function Signs({ warnings }: { warnings: string[] }) {
-  if (warnings.length === 0)
-    return (
-      <Notice tone="neutral" title="No warning signs found">
-        This does not prove the email is safe. A scammer can send from a domain of their own that passes every
-        check.
-      </Notice>
-    );
-  return (
-    <Notice tone="danger" title={warnings.length === 1 ? "1 warning sign" : `${warnings.length} warning signs`}>
-      <ul className="space-y-2">
-        {warnings.map((warning) => (
-          <li key={warning}>{warning}</li>
-        ))}
-      </ul>
-      <p className="mt-3">These are signs, not proof. When in doubt, contact the sender another way.</p>
-    </Notice>
   );
 }
 

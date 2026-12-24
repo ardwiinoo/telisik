@@ -7,6 +7,7 @@ import { ExampleButton, Footnote, Notice, ResultSection, RowList, ValueList } fr
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { VerdictAura, VerdictRegion } from "@/components/verdict-aura";
 import { InputError, type TextResult } from "@/lib/text-tool";
 
 const MAX_INPUT = 1_000_000;
@@ -99,6 +100,7 @@ export function textTool<Id extends string>(options: Options<Id>) {
       if (button) void start(input);
     }
 
+    const notice = !isRunning && outcome && "result" in outcome ? outcome.result.notice : undefined;
     const mode = modes.find((item) => item.id === input.mode)!;
     const extra = extraFor(input.mode);
     const field = { autoCapitalize: "none", autoComplete: "off", autoCorrect: "off", spellCheck: false };
@@ -167,12 +169,13 @@ export function textTool<Id extends string>(options: Options<Id>) {
         <div aria-live="polite" className="mt-8">
           {isRunning && <p className="text-sm text-muted-foreground">Working. This takes a moment on purpose.</p>}
           {!isRunning && outcome && "error" in outcome && <Notice tone="danger">{outcome.error}</Notice>}
-          {!isRunning && outcome && "result" in outcome && outcome.result.notice && (
-            <Notice tone={outcome.result.notice.tone} title={outcome.result.notice.title}>
-              {outcome.result.notice.text}
+          {notice && notice.level === undefined && (
+            <Notice tone={notice.tone} title={notice.title}>
+              {notice.text}
             </Notice>
           )}
         </div>
+        <VerdictRegion>{notice?.level && <VerdictAura {...notice} />}</VerdictRegion>
         {!isRunning && outcome && "result" in outcome && <Results result={outcome.result} filename={filename} />}
         {about && <Footnote>{about}</Footnote>}
       </>

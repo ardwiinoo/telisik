@@ -54,13 +54,25 @@ export async function findLookalikeDomains(host: string, fetcher: typeof fetch =
   };
 
   const imitation = findImitation(host);
+  const withMail = others.filter(({ hasMail }) => hasMail).length;
+  const unchecked = failures.length > 0 ? [`${plural(failures.length, "name")} could not be checked`] : [];
   const count = `${plural(others.length, "lookalike")} of ${domain} ${others.length === 1 ? "is" : "are"} registered`;
   return makeReport(host, {
     notice: imitation
-      ? { tone: "danger", title: `This name resembles ${imitation.name}`, text: `The official address of ${imitation.name} is ${imitation.official}. Unless ${imitation.name} itself mentions ${domain} there, do not enter or pay anything.` }
+      ? {
+          level: "danger", title: `This name resembles ${imitation.name}`,
+          reasons: [`The official address of ${imitation.name} is ${imitation.official}`],
+          advice: `Do not enter or pay anything, unless ${imitation.name} itself mentions ${domain} on its official site.`,
+        }
       : others.length > 0
-        ? { tone: "neutral", title: count, text: "Many belong to honest owners with a similar name. Look closer at the ones that copy your site or send email." }
-        : { tone: "accent", title: "No registered lookalikes found", text: "None of the names that were checked is in use by someone else." },
+        ? {
+            level: "caution", title: count,
+            reasons: [...(withMail > 0 ? [`${withMail} of them can receive email`] : []), "Many belong to honest owners with a similar name", ...unchecked],
+            advice: "Look closer at the ones that copy the site or send email.",
+          }
+        : unchecked.length > 0
+          ? { level: "caution", title: "None found, but not every name was checked", reasons: unchecked, advice: "Check again in a moment." }
+          : { level: "safe", title: "No registered lookalikes found", reasons: [`None of the ${variants.length} names that were checked is in use by someone else`], advice: "Check again now and then. This is no guarantee, because other names can resemble it too." },
     rows: [
       ...(own.records.length === 0 ? [{ label: "Checked domain", value: `${domain} has no name servers` }] : []),
       { label: "Names checked", value: String(variants.length - failures.length) },

@@ -2,6 +2,7 @@ import { toHex } from "@/lib/bytes";
 import { FileError } from "@/lib/file-error";
 import { formatBytes } from "@/lib/format";
 import { makeReport, type Report } from "@/lib/report";
+import type { Judgement } from "@/lib/verdict";
 import { readZip } from "@/lib/zip";
 import { HEAD_BYTES, typeOfArchive, typeOfHead, type FileType } from "./signatures";
 
@@ -42,14 +43,17 @@ export async function describeFile(file: File): Promise<Report> {
     ...(HIDDEN_ENDING.test(file.name) ? ["Many spaces push the real ending of the name out of sight."] : []),
   ];
 
-  const notice = ((): Report["notice"] => {
-    if (isProgram && type && !fits) return { tone: "danger", title: "This is not what its name says, but a program", text: `Its name ${ending ? `ends in .${ending}` : "has no ending"}, but the content is: ${type.name}. Do not open it, and delete it when you did not expect it.` };
-    if (tricks.length > 0) return { tone: "danger", title: "The name of this file is misleading", text: "Do not open it. An honest sender has no reason for this." };
-    if (!type) return { tone: "neutral", title: "Unknown type", text: "The content matches none of the types this tool knows. That happens with rare, damaged and encrypted files." };
-    if (isProgram) return { tone: "danger", title: type.isProgram ? type.name : `A program (.${ending})`, text: "Opening it runs or installs a program. Do that only when you got it from the official shop or site of the maker, never from a chat." };
-    if (!ending && !fits) return { tone: "accent", title: `${type.name} without an ending`, text: `Add .${type.endings[0]} to the name to open it.` };
-    if (!fits) return { tone: "danger", title: `This is not a .${ending}`, text: `The content is: ${type.name}. That can be an accident, for example after renaming it. Be careful when it came from a stranger.` };
-    return { tone: "accent", title: type.name, text: ending ? "The name and the content agree. That does not make it safe, because documents can carry attacks too." : "The name has no ending." };
+  const notice = ((): Judgement => {
+    const content = `The content is: ${type?.name ?? "unknown"}`;
+    if (isProgram && type && !fits)
+      return { level: "danger", title: "This is not what its name says, but a program", reasons: [content, `The name ${ending ? `ends in .${ending}` : "has no ending"}`, ...tricks], advice: "Do not open it, and delete it when you did not expect it." };
+    if (tricks.length > 0) return { level: isProgram ? "danger" : "caution", title: "The name of this file is misleading", reasons: tricks, advice: "Do not open it. An honest sender has no reason for this." };
+    if (isProgram) return { level: "caution", title: type?.isProgram ? type.name : `A program (.${ending})`, reasons: ["Opening it runs or installs a program"], advice: "Open it only when you got it from the official shop or site of the maker, never from a chat." };
+    if (!type) return { level: "failed", title: "Unknown type", reasons: ["The content matches none of the types this tool knows. That happens with rare, damaged and encrypted files."], advice: "Open it only when you know who made it and what it is." };
+    if (isDamaged) return { level: "caution", title: "A damaged archive", reasons: ["It is incomplete, so its real kind could not be determined."], advice: "Download it again, or ask the sender for a new copy." };
+    if (!ending && !fits) return { level: "neutral", title: `${type.name} without an ending`, reasons: [content], advice: `Add .${type.endings[0]} to the name to open it.` };
+    if (!fits) return { level: "caution", title: `This is not a .${ending}`, reasons: [content], advice: "Be careful when it came from a stranger. It can also be an accident, for example after renaming it." };
+    return { level: "safe", title: type.name, reasons: [ending ? "The name and the content agree" : "The name has no ending, and the content is plain"], advice: "Open it only when you know the sender. This is no guarantee, because documents can carry attacks too." };
   })();
 
   return makeReport(file.name, {
@@ -61,7 +65,6 @@ export async function describeFile(file: File): Promise<Report> {
       { label: "Size", value: formatBytes(file.size) },
       { label: "First bytes", value: toHex(head.subarray(0, 16), " ") },
     ],
-    remarks: [...tricks, ...(isDamaged ? ["The archive is incomplete, so its real kind could not be determined."] : [])],
     links: isProgram || !fits ? [{ label: "Check the file against known malware", href: "/tools/file-hash-checker" }] : [],
   });
 }

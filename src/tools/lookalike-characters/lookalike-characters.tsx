@@ -1,7 +1,7 @@
 "use client";
 
 import { textTool } from "@/components/text-tool";
-import { findLookalikes } from "./lookalikes";
+import { findLookalikes } from "./explain";
 
 export const LookalikeCharacters = textTool({
   label: "Text, domain or link",
