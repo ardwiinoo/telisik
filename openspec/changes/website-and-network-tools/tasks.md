@@ -24,7 +24,7 @@
 ## 3. Network tools (one commit each)
 
 - [x] 3.1 My IP; verify that no third party is asked
-- [ ] 3.2 ASN Lookup; verify tests for IPv4, IPv6, AS numbers and unannounced addresses
+- [x] 3.2 ASN Lookup; verify tests for IPv4, IPv6, AS numbers and unannounced addresses
 - [ ] 3.3 Email Blocklist Checker; verify tests for listed, clean and dead lists
 - [ ] 3.4 Subnet Calculator; verify tests for IPv4, IPv6, /31 and /32
 - [ ] 3.5 CIDR Converter; verify tests in both directions
