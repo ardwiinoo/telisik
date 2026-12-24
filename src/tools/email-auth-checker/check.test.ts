@@ -7,7 +7,7 @@ type Zone = Record<string, string[] | "failed" | "missing">;
 const dns = (zone: Zone): Ask => async (name, type) => {
   const found = zone[`${type} ${name}`] ?? [];
   if (found === "failed") return { failure: "error" };
-  return { records: found === "missing" ? [] : found.map((value) => ({ value, ttl: 60 })), missing: found === "missing" };
+  return { records: found === "missing" ? [] : found.map((value) => ({ value, ttl: 60 })), missing: found === "missing", validated: false };
 };
 const spf = (records: string[], zone: Zone = {}) => checkSpf(records, dns(zone));
 async function check(zone: Zone, domain = "example.com") {

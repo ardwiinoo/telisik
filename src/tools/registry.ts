@@ -91,13 +91,19 @@ export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slu
 
 export type Suggestion = { tool: ToolMeta; input: string };
 
-/** Tools that fit the input, available ones first, each with the input in the form it takes. */
+/**
+ * Tools that fit the input, each with the input in the form it takes. Available ones come first, then
+ * tools for the whole input before tools for the domain in it, then tools that work without a key.
+ */
 export function suggestTools({ kind, value, domain }: Detection): Suggestion[] {
   return TOOLS.flatMap((tool): Suggestion[] => {
     if (tool.accepts.includes(kind)) return [{ tool, input: value }];
     if (domain && tool.accepts.includes("domain")) return [{ tool, input: domain }];
     return [];
-  }).sort((a, b) => Number(b.tool.available) - Number(a.tool.available));
+  }).sort((a, b) => rank(a) - rank(b));
+  function rank({ tool, input }: Suggestion) {
+    return (tool.available ? 0 : 4) + (input === value ? 0 : 2) + (tool.needsKey ? 1 : 0);
+  }
 }
 
 /** The input goes in the fragment, which browsers never send to the server. */

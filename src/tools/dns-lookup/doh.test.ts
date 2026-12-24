@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { decodeTxt, lookupDns } from "./doh";
+import { askDns, decodeTxt, lookupDns, queryDns } from "./doh";
 import type { RecordType } from "./types";
 
 type Reply = { status?: number; body?: unknown };
@@ -85,4 +85,20 @@ test("joins and unescapes TXT strings", () => {
   assert.equal(decodeTxt('"v=spf1 " "-all"'), "v=spf1 -all");
   assert.equal(decodeTxt('"a \\"b\\" c"'), 'a "b" c');
   assert.equal(decodeTxt("plain"), "plain");
+});
+
+test("asks another resolver, with or without validation", async () => {
+  let asked = "";
+  const fetcher = (async (url: string) => {
+    asked = url;
+    return Response.json({ Status: 0, AD: true, Answer: [{ type: 43, TTL: 60, data: "1 13 2 AB" }] });
+  }) as unknown as typeof fetch;
+  const outcome = await queryDns("example.com", "DS", AbortSignal.timeout(100), fetcher, { resolver: "https://dns.example/x", skipValidation: true });
+  assert.equal(asked, "https://dns.example/x?name=example.com&type=DS&cd=1");
+  assert.deepEqual(outcome, { records: [{ value: "1 13 2 AB", ttl: 60 }], missing: false, validated: true });
+});
+
+test("tells a broken domain from a broken service", async () => {
+  await assert.rejects(askDns("example.com", "A", stub({}, { body: { Status: 2 } })), { code: "dns_broken" });
+  await assert.rejects(askDns("example.com", "A", stub({}, { status: 500 })), { code: "upstream_error" });
 });
