@@ -1,0 +1,45 @@
+# Telisik
+
+Check before you trust: a set of OSINT and security tools for links, domains, files and accounts.
+No login, and lookups are not stored.
+
+DNS Lookup is the first of 20 planned tools. The rest are listed in the app as "Not available yet".
+
+## Run it locally
+
+Needs Node.js 22 or newer, pnpm and Docker.
+
+```bash
+pnpm install
+cp .env.example .env.local   # then fill in IP_HASH_SALT
+pnpm db:up
+pnpm dev
+```
+
+Open http://localhost:3000. Database migrations run when the server starts.
+
+| Command | What it does |
+|---|---|
+| `pnpm test` | Unit tests, plus rate limit tests that need `pnpm db:up` |
+| `pnpm lint` and `pnpm typecheck` | Static checks |
+| `pnpm db:generate` | Create a migration after changing `src/db/schema.ts` |
+| `pnpm db:down` | Stop the local database |
+
+## Add a tool
+
+1. Create `src/tools/<slug>/` with the page component and its logic.
+2. Add the component to `src/tools/components.ts`.
+3. Set `available: true` for its entry in `src/tools/registry.ts`. The home page, tool search and page address follow from that.
+4. If it runs on the server, add `src/app/api/tools/<slug>/route.ts` using `runTool`, which handles input size, validation, rate limiting, errors and logging.
+
+Rules for every tool:
+
+- Never log what the user typed, and never put it in a path or query string. Pass it in the URL fragment or a POST body.
+- Files, passwords and tokens stay in the browser.
+- Throw `ToolError` with a message that tells the user what to do next.
+
+## Deploy
+
+A push to `main` runs the checks, builds the image and deploys it. See `.github/workflows/deploy.yml`.
+
+Planning lives in `openspec/`.

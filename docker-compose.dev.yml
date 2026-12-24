@@ -1,0 +1,21 @@
+# Postgres for local development only.
+# Start: pnpm db:up   |   Stop: pnpm db:down
+name: telisik-dev
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: telisik
+      POSTGRES_PASSWORD: telisik
+      POSTGRES_DB: telisik
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U telisik"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  pgdata:

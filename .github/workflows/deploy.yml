@@ -1,0 +1,172 @@
+name: Deploy
+
+# Push to main -> checks -> image without secrets -> deploy to the server over SSH.
+# Runtime secrets go Infisical -> deploy job -> SSH stdin -> tmpfs on the server. They never
+# reach the image, the logs or git. "Run workflow" reinstalls them, for example after a reboot.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time. A running deploy is not cancelled.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: telisik
+          POSTGRES_PASSWORD: telisik
+          POSTGRES_DB: telisik
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U telisik"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    steps:
+      # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Set the image name (GHCR needs lowercase)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
+      # v6.1.1, pnpm version from "packageManager" in package.json
+      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d
+
+      # v7.2.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm run typecheck
+      - run: pnpm run test
+        env:
+          # Throwaway values for the test database above.
+          DATABASE_URL: postgresql://telisik:telisik@127.0.0.1:5432/telisik
+          IP_HASH_SALT: only-for-tests-only-for-tests-only-for-tests
+
+      # v4.4.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+
+      # v4.8.0
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # v7.4.0
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=min
+
+      # Report only for now: findings do not fail the build. v0.36.0
+      - uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ github.sha }}
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "0"
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write # OIDC to Infisical, so no stored credential
+    steps:
+      # v7.0.1, needed by the file mode of secrets-action
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      # Written to a file rather than env vars, so later steps cannot print them by accident. v1.0.18
+      - name: Fetch secrets from Infisical
+        uses: Infisical/secrets-action@d2e351f16c6ca20d17c85e6c992e04bdeb64e87d
+        with:
+          method: oidc
+          identity-id: ${{ vars.INFISICAL_IDENTITY_ID }}
+          domain: ${{ vars.INFISICAL_DOMAIN || 'https://app.infisical.com' }}
+          project-slug: ${{ vars.INFISICAL_PROJECT_SLUG }}
+          env-slug: prod
+          export-type: file
+          # The action joins this to the workspace path as plain text.
+          file-output-path: /../../_temp/app.env
+
+      - name: Check the secrets and mask their values
+        env:
+          APP_ENV_FILE: ${{ runner.temp }}/app.env
+        run: |
+          set +x
+          set -eu
+          umask 077
+          # Values are never printed, only the line number when a line is malformed.
+          n=0
+          while IFS= read -r line || [ -n "$line" ]; do
+            n=$((n+1))
+            case "$line" in ''|'#'*) continue ;; esac
+            case "$line" in
+              [A-Za-z_]*=*) ;;
+              *) echo "Line $n is not KEY=VALUE (multi-line values are not supported)"; exit 1 ;;
+            esac
+            v="${line#*=}"
+            v="${v#\"}"; v="${v%\"}"
+            [ -n "$v" ] && echo "::add-mask::$v"
+          done < "$APP_ENV_FILE"
+          for name in DATABASE_URL IP_HASH_SALT; do
+            grep -q "^${name}=" "$APP_ENV_FILE" || { echo "$name is missing from Infisical (env prod)"; exit 1; }
+          done
+
+      - name: Deploy to the server (secrets go through SSH stdin)
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          APP_ENV_FILE: ${{ runner.temp }}/app.env
+          KEY_FILE: ${{ runner.temp }}/deploy_key
+          KNOWN_HOSTS_FILE: ${{ runner.temp }}/known_hosts
+        run: |
+          set +x
+          set -eu
+          umask 077
+          trap 'rm -f "$KEY_FILE" "$KNOWN_HOSTS_FILE" "$APP_ENV_FILE"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$KEY_FILE"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$KNOWN_HOSTS_FILE"
+          chmod 600 "$KEY_FILE"
+          # The server checks health and rolls back by itself. Its exit code decides this job.
+          ssh -i "$KEY_FILE" \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o ConnectTimeout=20 \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$KNOWN_HOSTS_FILE" \
+            "deployer@${DEPLOY_HOST}" "deploy telisik ${GITHUB_SHA}" < "$APP_ENV_FILE"
+
+      # In case the step above was skipped or failed before its trap was set.
+      - name: Remove temporary files
+        if: always()
+        run: rm -f "$RUNNER_TEMP/deploy_key" "$RUNNER_TEMP/known_hosts" "$RUNNER_TEMP/app.env"
