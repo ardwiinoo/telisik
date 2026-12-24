@@ -1,7 +1,12 @@
 /** What a text tool shows for its input. Plain data, so the logic can be tested without a page. */
 export type TextResult = {
   notice?: { tone?: "danger" | "accent" | "neutral"; title: string; text?: string };
+  /** Longer results, each in a box of its own. */
   values?: { label: string; value: string }[];
+  /** Short facts, one per row. */
+  rows?: { label: string; value: string }[];
+  /** A comparison, line by line. `skipped` stands for a number of equal lines. */
+  lines?: { kind: "same" | "added" | "removed" | "skipped"; text: string }[];
   lists?: { title: string; /** One item, for screen readers. */ what: string; items: { value: string; note?: string }[] }[];
   /** Offered as a JSON file. */
   data?: unknown;

@@ -1,5 +1,9 @@
+"use client";
+
+// Has to be a client file: Next.js does not split code that a server component loads with dynamic().
+
 import dynamic from "next/dynamic";
-import type { ComponentType } from "react";
+import { createElement, type ComponentType } from "react";
 
 /** Page component of every available tool, by slug. Each one is downloaded only on its own page. */
 export const TOOL_COMPONENTS: Record<string, ComponentType> = {
@@ -37,4 +41,23 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "hash-identifier": dynamic(() => import("./hash-identifier/hash-identifier").then((m) => m.HashIdentifier)),
   "url-defanger": dynamic(() => import("./url-defanger/url-defanger").then((m) => m.UrlDefanger)),
   "log-extractor": dynamic(() => import("./log-extractor/log-extractor").then((m) => m.LogExtractor)),
+  "json-formatter": dynamic(() => import("./json-formatter/json-formatter").then((m) => m.JsonFormatter)),
+  "xml-formatter": dynamic(() => import("./xml-formatter/xml-formatter").then((m) => m.XmlFormatter)),
+  "sql-formatter": dynamic(() => import("./sql-formatter/sql-formatter").then((m) => m.SqlFormatter)),
+  "yaml-converter": dynamic(() => import("./yaml-converter/yaml-converter").then((m) => m.YamlConverter)),
+  "json-to-csv": dynamic(() => import("./json-to-csv/json-to-csv").then((m) => m.JsonToCsv)),
+  "regex-tester": dynamic(() => import("./regex-tester/regex-tester").then((m) => m.RegexTester)),
+  "text-diff": dynamic(() => import("./text-diff/text-diff").then((m) => m.TextDiff)),
+  "uuid-generator": dynamic(() => import("./uuid-generator/uuid-generator").then((m) => m.UuidGenerator)),
+  "timestamp-converter": dynamic(() => import("./timestamp-converter/timestamp-converter").then((m) => m.TimestampConverter)),
+  "cron-explainer": dynamic(() => import("./cron-explainer/cron-explainer").then((m) => m.CronExplainer)),
+  "user-agent-parser": dynamic(() => import("./user-agent-parser/user-agent-parser").then((m) => m.UserAgentParser)),
+  "chmod-calculator": dynamic(() => import("./chmod-calculator/chmod-calculator").then((m) => m.ChmodCalculator)),
+  "bcrypt": dynamic(() => import("./bcrypt/bcrypt").then((m) => m.Bcrypt)),
+  "aes-encryption": dynamic(() => import("./aes-encryption/aes-encryption").then((m) => m.AesEncryption)),
 };
+
+/** The page of one tool. Only the code of that tool is downloaded. */
+export function ToolView({ slug }: { slug: string }) {
+  return createElement(TOOL_COMPONENTS[slug]);
+}

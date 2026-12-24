@@ -5,6 +5,13 @@ export const toBytes = (text: string) => new TextEncoder().encode(text);
 export const toHex = (bytes: Uint8Array, separator = "") =>
   Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join(separator);
 
+export function toBase64(bytes: Uint8Array): string {
+  let binary = "";
+  // In parts, because a function takes only so many arguments.
+  for (let i = 0; i < bytes.length; i += 8_192) binary += String.fromCharCode(...bytes.subarray(i, i + 8_192));
+  return btoa(binary);
+}
+
 /** Null when the bytes are not UTF-8 text, or hold control characters that text does not have. */
 export function toText(bytes: Uint8Array): string | null {
   try {

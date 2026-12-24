@@ -76,7 +76,7 @@ export function RowList({ items, what }: { items: { value: string; note?: React.
       {items.map(({ value, note }, index) => (
         <li key={index} className="flex flex-wrap items-start justify-end gap-x-3 py-1.5">
           <span className="min-w-0 flex-1 basis-40 font-mono text-sm leading-7 wrap-anywhere">{value}</span>
-          {note && <span className="text-xs leading-7 text-muted-foreground">{note}</span>}
+          {note && <span className="min-w-0 text-xs leading-7 wrap-anywhere text-muted-foreground">{note}</span>}
           <CopyButton value={value} what={`${what} ${value}`} />
         </li>
       ))}

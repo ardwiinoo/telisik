@@ -1,12 +1,8 @@
-import { decodedResult, toBytes } from "@/lib/bytes";
+import { decodedResult, toBase64, toBytes } from "@/lib/bytes";
 import { InputError, type TextResult } from "@/lib/text-tool";
 
 export function encodeBase64(text: string): TextResult {
-  const bytes = toBytes(text);
-  let binary = "";
-  // In parts, because a function takes only so many arguments.
-  for (let i = 0; i < bytes.length; i += 8_192) binary += String.fromCharCode(...bytes.subarray(i, i + 8_192));
-  const value = btoa(binary);
+  const value = toBase64(toBytes(text));
   return {
     values: [
       { label: "Base64", value },
