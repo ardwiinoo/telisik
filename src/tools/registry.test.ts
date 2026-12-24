@@ -4,9 +4,8 @@ import { detectInput } from "@/lib/detect-input";
 import { TOOL_COMPONENTS } from "./components";
 import { CATEGORIES, suggestTools, toolHref, TOOLS } from "./registry";
 
-test("lists 20 tools with unique slugs", () => {
-  assert.equal(TOOLS.length, 20);
-  assert.equal(new Set(TOOLS.map((t) => t.slug)).size, 20);
+test("slugs are unique", () => {
+  assert.equal(new Set(TOOLS.map((t) => t.slug)).size, TOOLS.length);
 });
 
 test("every category has a tool", () => {

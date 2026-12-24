@@ -2,7 +2,7 @@
 
 ## 1. Groundwork
 
-- [ ] 1.1 Add search and a category filter to the home page, with Indonesian names; verify tests for matching, then the page by keyboard and at 360 px
+- [x] 1.1 Add search and a category filter to the home page, with Indonesian names; verify tests for matching, then the page by keyboard and at 360 px
 - [ ] 1.2 Build the shared text tool page; verify it in a browser with the first tool, including errors and the size limit
 - [ ] 1.3 Add shared detection of links, addresses and emails in text; verify tests, including on a long hostile text
 

@@ -54,7 +54,7 @@ export function ToolSearch() {
                   <CommandItem
                     key={tool.slug}
                     value={tool.name}
-                    keywords={[tool.category, tool.summary]}
+                    keywords={[tool.category, tool.summary, tool.alsoKnownAs ?? ""]}
                     disabled={!tool.available}
                     onSelect={() => choose(tool.slug)}
                     // Disabled items stay readable: the text says why, not the opacity.
