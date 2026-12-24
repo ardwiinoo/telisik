@@ -17,4 +17,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "ip-info": dynamic(() => import("./ip-info/ip-info").then((m) => m.IpInfo)),
   "ip-reputation": dynamic(() => import("./ip-reputation/ip-reputation").then((m) => m.IpReputation)),
   "url-scanner": dynamic(() => import("./url-scanner/url-scanner").then((m) => m.UrlScanner)),
+  "file-hash-checker": dynamic(() => import("./file-hash-checker/file-hash-checker").then((m) => m.FileHashChecker)),
 };
