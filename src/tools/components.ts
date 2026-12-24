@@ -78,6 +78,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "ssl-checker": dynamic(() => import("./ssl-checker/ssl-checker").then((m) => m.SslChecker)),
   "robots-txt-checker": dynamic(() => import("./robots-txt-checker/robots-txt-checker").then((m) => m.RobotsTxtChecker)),
   "sitemap-checker": dynamic(() => import("./sitemap-checker/sitemap-checker").then((m) => m.SitemapChecker)),
+  "link-preview": dynamic(() => import("./link-preview/link-preview").then((m) => m.LinkPreview)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */

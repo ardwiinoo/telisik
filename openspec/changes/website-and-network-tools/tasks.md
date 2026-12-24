@@ -15,7 +15,7 @@
 - [x] 2.5 SSL Checker; verify against valid, expired, self-signed, wrong-name and incomplete certificates
 - [x] 2.6 Robots.txt Checker; verify tests for groups, longest match and wildcards
 - [x] 2.7 Sitemap Checker; verify tests for lists, indexes, gzip and mistakes
-- [ ] 2.8 Link Preview; verify tests for fallbacks, and that the browser never contacts the site
+- [x] 2.8 Link Preview; verify tests for fallbacks, and that the browser never contacts the site
 - [ ] 2.9 Cookie Checker; verify tests for lifetimes, refused cookies and hidden values
 - [ ] 2.10 HSTS Checker; verify tests for preload conditions
 - [ ] 2.11 Compression Checker; verify tests for sizes and missing Vary
