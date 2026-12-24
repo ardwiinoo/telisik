@@ -77,6 +77,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "yaml-converter", name: "YAML Converter", summary: "Convert YAML to JSON and back, or tidy it.", category: "Developer", alsoKnownAs: "ubah yml rapikan", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "json-to-csv", name: "JSON to CSV", summary: "Turn a list in JSON into a table for a spreadsheet.", category: "Developer", alsoKnownAs: "ubah json tabel excel", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "regex-tester", name: "Regex Tester", summary: "Try a regular expression on a text.", category: "Developer", alsoKnownAs: "uji regex pola teks", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "text-diff", name: "Text Diff", summary: "See which lines differ between two texts.", category: "Developer", alsoKnownAs: "diff bandingkan perbedaan teks", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
