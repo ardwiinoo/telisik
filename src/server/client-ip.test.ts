@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { clientIp, hashIp } from "./client-ip";
+import { clientIp, hashIp, visitorIp } from "./client-ip";
 
 const ip = (value?: string) =>
   clientIp(new Headers(value === undefined ? {} : { "x-forwarded-for": value }));
@@ -28,4 +28,12 @@ test("hash depends on the salt and hides the address", () => {
   const hash = hashIp("203.0.113.7", "a");
   assert.match(hash, /^[0-9a-f]{64}$/);
   assert.notEqual(hash, hashIp("203.0.113.7", "b"));
+});
+
+test("shows visitors their full address, also when it is IPv4 inside IPv6", () => {
+  const ip = (value: string) => visitorIp(new Headers({ "x-forwarded-for": value }));
+  assert.equal(ip("6.6.6.6, 1.2.3.4"), "1.2.3.4");
+  assert.equal(ip("2001:DB8:0:0::1"), "2001:db8::1");
+  assert.equal(ip("::ffff:1.2.3.4"), "1.2.3.4");
+  assert.equal(ip("unknown"), null);
 });

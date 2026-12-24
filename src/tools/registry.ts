@@ -114,6 +114,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "hsts-checker", name: "HSTS Checker", summary: "Check whether browsers always use HTTPS for a domain.", category: "Website", alsoKnownAs: "cek hsts preload https", accepts: ["domain"], narrow: true, runsIn: "server", service: "hstspreload.org", available: true },
   { slug: "compression-checker", name: "Compression Checker", summary: "See how much smaller gzip and Brotli make a page.", category: "Website", alsoKnownAs: "cek kompresi gzip brotli zstd ukuran", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
   { slug: "security-txt-checker", name: "Security.txt Checker", summary: "Find out where to report a security problem of a website.", category: "Website", alsoKnownAs: "cek security txt lapor celah kontak keamanan", accepts: ["domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "my-ip", name: "My IP", summary: "See the address that websites see when you visit.", category: "Network", alsoKnownAs: "ip saya alamat ip publik", accepts: [], runsIn: "server", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

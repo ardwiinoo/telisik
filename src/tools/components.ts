@@ -83,6 +83,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "hsts-checker": dynamic(() => import("./hsts-checker/hsts-checker").then((m) => m.HstsChecker)),
   "compression-checker": dynamic(() => import("./compression-checker/compression-checker").then((m) => m.CompressionChecker)),
   "security-txt-checker": dynamic(() => import("./security-txt-checker/security-txt-checker").then((m) => m.SecurityTxtChecker)),
+  "my-ip": dynamic(() => import("./my-ip/my-ip").then((m) => m.MyIp)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
