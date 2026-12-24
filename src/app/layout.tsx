@@ -41,6 +41,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="mx-auto max-w-4xl px-4 pt-8 pb-20 sm:pt-12">
           {children}
         </main>
+        <footer className="border-t">
+          <div className="mx-auto max-w-4xl px-4 py-6 text-sm">
+            <Link href="/status" prefetch={false} className="text-muted-foreground underline underline-offset-4 hover:text-foreground">
+              Service status
+            </Link>
+          </div>
+        </footer>
       </body>
     </html>
   );

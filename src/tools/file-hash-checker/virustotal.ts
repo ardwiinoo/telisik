@@ -18,6 +18,7 @@ const schema = z.object({
 export async function checkHash(hash: string, key: string, fetcher: typeof fetch = fetch): Promise<HashResult> {
   const { status, body } = await askService(`https://www.virustotal.com/api/v3/files/${hash}`, {
     service: "VirusTotal",
+    statusOf: "virustotal",
     headers: { "x-apikey": key },
     expect: [404],
     quotaMessage: "The VirusTotal quota that all Telisik users share is used up for now. Wait a minute, then try again. If it still fails, the daily quota resets at midnight UTC.",
