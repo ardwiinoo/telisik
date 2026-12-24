@@ -136,6 +136,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "image-redactor", name: "Image Redactor", summary: "Cover private parts of an image for good.", category: "File", alsoKnownAs: "sensor gambar foto ktp blur tutup", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "image-compare", name: "Image Compare", summary: "See whether two images are the same and where they differ.", category: "File", alsoKnownAs: "banding gambar foto perbedaan mirip", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "error-level-analysis", name: "Error Level Analysis", summary: "Look for traces of editing in a photo.", category: "File", alsoKnownAs: "ela foto editan manipulasi forensik", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "video-frames", name: "Video Frames", summary: "Save sharp still images from a video.", category: "File", alsoKnownAs: "frame video potong ambil gambar screenshot", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

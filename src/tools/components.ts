@@ -105,6 +105,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "image-redactor": dynamic(() => import("./image-redactor/image-redactor").then((m) => m.ImageRedactor)),
   "image-compare": dynamic(() => import("./image-compare/image-compare").then((m) => m.ImageCompare)),
   "error-level-analysis": dynamic(() => import("./error-level-analysis/error-level-analysis").then((m) => m.ErrorLevelAnalysis)),
+  "video-frames": dynamic(() => import("./video-frames/video-frames").then((m) => m.VideoFrames)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
