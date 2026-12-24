@@ -110,6 +110,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "robots-txt-checker", name: "Robots.txt Checker", summary: "See which search engines and AI crawlers may visit a page.", category: "Website", alsoKnownAs: "cek robots txt crawler perayap", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
   { slug: "sitemap-checker", name: "Sitemap Checker", summary: "Find the sitemap of a website, count its pages and spot mistakes.", category: "Website", alsoKnownAs: "cek peta situs sitemap xml", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
   { slug: "link-preview", name: "Link Preview", summary: "See how a link looks when you share it.", category: "Website", alsoKnownAs: "pratinjau link meta og open graph whatsapp", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "cookie-checker", name: "Cookie Checker", summary: "List the cookies a website sets before you agree to anything.", category: "Website", alsoKnownAs: "cek kuki pelacak consent", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
