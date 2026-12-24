@@ -58,6 +58,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "reverse-dns": dynamic(() => import("./reverse-dns/reverse-dns").then((m) => m.ReverseDns)),
   "mx-lookup": dynamic(() => import("./mx-lookup/mx-lookup").then((m) => m.MxLookup)),
   "txt-lookup": dynamic(() => import("./txt-lookup/txt-lookup").then((m) => m.TxtLookup)),
+  "ns-lookup": dynamic(() => import("./ns-lookup/ns-lookup").then((m) => m.NsLookup)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
