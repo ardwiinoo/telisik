@@ -55,6 +55,16 @@ test("tells unregistered, unsupported and failing apart", async () => {
   await assert.rejects(ask(() => Promise.reject(new SafeFetchError(400, "blocked_address", ""))), { code: "upstream_error" });
 });
 
+test("asks again when the registry leaves a request hanging, but only once", async () => {
+  let calls = 0;
+  const hang = () => Promise.reject(new SafeFetchError(504, "site_timeout", ""));
+  assert.equal((await ask(() => (++calls === 1 ? hang() : reply(200, answer)()))).status, "found");
+  assert.equal(calls, 2);
+  calls = 0;
+  await assert.rejects(ask(() => (calls++, hang())), { code: "upstream_timeout" });
+  assert.equal(calls, 2);
+});
+
 test("reduces a name to its registered part", () => {
   assert.equal(registeredPart("www.shop.example.co.id"), "example.co.id");
   assert.equal(registeredPart("example.com"), "example.com");
