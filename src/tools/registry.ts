@@ -65,6 +65,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "base32", name: "Base32", summary: "Encode text as Base32, or decode it.", category: "Encoding", alsoKnownAs: "ubah encode decode", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "hex-binary", name: "Hex & Binary", summary: "Convert text to hexadecimal and binary, and back.", category: "Encoding", alsoKnownAs: "heksadesimal biner", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "url-encoder", name: "URL Encoder", summary: "Encode text for use in a web address, or decode it.", category: "Encoding", alsoKnownAs: "url encode decode persen", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "html-entities", name: "HTML Entities", summary: "Turn special characters into HTML codes, or back.", category: "Encoding", alsoKnownAs: "html entity escape", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
