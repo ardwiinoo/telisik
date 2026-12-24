@@ -65,6 +65,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "domain-age": dynamic(() => import("./domain-age/domain-age").then((m) => m.DomainAge)),
   "domain-availability": dynamic(() => import("./domain-availability/domain-availability").then((m) => m.DomainAvailability)),
   "punycode-converter": dynamic(() => import("./punycode-converter/punycode-converter").then((m) => m.PunycodeConverter)),
+  "username-checker": dynamic(() => import("./username-checker/username-checker").then((m) => m.UsernameChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */

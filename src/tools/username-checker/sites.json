@@ -1,0 +1,3961 @@
+{
+ "source": "https://github.com/WebBreacher/WhatsMyName",
+ "license": "CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/",
+ "copyright": "Copyright (C) 2015-2026 Micah Hoffman",
+ "changes": "Kept only sites that passed scripts/check-username-sites.ts and are not adult, dating, health, political or similar. Fields and some sites renamed. Goodreads, GitHub, Twitch, DEV Community and Duolingo rewritten.",
+ "sites": [
+  {
+   "name": "35photo",
+   "category": "Hobby",
+   "check": "https://35photo.pro/@{account}/",
+   "found": {
+    "status": 200,
+    "text": "userNameBlock"
+   },
+   "missing": {
+    "status": 302,
+    "text": ""
+   },
+   "known": "mike007"
+  },
+  {
+   "name": "3dtoday",
+   "category": "Hobby",
+   "check": "https://3dtoday.ru/blogs/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"header_user_name"
+   },
+   "missing": {
+    "status": 302,
+    "text": ""
+   },
+   "known": "anforma"
+  },
+  {
+   "name": "7dach",
+   "category": "Social",
+   "check": "https://7dach.ru/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "Информация / Профиль"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Ошибка / 7dach.ru"
+   },
+   "known": "lana"
+  },
+  {
+   "name": "about.me",
+   "category": "Social",
+   "check": "https://about.me/{account}",
+   "found": {
+    "status": 200,
+    "text": " | about.me"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>about.me</title>"
+   },
+   "known": "john"
+  },
+  {
+   "name": "alik",
+   "category": "Social",
+   "check": "https://www.alik.cz/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "Vizitka – Alík.cz</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Vizitka nenalezena"
+   },
+   "known": "igor"
+  },
+  {
+   "name": "Arduino (Forum)",
+   "category": "Tech",
+   "check": "https://forum.arduino.cc/u/{account}.json",
+   "page": "https://forum.arduino.cc/u/{account}/summary",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error_type\":\"not_found\""
+   },
+   "known": "martinhouse"
+  },
+  {
+   "name": "Arduino (Project Hub)",
+   "category": "Tech",
+   "check": "https://projecthub.arduino.cc/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"userInfo\":{"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"userInfo\":null"
+   },
+   "known": "peter"
+  },
+  {
+   "name": "Artbreeder",
+   "category": "Art",
+   "check": "https://www.artbreeder.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "data-tutorial=\"profile-filter\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "error: {message:\"User not found\""
+   },
+   "known": "dolores"
+  },
+  {
+   "name": "ArtStation",
+   "category": "Art",
+   "check": "https://www.artstation.com/api/v2/user_profiles/{account}.json",
+   "page": "https://www.artstation.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"message\":\"User with username:"
+   },
+   "known": "kongaxl_design"
+  },
+  {
+   "name": "asciinema",
+   "category": "Coding",
+   "check": "https://asciinema.org/~{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"profile-page\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<h1>404 Not Found</h1>"
+   },
+   "known": "red"
+  },
+  {
+   "name": "AtCoder",
+   "category": "Coding",
+   "check": "https://atcoder.jp/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "<h3>Contest Status</h3>"
+   },
+   "missing": {
+    "status": 404,
+    "text": ">404 Page Not Found</h1>"
+   },
+   "known": "apiad"
+  },
+  {
+   "name": "Audiojungle",
+   "category": "Music",
+   "check": "https://audiojungle.net/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "s profile on AudioJungle"
+   },
+   "missing": {
+    "status": 404,
+    "text": "404 - Nothing to see here"
+   },
+   "known": "john"
+  },
+  {
+   "name": "Bandlab",
+   "category": "Music",
+   "check": "https://www.bandlab.com/api/v1.3/users/{account}",
+   "page": "https://www.bandlab.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"username\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Couldn’t find any matching element, it might be deleted"
+   },
+   "known": "rave_flawless"
+  },
+  {
+   "name": "BiggerPockets",
+   "category": "Finance",
+   "check": "https://www.biggerpockets.com/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "| BiggerPockets</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Page not found"
+   },
+   "known": "chasel9"
+  },
+  {
+   "name": "Bimpos",
+   "category": "Tech",
+   "check": "https://ask.bimpos.com/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "<title>User "
+   },
+   "missing": {
+    "status": 404,
+    "text": "Page not found"
+   },
+   "known": "john"
+  },
+  {
+   "name": "Bio Site",
+   "category": "Social",
+   "check": "https://bio.site/{account}",
+   "found": {
+    "status": 200,
+    "text": "— Bio Sites</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "This Bio Site doesn’t exist — Bio Site</title>"
+   },
+   "known": "leticiabufoni"
+  },
+  {
+   "name": "biolink",
+   "category": "Misc",
+   "check": "https://bio.link/{account}",
+   "found": {
+    "status": 200,
+    "text": "profile:username"
+   },
+   "missing": {
+    "status": 404,
+    "text": "The page you’re looking for doesn’t exist"
+   },
+   "known": "adli_hm"
+  },
+  {
+   "name": "Bitbucket",
+   "category": "Coding",
+   "check": "https://bitbucket.org/!api/2.0/repositories/{account}?page=1&pagelen=25&sort=-updated_on&q=&fields=-values.owner%2C-values.workspace",
+   "page": "https://bitbucket.org/{account}/workspace/repositories/",
+   "found": {
+    "status": 200,
+    "text": "\"full_name\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"message\":\"No workspace with identifier"
+   },
+   "known": "memahaxx"
+  },
+  {
+   "name": "blogi.pl",
+   "category": "Blog",
+   "check": "https://www.blogi.pl/osoba,{account}.html",
+   "found": {
+    "status": 200,
+    "text": "Informacje ogólne"
+   },
+   "missing": {
+    "status": 200,
+    "text": "Niepoprawny adres."
+   },
+   "known": "naukowa"
+  },
+  {
+   "name": "Blogspot",
+   "category": "Blog",
+   "check": "https://{account}.blogspot.com/?hl=en-US",
+   "found": {
+    "status": 200,
+    "text": "_WidgetManager._Init"
+   },
+   "missing": {
+    "status": 404,
+    "text": ">Blog not found<"
+   },
+   "known": "kaikore",
+   "noDots": true
+  },
+  {
+   "name": "Bluesky",
+   "category": "Social",
+   "check": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={account}.bsky.social",
+   "page": "https://bsky.app/profile/{account}.bsky.social",
+   "found": {
+    "status": 200,
+    "text": "\"handle\":\""
+   },
+   "missing": {
+    "status": 400,
+    "text": "\"message\":\"Profile not found\""
+   },
+   "known": "john"
+  },
+  {
+   "name": "Bluesky (own domain)",
+   "category": "Social",
+   "check": "https://bsky.app/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "on Bluesky</title>"
+   },
+   "missing": {
+    "status": 200,
+    "text": "<title>Bluesky</title>"
+   },
+   "known": "bsky.app"
+  },
+  {
+   "name": "BoardGameGeek",
+   "category": "Gaming",
+   "check": "https://api.geekdo.com/api/accounts/validate/username?username={account}",
+   "page": "https://boardgamegeek.com/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"message\":\"Sorry, this username is already taken.\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"isValid\":true"
+   },
+   "known": "ntrautner"
+  },
+  {
+   "name": "Boosty",
+   "category": "Social",
+   "check": "https://api.boosty.to/v1/blog/{account}",
+   "page": "https://boosty.to/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"blog_not_found\""
+   },
+   "known": "evdokia"
+  },
+  {
+   "name": "Bugcrowd",
+   "category": "Tech",
+   "check": "https://bugcrowd.com/profile-service/v1/profiles/{account}",
+   "page": "https://bugcrowd.com/h/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"username\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"Not Found\""
+   },
+   "known": "BlackMist"
+  },
+  {
+   "name": "Bunpro",
+   "category": "Social",
+   "check": "https://community.bunpro.jp/u/{account}.json",
+   "page": "https://community.bunpro.jp/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "username"
+   },
+   "missing": {
+    "status": 404,
+    "text": "The requested URL or resource could not be found."
+   },
+   "known": "blacktide"
+  },
+  {
+   "name": "BuzzFeed",
+   "category": "Social",
+   "check": "https://www.buzzfeed.com/{account}",
+   "found": {
+    "status": 200,
+    "text": " on BuzzFeed</title><meta"
+   },
+   "missing": {
+    "status": 404,
+    "text": "We can't find the page you're looking for"
+   },
+   "known": "janelytvynenko"
+  },
+  {
+   "name": "Calendy",
+   "category": "Misc",
+   "check": "https://calendly.com/api/booking/profiles/{account}",
+   "page": "https://calendly.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"message\":\"not found\""
+   },
+   "known": "honey"
+  },
+  {
+   "name": "Carbonmade",
+   "category": "Business",
+   "check": "https://{account}.carbonmade.com/",
+   "found": {
+    "status": 200,
+    "text": "<meta name=\"description\" content=\""
+   },
+   "missing": {
+    "status": 404,
+    "text": ".carbonmade.com not found"
+   },
+   "known": "danreeves",
+   "noDots": true
+  },
+  {
+   "name": "Career.habr",
+   "category": "Business",
+   "check": "https://career.habr.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "— Хабр Карьера</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Ошибка 404"
+   },
+   "known": "sergey-kobets3"
+  },
+  {
+   "name": "carrd.co",
+   "category": "Business",
+   "check": "https://{account}.carrd.co",
+   "found": {
+    "status": 200,
+    "text": "( Made with Carrd )"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Sorry, the requested page could not be found."
+   },
+   "known": "liam",
+   "noDots": true
+  },
+  {
+   "name": "cfx.re",
+   "category": "Gaming",
+   "check": "https://forum.cfx.re/u/{account}.json",
+   "page": "https://forum.cfx.re/u/{account}/summary",
+   "found": {
+    "status": 200,
+    "text": "created_at"
+   },
+   "missing": {
+    "status": 404,
+    "text": "The requested URL or resource could not be found."
+   },
+   "known": "masiball"
+  },
+  {
+   "name": "Chatango",
+   "category": "Social",
+   "check": "https://{account}.chatango.com",
+   "found": {
+    "status": 200,
+    "text": "<title>Chatango!"
+   },
+   "missing": {
+    "status": 200,
+    "text": "<title>Unknown User!"
+   },
+   "known": "7nights"
+  },
+  {
+   "name": "Chess.com",
+   "category": "Gaming",
+   "check": "https://api.chess.com/pub/player/{account}",
+   "page": "https://www.chess.com/member/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"player_id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"code\":0"
+   },
+   "known": "john"
+  },
+  {
+   "name": "Chocolatey",
+   "category": "Tech",
+   "check": "https://community.chocolatey.org/profiles/{account}",
+   "found": {
+    "status": 200,
+    "text": "id =\"bioSection\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "id=\"error404Message\""
+   },
+   "known": "daronmcintosh"
+  },
+  {
+   "name": "Choko.Link",
+   "category": "Social",
+   "check": "https://choko.link/{account}",
+   "found": {
+    "status": 200,
+    "text": "--title-font-family: Roboto;"
+   },
+   "missing": {
+    "status": 404,
+    "text": "The link might be incorrect or the profile has been deleted."
+   },
+   "known": "ForgedSteelTools"
+  },
+  {
+   "name": "cnet",
+   "category": "News",
+   "check": "https://www.cnet.com/profiles/{account}/",
+   "found": {
+    "status": 200,
+    "text": "class=\"author-header__stat-label\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Page Not Found - CNET"
+   },
+   "known": "mlong"
+  },
+  {
+   "name": "Coda",
+   "category": "Hobby",
+   "check": "https://coda.io/@{account}/",
+   "found": {
+    "status": 200,
+    "text": "- Coda Profile</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Coda | Page not found - Coda</title>"
+   },
+   "known": "huizer"
+  },
+  {
+   "name": "Codeberg",
+   "category": "Coding",
+   "check": "https://codeberg.org/api/v1/users/{account}",
+   "page": "https://codeberg.org/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "user redirect does not exist"
+   },
+   "known": "tivasyk"
+  },
+  {
+   "name": "Codecademy",
+   "category": "Coding",
+   "check": "https://www.codecademy.com/profiles/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"type\":\"User\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"type\":\"UserNotFound\""
+   },
+   "known": "ocean.war"
+  },
+  {
+   "name": "CodeChef",
+   "category": "Coding",
+   "check": "https://www.codechef.com/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"user-profile-container\""
+   },
+   "missing": {
+    "status": 302,
+    "text": ""
+   },
+   "known": "maroonrk"
+  },
+  {
+   "name": "Codeforces",
+   "category": "Coding",
+   "check": "https://codeforces.com/api/user.info?handles={account}",
+   "page": "https://codeforces.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"status\":\"OK\""
+   },
+   "missing": {
+    "status": 400,
+    "text": "\"status\":\"FAILED\""
+   },
+   "known": "Abdul01"
+  },
+  {
+   "name": "codementor",
+   "category": "Coding",
+   "check": "https://www.codementor.io/@{account}",
+   "found": {
+    "status": 200,
+    "text": "ABOUT ME"
+   },
+   "missing": {
+    "status": 404,
+    "text": "404/favicon.png"
+   },
+   "known": "e4c5"
+  },
+  {
+   "name": "Codewars",
+   "category": "Coding",
+   "check": "https://www.codewars.com/api/v1/users/{account}",
+   "page": "https://www.codewars.com/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"reason\":\"not found\""
+   },
+   "known": "john"
+  },
+  {
+   "name": "Commudle",
+   "category": "Tech",
+   "check": "https://json.commudle.com/api/v2/users?username={account}",
+   "page": "https://www.commudle.com/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"status\":200"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"status\":404"
+   },
+   "known": "akaashtripathi"
+  },
+  {
+   "name": "Coub",
+   "category": "Social",
+   "check": "https://coub.com/api/v2/channels/{account}",
+   "page": "https://coub.com/{account}/",
+   "found": {
+    "status": 200,
+    "text": "\"user_id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"Unhandled exception\""
+   },
+   "known": "djantidog"
+  },
+  {
+   "name": "crevado",
+   "category": "Images",
+   "check": "https://{account}.crevado.com/",
+   "found": {
+    "status": 200,
+    "text": "Portfolio"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Site not found :-("
+   },
+   "known": "john",
+   "noDots": true
+  },
+  {
+   "name": "Cropty",
+   "category": "Finance",
+   "check": "https://api.cropty.io/v1/auth/{account}",
+   "page": "https://www.cropty.io/@{account}",
+   "found": {
+    "status": 200,
+    "text": "\"name\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"errors\":"
+   },
+   "known": "mailmal"
+  },
+  {
+   "name": "Cytoid",
+   "category": "Gaming",
+   "check": "https://cytoid.io/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "Joined"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Profile not found"
+   },
+   "known": "nyala"
+  },
+  {
+   "name": "Dailymotion",
+   "category": "Video",
+   "check": "https://api.dailymotion.com/user/{account}?fields=id,username,screenname,description,avatar_720_url,cover_250_url,followers_total,following_total,videos_total,country,created_time,verified,url",
+   "page": "https://www.dailymotion.com/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"code\":404"
+   },
+   "known": "chinesedramastudio"
+  },
+  {
+   "name": "Designspriation",
+   "category": "Art",
+   "check": "https://www.designspiration.com/{account}/",
+   "found": {
+    "status": 200,
+    "text": "has discovered on Designspiration"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Content Not Found"
+   },
+   "known": "sam"
+  },
+  {
+   "name": "destream",
+   "category": "Finance",
+   "check": "https://api.destream.net/siteapi/v2/live/details/{account}",
+   "page": "https://destream.net/live/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"userName\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": ""
+   },
+   "known": "skromnuy_fifa"
+  },
+  {
+   "name": "DEV Community",
+   "category": "Coding",
+   "check": "https://dev.to/{account}",
+   "found": {
+    "status": 200,
+    "text": "- DEV Community</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "404: Page Not Found"
+   },
+   "known": "ben"
+  },
+  {
+   "name": "DeviantArt",
+   "category": "Images",
+   "check": "https://www.deviantart.com/{account}",
+   "found": {
+    "status": 200,
+    "text": " on DeviantArt</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "DeviantArt: 404"
+   },
+   "known": "rattybike"
+  },
+  {
+   "name": "devRant",
+   "category": "Coding",
+   "check": "https://devrant.com/api/get-user-id?app=3&username={account}",
+   "page": "https://devrant.com/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"success\":true"
+   },
+   "missing": {
+    "status": 400,
+    "text": "\"success\":false"
+   },
+   "known": "dfox"
+  },
+  {
+   "name": "Diablo",
+   "category": "Gaming",
+   "check": "https://diablo2.io/member/{account}/",
+   "found": {
+    "status": 200,
+    "text": "Viewing profile - "
+   },
+   "missing": {
+    "status": 404,
+    "text": "The requested user does not exist"
+   },
+   "known": "Mike01"
+  },
+  {
+   "name": "DIBIZ",
+   "category": "Business",
+   "check": "https://www.dibiz.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "Add to contacts</span>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "An Error Has Occurred"
+   },
+   "known": "fractalhue"
+  },
+  {
+   "name": "diigo",
+   "category": "Images",
+   "check": "https://www.diigo.com/interact_api/load_profile_info?name={account}",
+   "page": "https://www.diigo.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "regist_at"
+   },
+   "missing": {
+    "status": 200,
+    "text": "{}"
+   },
+   "known": "whoami"
+  },
+  {
+   "name": "discuss.elastic.co",
+   "category": "Tech",
+   "check": "https://discuss.elastic.co/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "<title>  Profile"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Oops!"
+   },
+   "known": "whoami"
+  },
+  {
+   "name": "Docker Hub (Organization)",
+   "category": "Coding",
+   "check": "https://hub.docker.com/v2/orgs/{account}/",
+   "page": "https://hub.docker.com/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"uuid\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"orgname\":[\""
+   },
+   "known": "bitnami"
+  },
+  {
+   "name": "Docker Hub (User)",
+   "category": "Coding",
+   "check": "https://hub.docker.com/v2/users/{account}/",
+   "page": "https://hub.docker.com/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"uuid\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"message\":\"User not found\""
+   },
+   "known": "dannapierskitoptal"
+  },
+  {
+   "name": "Dojoverse",
+   "category": "Hobby",
+   "check": "https://dojoverse.com/members/{account}/",
+   "found": {
+    "status": 200,
+    "text": "Joined"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Looks like you got lost!."
+   },
+   "known": "eric"
+  },
+  {
+   "name": "donate.stream",
+   "category": "Finance",
+   "check": "https://donate.stream/api/v1/streamer.get?path={account}&app=9f4e793cec820015d511dbc77b20c5c1",
+   "page": "https://donate.stream/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"response\":"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"message\":\"Not found\""
+   },
+   "known": "requiemzxc_komaru"
+  },
+  {
+   "name": "Donation Alerts",
+   "category": "Finance",
+   "check": "https://www.donationalerts.com/api/v1/user/{account}/donationpagesettings",
+   "page": "https://www.donationalerts.com/r/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"data\":"
+   },
+   "missing": {
+    "status": 202,
+    "text": "\"success\":false"
+   },
+   "known": "gorou"
+  },
+  {
+   "name": "DonationPay",
+   "category": "Finance",
+   "check": "https://give.donationpay.org/hopewell-fund/{account}/",
+   "found": {
+    "status": 200,
+    "text": "id=\"dp-payment-form\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>404 Not Found</title>"
+   },
+   "known": "rareimpact"
+  },
+  {
+   "name": "Donatty",
+   "category": "Business",
+   "check": "https://api.donatty.com/users/find/{account}",
+   "page": "https://donatty.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"response\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"internal error\""
+   },
+   "known": "takaisekai"
+  },
+  {
+   "name": "dot.cards",
+   "category": "Business",
+   "check": "https://dot.cards/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"user_id\":\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"status\":\"username_not_found"
+   },
+   "known": "dakmusic"
+  },
+  {
+   "name": "Dribbble",
+   "category": "Art",
+   "check": "https://dribbble.com/{account}",
+   "found": {
+    "status": 200,
+    "text": " | Dribbble"
+   },
+   "missing": {
+    "status": 404,
+    "text": "(404)</title>"
+   },
+   "known": "UI8"
+  },
+  {
+   "name": "Duolingo",
+   "category": "Hobby",
+   "check": "https://www.duolingo.com/2017-06-30/users?username={account}",
+   "page": "https://www.duolingo.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"users\":[{"
+   },
+   "missing": {
+    "status": 200,
+    "text": "{\"users\":[]}"
+   },
+   "known": "luis"
+  },
+  {
+   "name": "easyen",
+   "category": "Social",
+   "check": "https://easyen.ru/index/8-0-{account}",
+   "found": {
+    "status": 200,
+    "text": "День рождения"
+   },
+   "missing": {
+    "status": 200,
+    "text": "Пользователь не найден"
+   },
+   "known": "wd"
+  },
+  {
+   "name": "Expressional.social (Mastodon)",
+   "category": "Social",
+   "check": "https://expressional.social/api/v1/accounts/lookup?acct={account}",
+   "page": "https://expressional.social/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "jippi"
+  },
+  {
+   "name": "FACEIT",
+   "category": "Gaming",
+   "check": "https://www.faceit.com/api/users/v1/nicknames/{account}",
+   "page": "https://www.faceit.com/en/players/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"result\":\"OK\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"message\":\"user not found\""
+   },
+   "known": "w0nderful"
+  },
+  {
+   "name": "Filmweb",
+   "category": "Hobby",
+   "check": "https://www.filmweb.pl/api/v1/users/{account}/id",
+   "page": "https://www.filmweb.pl/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"userId\":"
+   },
+   "missing": {
+    "status": 204,
+    "text": ""
+   },
+   "known": "MajkelBlack"
+  },
+  {
+   "name": "FL.ru",
+   "category": "Social",
+   "check": "https://www.fl.ru/users/{account}/portfolio/",
+   "found": {
+    "status": 200,
+    "text": "class=\"page-profile\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "content=\"404 Not Found\""
+   },
+   "known": "makediffdev"
+  },
+  {
+   "name": "Flickr",
+   "category": "Images",
+   "check": "https://www.flickr.com/photos/{account}/",
+   "found": {
+    "status": 200,
+    "text": "| Flickr"
+   },
+   "missing": {
+    "status": 404,
+    "text": ""
+   },
+   "known": "glaciernps"
+  },
+  {
+   "name": "Flightradar24",
+   "category": "Misc",
+   "check": "https://my.flightradar24.com/{account}/",
+   "found": {
+    "status": 200,
+    "text": "class=\"profile-card\" data-profile-user="
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"main page-not-found-main"
+   },
+   "known": "finn"
+  },
+  {
+   "name": "Flipboard",
+   "category": "Tech",
+   "check": "https://flipboard.com/@{account}",
+   "found": {
+    "status": 200,
+    "text": ") on Flipboard"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title></title>"
+   },
+   "known": "cosmopolitan"
+  },
+  {
+   "name": "Fosstodon.org (Mastodon)",
+   "category": "Social",
+   "check": "https://fosstodon.org/api/v1/accounts/lookup?acct={account}",
+   "page": "https://fosstodon.org/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "linux"
+  },
+  {
+   "name": "fotka",
+   "category": "Social",
+   "check": "https://api.fotka.com/v2/user/dataStatic?login={account}",
+   "page": "https://fotka.com/profil/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"profil\":"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"status\":\"ERROR\""
+   },
+   "known": "Asiaaa17"
+  },
+  {
+   "name": "freeCodeCamp",
+   "category": "Coding",
+   "check": "https://api.freecodecamp.org/users/get-public-profile?username={account}",
+   "page": "https://www.freecodecamp.org/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"user\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "{}"
+   },
+   "known": "zaira"
+  },
+  {
+   "name": "Freelance.ua",
+   "category": "Social",
+   "check": "https://freelance.ua/user/{account}/",
+   "found": {
+    "status": 200,
+    "text": "p-profile-avatar"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Схоже, дана сторінка не знайдена"
+   },
+   "known": "tkachenkoalex"
+  },
+  {
+   "name": "Freelancer",
+   "category": "Business",
+   "check": "https://www.freelancer.com/api/users/0.1/users?usernames%5B%5D={account}&compact=true",
+   "page": "https://www.freelancer.com/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"users\":{\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"users\":{}"
+   },
+   "known": "desiaunty"
+  },
+  {
+   "name": "freesound",
+   "category": "Music",
+   "check": "https://freesound.org/people/{account}/section/stats/?ajax=1",
+   "page": "https://freesound.org/people/{account}/",
+   "found": {
+    "status": 200,
+    "text": "forum posts"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<h1>Page not found</h1>"
+   },
+   "known": "Manu593"
+  },
+  {
+   "name": "Game Jolt",
+   "category": "Gaming",
+   "check": "https://gamejolt.com/site-api/web/profile/@{account}/",
+   "page": "https://gamejolt.com/@{account}",
+   "found": {
+    "status": 200,
+    "text": "created_on"
+   },
+   "missing": {
+    "status": 404,
+    "text": "null,"
+   },
+   "known": "nilllzz"
+  },
+  {
+   "name": "GeeksForGeeks",
+   "category": "Coding",
+   "check": "https://authapi.geeksforgeeks.org/api-get/user-profile-info/?handle={account}",
+   "page": "https://www.geeksforgeeks.org/profile/{account}/",
+   "found": {
+    "status": 200,
+    "text": "\"message\":\"data retrieved successfully\""
+   },
+   "missing": {
+    "status": 400,
+    "text": "\"message\":\"User not found!\""
+   },
+   "known": "nath_789"
+  },
+  {
+   "name": "Genius (User)",
+   "category": "Music",
+   "check": "https://genius.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"profile_header\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"render_404\""
+   },
+   "known": "Rabe8i"
+  },
+  {
+   "name": "Geocaching",
+   "category": "Social",
+   "check": "https://www.geocaching.com/p/?u={account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"hax-profile\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"callout http-error\""
+   },
+   "known": "moun10bike"
+  },
+  {
+   "name": "Giphy (Channel)",
+   "category": "Images",
+   "check": "https://giphy.com/channel/{account}",
+   "found": {
+    "status": 200,
+    "text": "\\\"user_id\\\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "404 Not Found"
+   },
+   "known": "LastYear"
+  },
+  {
+   "name": "Gitea",
+   "category": "Coding",
+   "check": "https://gitea.com/api/v1/users/{account}",
+   "page": "https://gitea.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"message\":\"user redirect does not exist"
+   },
+   "known": "xin"
+  },
+  {
+   "name": "GitHub",
+   "category": "Coding",
+   "check": "https://github.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "content=\"profile\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "Page not found"
+   },
+   "known": "torvalds"
+  },
+  {
+   "name": "GitLab",
+   "category": "Coding",
+   "check": "https://gitlab.com/api/v4/users?username={account}",
+   "page": "https://gitlab.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 200,
+    "text": "[]"
+   },
+   "known": "skennedy"
+  },
+  {
+   "name": "GNOME (Shell Extensions)",
+   "category": "Coding",
+   "check": "https://extensions.gnome.org/accounts/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"user-details\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<h3>404 - Page not Found</h3>"
+   },
+   "known": "johnny"
+  },
+  {
+   "name": "GOG",
+   "category": "Gaming",
+   "check": "https://www.gog.com/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "window.profilesData.profileUser"
+   },
+   "missing": {
+    "status": 302,
+    "text": "href=\"http://www.gog.com/404\""
+   },
+   "known": "user"
+  },
+  {
+   "name": "Goodreads",
+   "category": "Hobby",
+   "check": "https://www.goodreads.com/{account}",
+   "found": {
+    "status": 301,
+    "text": "goodreads.com/user/show/"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Page not found"
+   },
+   "known": "rick"
+  },
+  {
+   "name": "gpodder.net",
+   "category": "Music",
+   "check": "https://gpodder.net/user/{account}/",
+   "found": {
+    "status": 200,
+    "text": "mdash; gpodder.net"
+   },
+   "missing": {
+    "status": 404,
+    "text": "404 - Not found"
+   },
+   "known": "blue"
+  },
+  {
+   "name": "Graphics.social (Mastodon)",
+   "category": "Social",
+   "check": "https://graphics.social/api/v1/accounts/lookup?acct={account}",
+   "page": "https://graphics.social/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "brian"
+  },
+  {
+   "name": "Gravatar",
+   "category": "Social",
+   "check": "https://en.gravatar.com/{account}.json",
+   "page": "https://en.gravatar.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "{\"entry\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"User not found\""
+   },
+   "known": "webbreacher"
+  },
+  {
+   "name": "GTAinside",
+   "category": "Gaming",
+   "check": "https://www.gtainside.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"user-profile-name\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Page not found - 404</title>"
+   },
+   "known": "Asyr0n"
+  },
+  {
+   "name": "gumroad",
+   "category": "Shopping",
+   "check": "https://{account}.gumroad.com/",
+   "found": {
+    "status": 200,
+    "text": "s profile picture"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Page not found"
+   },
+   "known": "ellietalksmoney",
+   "noDots": true
+  },
+  {
+   "name": "Habbo.com",
+   "category": "Gaming",
+   "check": "https://www.habbo.com/api/public/users?name={account}",
+   "page": "https://www.habbo.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "uniqueId\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "error\": \"not-found"
+   },
+   "known": "john"
+  },
+  {
+   "name": "Habr (Q&A)",
+   "category": "Coding",
+   "check": "https://qna.habr.com/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"page-header__info\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "icon_error_404"
+   },
+   "known": "Masthead"
+  },
+  {
+   "name": "Habr (User)",
+   "category": "Social",
+   "check": "https://habr.com/ru/users/{account}/",
+   "found": {
+    "status": 200,
+    "text": "tm-page tm-user"
+   },
+   "missing": {
+    "status": 404,
+    "text": "tm-error-message"
+   },
+   "known": "Bo0oM"
+  },
+  {
+   "name": "Habtium",
+   "category": "Gaming",
+   "check": "https://habtium.es/{account}",
+   "found": {
+    "status": 200,
+    "text": "<div class=\"profile-info"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<h1 class=\"section red\">Oops!"
+   },
+   "known": "diegjeremy"
+  },
+  {
+   "name": "Hackaday.io",
+   "category": "Hobby",
+   "check": "https://hackaday.io/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"following-container \""
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"error-nav\""
+   },
+   "known": "john"
+  },
+  {
+   "name": "HackAdvisor",
+   "category": "Tech",
+   "check": "https://hackadvisor.io/api/v2/profile/{account}/",
+   "page": "https://hackadvisor.io/hacker/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"username\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "{\"detail\":\"Username not found\"}"
+   },
+   "known": "WorstWurst"
+  },
+  {
+   "name": "Hacker News",
+   "category": "Tech",
+   "check": "https://hacker-news.firebaseio.com/v0/user/{account}.json?print=pretty",
+   "page": "https://news.ycombinator.com/user?id={account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\" :"
+   },
+   "missing": {
+    "status": 200,
+    "text": "null"
+   },
+   "known": "mubix"
+  },
+  {
+   "name": "HackerRank",
+   "category": "Tech",
+   "check": "https://www.hackerrank.com/rest/contests/master/hackers/{account}/profile",
+   "page": "https://www.hackerrank.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"model\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"Not Found\""
+   },
+   "known": "FMota"
+  },
+  {
+   "name": "Hackster",
+   "category": "Coding",
+   "check": "https://www.hackster.io/{account}",
+   "found": {
+    "status": 200,
+    "text": "data-hypernova-key=\"UserProfile\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "id=\"error\""
+   },
+   "known": "hendra"
+  },
+  {
+   "name": "hamaha",
+   "category": "Finance",
+   "check": "https://hamaha.net/{account}",
+   "found": {
+    "status": 200,
+    "text": "id=\"profile\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "content=\"HAMAHA  Биткоин форум. Торговля на бирже - ➨ Обучение Криптовалютам, Биткоин и NYSE \""
+   },
+   "known": "oleg"
+  },
+  {
+   "name": "Hcommons.social (Mastodon)",
+   "category": "Social",
+   "check": "https://hcommons.social/api/v1/accounts/lookup?acct={account}",
+   "page": "https://hcommons.social/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "hello"
+  },
+  {
+   "name": "HiHello",
+   "category": "Business",
+   "check": "https://www.hihello.com/author/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"mainEntity\": {"
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"utility-page-wrap-404\""
+   },
+   "known": "pascal-theriault"
+  },
+  {
+   "name": "Hometech.social (Mastodon)",
+   "category": "Social",
+   "check": "https://hometech.social/api/v1/accounts/lookup?acct={account}",
+   "page": "https://hometech.social/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "one4ll"
+  },
+  {
+   "name": "hoo.be",
+   "category": "Social",
+   "check": "https://hoo.be/{account}",
+   "found": {
+    "status": 200,
+    "text": "ProfilePage\",\"mainEntity"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>hoo.be</title>"
+   },
+   "known": "chrishemsworth"
+  },
+  {
+   "name": "Hostux.social (Mastodon)",
+   "category": "Social",
+   "check": "https://hostux.social/api/v1/accounts/lookup?acct={account}",
+   "page": "https://hostux.social/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "alarig"
+  },
+  {
+   "name": "Houzz",
+   "category": "Hobby",
+   "check": "https://www.houzz.com/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "Followers"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Page Not Found"
+   },
+   "known": "liam"
+  },
+  {
+   "name": "HuggingFace",
+   "category": "Tech",
+   "check": "https://huggingface.co/{account}",
+   "found": {
+    "status": 200,
+    "text": "data-target=\"UserProfile\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "content=\"404 – Hugging Face\""
+   },
+   "known": "hack"
+  },
+  {
+   "name": "icq-chat",
+   "category": "Social",
+   "check": "https://icq.icqchat.co/members/{account}/",
+   "found": {
+    "status": 200,
+    "text": "class=\"memberHeader-mainContent"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Oops! We ran into some problems."
+   },
+   "known": "brookenora.54"
+  },
+  {
+   "name": "Imgur",
+   "category": "Images",
+   "check": "https://api.imgur.com/account/v1/accounts/{account}?client_id=546c25a59c58ad7",
+   "page": "https://imgur.com/user/{account}/about",
+   "found": {
+    "status": 200,
+    "text": "\"username\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"code\":\"404\""
+   },
+   "known": "OliverClothesoff70"
+  },
+  {
+   "name": "iNaturalist",
+   "category": "Hobby",
+   "check": "https://api.inaturalist.org/v1/users/{account}",
+   "page": "https://inaturalist.nz/people/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"results\":[{"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"status\":404"
+   },
+   "known": "greg"
+  },
+  {
+   "name": "Instagram",
+   "category": "Social",
+   "check": "https://www.instagram.com/{account}/",
+   "found": {
+    "status": 200,
+    "text": "Posts - See Instagram photos and videos from"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"routePath\":null"
+   },
+   "known": "jennaortega"
+  },
+  {
+   "name": "Instructables",
+   "category": "Hobby",
+   "check": "https://www.instructables.com/json-api/showAuthorExists?screenName={account}",
+   "page": "https://www.instructables.com/member/{account}/",
+   "found": {
+    "status": 200,
+    "text": "\"exists\": true"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\": \"Sorry, we couldn't find that one!\""
+   },
+   "known": "davidandora"
+  },
+  {
+   "name": "Internet Archive User Contribution Search",
+   "category": "Misc",
+   "check": "https://archive.org/advancedsearch.php?q=creator:{account}&output=json",
+   "page": "https://archive.org/search.php?query=creator:{account}",
+   "found": {
+    "status": 200,
+    "text": "backup_location"
+   },
+   "missing": {
+    "status": 200,
+    "text": "numFound\":0"
+   },
+   "known": "brewster_kahle"
+  },
+  {
+   "name": "Intigriti",
+   "category": "Tech",
+   "check": "https://app.intigriti.com/api/user/public/profile/{account}",
+   "page": "https://app.intigriti.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"userName\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"error-page-container\""
+   },
+   "known": "vampire01"
+  },
+  {
+   "name": "itch.io",
+   "category": "Gaming",
+   "check": "https://itch.io/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"user_data\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"not_found_page page_widget base_widget\""
+   },
+   "known": "obliviist"
+  },
+  {
+   "name": "JBZD",
+   "category": "Images",
+   "check": "https://jbzd.com.pl/uzytkownik/{account}",
+   "found": {
+    "status": 200,
+    "text": "Dzidy użytkownika"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Błąd 404"
+   },
+   "known": "test"
+  },
+  {
+   "name": "Kaggle",
+   "category": "Coding",
+   "check": "https://www.kaggle.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "property=\"og:username\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Kaggle: Your Home for Data Science</title>"
+   },
+   "known": "charmq"
+  },
+  {
+   "name": "Keybase",
+   "category": "Social",
+   "check": "https://keybase.io/_/api/1.0/user/lookup.json?usernames={account}",
+   "page": "https://keybase.io/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"them\":[null]"
+   },
+   "known": "test"
+  },
+  {
+   "name": "kik",
+   "category": "Social",
+   "check": "https://kik.me/{account}",
+   "found": {
+    "status": 200,
+    "text": "/thumb.jpg\"/>"
+   },
+   "missing": {
+    "status": 200,
+    "text": "<h1 class=\"display-name\"> </h1>"
+   },
+   "known": "adam"
+  },
+  {
+   "name": "KnowYourMeme",
+   "category": "Social",
+   "check": "https://knowyourmeme.com/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "Contributions"
+   },
+   "missing": {
+    "status": 400,
+    "text": "404, File Not Found!"
+   },
+   "known": "ayumukasuga"
+  },
+  {
+   "name": "Ko-Fi",
+   "category": "Social",
+   "check": "https://ko-fi.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "id=\"profile-header\""
+   },
+   "missing": {
+    "status": 302,
+    "text": "<title>Object moved</title>"
+   },
+   "known": "frank"
+  },
+  {
+   "name": "komi",
+   "category": "Social",
+   "check": "https://api.komi.io/api/talent/usernames/{account}",
+   "page": "https://{account}.komi.io",
+   "found": {
+    "status": 200,
+    "text": "accountStatus\":\"active"
+   },
+   "missing": {
+    "status": 404,
+    "text": "The talent profile was not found"
+   },
+   "known": "abbysage"
+  },
+  {
+   "name": "kwejk.pl",
+   "category": "Images",
+   "check": "https://kwejk.pl/uzytkownik/{account}#/tablica/",
+   "found": {
+    "status": 200,
+    "text": "Kwejki użytkownika"
+   },
+   "missing": {
+    "status": 404,
+    "text": "404 - strona nie została znaleziona - KWEJK.pl"
+   },
+   "known": "test"
+  },
+  {
+   "name": "LevelBlue",
+   "category": "Social",
+   "check": "https://otx.alienvault.com/otxapi/auth/validate?username={account}",
+   "page": "https://otx.alienvault.com/user/{account}/pulses",
+   "found": {
+    "status": 400,
+    "text": "\"username\": [\"This username is already taken\"]"
+   },
+   "missing": {
+    "status": 200,
+    "text": "{}"
+   },
+   "known": "BotnetExposer"
+  },
+  {
+   "name": "Liberapay",
+   "category": "Finance",
+   "check": "https://liberapay.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"profile-header\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "Response code: 404"
+   },
+   "known": "db0"
+  },
+  {
+   "name": "Libretooth.gr (Mastodon)",
+   "category": "Social",
+   "check": "https://libretooth.gr/api/v1/accounts/lookup?acct={account}",
+   "page": "https://libretooth.gr/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "infolibre"
+  },
+  {
+   "name": "lichess.org",
+   "category": "Gaming",
+   "check": "https://lichess.org/api/player/autocomplete?term={account}&exists=1",
+   "page": "https://lichess.org/@/{account}",
+   "found": {
+    "status": 200,
+    "text": "true"
+   },
+   "missing": {
+    "status": 200,
+    "text": "false"
+   },
+   "known": "mohammed01"
+  },
+  {
+   "name": "LINE",
+   "category": "Social",
+   "check": "https://line.me/R/ti/p/@{account}?from=page",
+   "found": {
+    "status": 200,
+    "text": "Add LINE friend"
+   },
+   "missing": {
+    "status": 404,
+    "text": "404 Not Found"
+   },
+   "known": "roseareal"
+  },
+  {
+   "name": "Linktree",
+   "category": "Social",
+   "check": "https://linktr.ee/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"uuid\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"statusCode\":404"
+   },
+   "known": "alex"
+  },
+  {
+   "name": "linux.org.ru",
+   "category": "Tech",
+   "check": "https://www.linux.org.ru/people/{account}/profile",
+   "found": {
+    "status": 200,
+    "text": "Дата регистрации"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Пользователя не существует"
+   },
+   "known": "john"
+  },
+  {
+   "name": "Livejournal",
+   "category": "Blog",
+   "check": "https://{account}.livejournal.com",
+   "found": {
+    "status": 200,
+    "text": "<link rel=\"canonical\" href=\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Unknown Journal"
+   },
+   "known": "jill",
+   "noDots": true
+  },
+  {
+   "name": "Mapstodon.space (Mastodon)",
+   "category": "Social",
+   "check": "https://mapstodon.space/api/v1/accounts/lookup?acct={account}",
+   "page": "https://mapstodon.space/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "Autumnhussar"
+  },
+  {
+   "name": "Martech",
+   "category": "Business",
+   "check": "https://martech.org/author/{account}/",
+   "found": {
+    "status": 200,
+    "text": "twitter:site"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Page not found"
+   },
+   "known": "mani-karthik"
+  },
+  {
+   "name": "masto.ai",
+   "category": "Social",
+   "check": "https://masto.ai/api/v1/accounts/lookup?acct={account}",
+   "page": "https://masto.ai/@{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"Record not found\""
+   },
+   "known": "rbreich"
+  },
+  {
+   "name": "Masto.nyc (Mastodon)",
+   "category": "Social",
+   "check": "https://masto.nyc/api/v1/accounts/lookup?acct={account}",
+   "page": "https://masto.nyc/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "seano"
+  },
+  {
+   "name": "Mastodon (mastodon.social)",
+   "category": "Social",
+   "check": "https://mastodon.social/@{account}",
+   "found": {
+    "status": 200,
+    "text": "profile:username"
+   },
+   "missing": {
+    "status": 404,
+    "text": "The page you are looking for isn't here."
+   },
+   "known": "john"
+  },
+  {
+   "name": "Mastodon 101010.pl",
+   "category": "Social",
+   "check": "https://101010.pl/@{account}",
+   "found": {
+    "status": 200,
+    "text": "@101010.pl"
+   },
+   "missing": {
+    "status": 404,
+    "text": "The page you are looking for isn&#39;t here."
+   },
+   "known": "szekspir"
+  },
+  {
+   "name": "Mastodon C.IM",
+   "category": "Social",
+   "check": "https://c.im/@{account}",
+   "found": {
+    "status": 200,
+    "text": "@c.im) - C.IM</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>The page you are looking for isn&#39;t here"
+   },
+   "known": "admin"
+  },
+  {
+   "name": "Mastodon Defcon",
+   "category": "Social",
+   "check": "https://defcon.social/@{account}",
+   "found": {
+    "status": 200,
+    "text": "- DEF CON Social</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "The page you are looking for isn&#39;t here."
+   },
+   "known": "defcon"
+  },
+  {
+   "name": "Mastodon rigcz.club",
+   "category": "Social",
+   "check": "https://rigcz.club/@{account}",
+   "found": {
+    "status": 200,
+    "text": "@rigcz.club"
+   },
+   "missing": {
+    "status": 404,
+    "text": "The page you are looking for isn't here."
+   },
+   "known": "blazej"
+  },
+  {
+   "name": "MAX",
+   "category": "Social",
+   "check": "https://max.ru/{account}",
+   "found": {
+    "status": 200,
+    "text": "в мессенджере MAX</title>"
+   },
+   "missing": {
+    "status": 200,
+    "text": "linkInfo:{}"
+   },
+   "known": "er_molnia"
+  },
+  {
+   "name": "Meta-Wiki (Wikimedia)",
+   "category": "News",
+   "check": "https://meta.wikimedia.org/wiki/Special:CentralAuth?target={account}",
+   "found": {
+    "status": 200,
+    "text": "id='mw-centralauth-info'"
+   },
+   "missing": {
+    "status": 200,
+    "text": "There is no global account for"
+   },
+   "known": "sector051"
+  },
+  {
+   "name": "Microsoft Learn",
+   "category": "Tech",
+   "check": "https://learn.microsoft.com/api/profiles/{account}",
+   "page": "https://learn.microsoft.com/en-us/users/{account}/",
+   "found": {
+    "status": 200,
+    "text": "\"userId\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": ""
+   },
+   "known": "nityan"
+  },
+  {
+   "name": "Minds",
+   "category": "Social",
+   "check": "https://www.minds.com/api/v3/register/validate?username={account}",
+   "page": "https://www.minds.com/{account}/",
+   "found": {
+    "status": 200,
+    "text": "\"valid\":false"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"valid\":true"
+   },
+   "known": "gigan996"
+  },
+  {
+   "name": "Minecraft List",
+   "category": "Gaming",
+   "check": "https://minecraftlist.com/api/legacy/players/{account}",
+   "page": "https://minecraftlist.com/players/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"found\":true"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"found\":false"
+   },
+   "known": "fear837"
+  },
+  {
+   "name": "Mixlr",
+   "category": "Music",
+   "check": "https://api.mixlr.com/users/{account}",
+   "page": "https://mixlr.com/{account}/",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"Resource not found\""
+   },
+   "known": "test"
+  },
+  {
+   "name": "Mod DB",
+   "category": "Gaming",
+   "check": "https://www.moddb.com/html/scripts/autocomplete.php?a=username&q={account}",
+   "page": "https://www.moddb.com/members/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"available\":false"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"available\":true"
+   },
+   "known": "sprinklesoup"
+  },
+  {
+   "name": "Monkeytype",
+   "category": "Coding",
+   "check": "https://api.monkeytype.com/users/{account}/profile",
+   "page": "https://monkeytype.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"message\":\"Profile retrieved\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"message\":\"User not found\""
+   },
+   "known": "rocket"
+  },
+  {
+   "name": "Moxfield",
+   "category": "Gaming",
+   "check": "https://api2.moxfield.com/v1/users/{account}",
+   "page": "https://www.moxfield.com/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"userName\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"status\":404"
+   },
+   "known": "gamer"
+  },
+  {
+   "name": "mssg.me",
+   "category": "Social",
+   "check": "https://{account}.mssg.me/",
+   "found": {
+    "status": 200,
+    "text": "property=\"og:title\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "id=\"page_404\""
+   },
+   "known": "drrry"
+  },
+  {
+   "name": "MyLot",
+   "category": "Social",
+   "check": "https://www.mylot.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "on myLot</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": " / Whoops!"
+   },
+   "known": "Tampa_girl7"
+  },
+  {
+   "name": "MySpace",
+   "category": "Social",
+   "check": "https://myspace.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "<!-- Profile -->"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<!-- 404 -->"
+   },
+   "known": "alice"
+  },
+  {
+   "name": "Naver",
+   "category": "Social",
+   "check": "https://blog.naver.com/{account}",
+   "found": {
+    "status": 200,
+    "text": " : 네이버 블로그"
+   },
+   "missing": {
+    "status": 500,
+    "text": "페이지를 찾을 수 없습니다"
+   },
+   "known": "bob"
+  },
+  {
+   "name": "Nightbot",
+   "category": "Social",
+   "check": "https://api.nightbot.tv/1/channels/t/{account}",
+   "page": "https://nightbot.tv/t/{account}/commands",
+   "found": {
+    "status": 200,
+    "text": "\"status\":200"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"status\":404"
+   },
+   "known": "saevid"
+  },
+  {
+   "name": "Nih Buat Jajan",
+   "category": "Social",
+   "check": "https://www.nihbuatjajan.com/manifest/{account}.json",
+   "page": "https://www.nihbuatjajan.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"name\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"Creator not found\""
+   },
+   "known": "banyusadewa"
+  },
+  {
+   "name": "Nitecrew (Mastodon)",
+   "category": "Social",
+   "check": "https://nitecrew.rip/api/v1/accounts/lookup?acct={account}",
+   "page": "https://nitecrew.rip/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "Myxx"
+  },
+  {
+   "name": "nnru",
+   "category": "Social",
+   "check": "https://{account}.www.nn.ru",
+   "found": {
+    "status": 200,
+    "text": "<title> "
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Ошибка 404 -"
+   },
+   "known": "lena",
+   "noDots": true
+  },
+  {
+   "name": "Note",
+   "category": "Social",
+   "check": "https://note.com/api/v2/creators/{account}",
+   "page": "https://note.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"data\":{"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"data\":\"リソースが見つかりません\""
+   },
+   "known": "honey"
+  },
+  {
+   "name": "oglaszamy24h.pl",
+   "category": "Shopping",
+   "check": "https://oglaszamy24h.pl/profil,{account}",
+   "found": {
+    "status": 200,
+    "text": "Profil użytkownika:"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Nieprawidłowy link, w bazie danych nie istnieje użytkownik o podanym loginie"
+   },
+   "known": "kowal"
+  },
+  {
+   "name": "OK.ru",
+   "category": "Social",
+   "check": "https://ok.ru/{account}",
+   "found": {
+    "status": 200,
+    "text": "| OK"
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"p404_t"
+   },
+   "known": "john"
+  },
+  {
+   "name": "omg.lol",
+   "category": "Social",
+   "check": "https://api.omg.lol/address/{account}/info",
+   "page": "https://{account}.omg.lol",
+   "found": {
+    "status": 200,
+    "text": "\"success\": true"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"success\": false"
+   },
+   "known": "cwa"
+  },
+  {
+   "name": "Opencollective",
+   "category": "Finance",
+   "check": "https://opencollective.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "- Open Collective"
+   },
+   "missing": {
+    "status": 200,
+    "text": "Not Found"
+   },
+   "known": "john"
+  },
+  {
+   "name": "OpenStreetMap",
+   "category": "Social",
+   "check": "https://www.openstreetmap.org/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "Mapper since:"
+   },
+   "missing": {
+    "status": 404,
+    "text": "does not exist"
+   },
+   "known": "kemkim"
+  },
+  {
+   "name": "OpenStreetMap Wiki",
+   "category": "Social",
+   "check": "https://wiki.openstreetmap.org/w/api.php?action=query&format=json&list=users&ususers={account}",
+   "page": "https://wiki.openstreetmap.org/wiki/User:{account}",
+   "found": {
+    "status": 200,
+    "text": "\"userid\":"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"missing\":\"\""
+   },
+   "known": "kemkim"
+  },
+  {
+   "name": "Oper.ru",
+   "category": "Tech",
+   "check": "https://oper.ru/visitors/info.php?t={account}",
+   "found": {
+    "status": 200,
+    "text": "Информация о пользователе"
+   },
+   "missing": {
+    "status": 200,
+    "text": "Нет такого пользователя"
+   },
+   "known": "Goblin"
+  },
+  {
+   "name": "Paragraph",
+   "category": "Blog",
+   "check": "https://paragraph.com/api/blogs/@{account}",
+   "page": "https://paragraph.com/@{account}",
+   "found": {
+    "status": 200,
+    "text": "\"user\":{"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"Missing blog\""
+   },
+   "known": "wibtal"
+  },
+  {
+   "name": "Pastebin",
+   "category": "Tech",
+   "check": "https://pastebin.com/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"user-view\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "Not Found (#404)"
+   },
+   "known": "test"
+  },
+  {
+   "name": "Patronite",
+   "category": "Finance",
+   "check": "https://patronite.pl/{account}",
+   "found": {
+    "status": 200,
+    "text": "Zostań Patronem"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Nie znaleźliśmy strony której szukasz."
+   },
+   "known": "radio357"
+  },
+  {
+   "name": "PayPal.Me",
+   "category": "Finance",
+   "check": "https://www.paypal.com/paypalme/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"recipientSlugDetails\":"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\",\"griffinMetadata\":{\""
+   },
+   "known": "ckl94"
+  },
+  {
+   "name": "Peerlist",
+   "category": "Coding",
+   "check": "https://peerlist.io/api/v1/users/profile/tldr?handle={account}",
+   "page": "https://peerlist.io/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"tldr\":"
+   },
+   "missing": {
+    "status": 500,
+    "text": "\"message\":\"User Not found\""
+   },
+   "known": "taher_max_"
+  },
+  {
+   "name": "PeerTube (Sepia Search)",
+   "category": "Video",
+   "check": "https://sepiasearch.org/api/v1/search/video-channels?search=%22{account}%22&start=0&count=10",
+   "page": "https://sepiasearch.org/search?search=%22{account}%22&page=1&resultType=channels",
+   "found": {
+    "status": 200,
+    "text": "\"data\":[{"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"data\":[]"
+   },
+   "known": "sustainable_sailing"
+  },
+  {
+   "name": "Peing",
+   "category": "Social",
+   "check": "https://peing.net/en/{account}",
+   "found": {
+    "status": 200,
+    "text": "data-route-user-id-main=''"
+   },
+   "missing": {
+    "status": 302,
+    "text": "user_is_not_found"
+   },
+   "known": "sumiyoshiryosai"
+  },
+  {
+   "name": "Picsart",
+   "category": "Art",
+   "check": "https://api.picsart.com/users/show/{account}.json",
+   "page": "https://picsart.com/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"status\":\"success\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"status\":\"error\""
+   },
+   "known": "john"
+  },
+  {
+   "name": "Planoly",
+   "category": "Misc",
+   "check": "https://planoly.store/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"creatorLink\":{"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"statusCode\":404"
+   },
+   "known": "divinemystique"
+  },
+  {
+   "name": "Plink",
+   "category": "Gaming",
+   "check": "https://plink.gg/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"user-page\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>PLINK - 404 Page not found</title>"
+   },
+   "known": "CryptonianTV"
+  },
+  {
+   "name": "Poe.com",
+   "category": "Tech",
+   "check": "https://poe.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"__isNode\":\"PoeUser\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"user\":null"
+   },
+   "known": "spdustin"
+  },
+  {
+   "name": "Pokec",
+   "category": "Social",
+   "check": "https://pokec.azet.sk/{account}",
+   "found": {
+    "status": 200,
+    "text": "idReportedUser"
+   },
+   "missing": {
+    "status": 404,
+    "text": "profile--unknown_title\">Neexistujúci používateľ"
+   },
+   "known": "frantisekraj"
+  },
+  {
+   "name": "pokemonshowdown",
+   "category": "Gaming",
+   "check": "https://pokemonshowdown.com/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "Official ladder"
+   },
+   "missing": {
+    "status": 404,
+    "text": " (Unregistered)"
+   },
+   "known": "blue"
+  },
+  {
+   "name": "Poll Everywhere",
+   "category": "Tech",
+   "check": "https://pollev.com/proxy/api/users/{account}",
+   "page": "https://pollev.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "ResourceNotFound"
+   },
+   "known": "josh"
+  },
+  {
+   "name": "Poshmark",
+   "category": "Shopping",
+   "check": "https://poshmark.com/closet/{account}",
+   "found": {
+    "status": 200,
+    "text": " is using Poshmark to sell items from their closet."
+   },
+   "missing": {
+    "status": 404,
+    "text": "Page not found - Poshmark"
+   },
+   "known": "alice"
+  },
+  {
+   "name": "Poweredbygay.social (Mastodon)",
+   "category": "Social",
+   "check": "https://poweredbygay.social/api/v1/accounts/lookup?acct={account}",
+   "page": "https://poweredbygay.social/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "aggiepm"
+  },
+  {
+   "name": "Pravda.me",
+   "category": "Social",
+   "check": "https://pravda.me/@{account}",
+   "found": {
+    "status": 200,
+    "text": "Социальная сеть - Правда (by mastodon)</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>The page you are looking for isn&#39;t here."
+   },
+   "known": "tass"
+  },
+  {
+   "name": "Privacy Guides",
+   "category": "Tech",
+   "check": "https://discuss.privacyguides.net/u/{account}.json",
+   "page": "https://discuss.privacyguides.net/u/{account}/summary",
+   "found": {
+    "status": 200,
+    "text": "\"user_badges\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "The requested URL or resource could not be found."
+   },
+   "known": "jonah"
+  },
+  {
+   "name": "Rant.li",
+   "category": "Blog",
+   "check": "https://rant.li/{account}/",
+   "found": {
+    "status": 200,
+    "text": "blog-title"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Are you sure it was ever here?"
+   },
+   "known": "baretri"
+  },
+  {
+   "name": "redbubble",
+   "category": "Shopping",
+   "check": "https://www.redbubble.com/people/{account}/shop",
+   "found": {
+    "status": 200,
+    "text": "Shop | Redbubble"
+   },
+   "missing": {
+    "status": 404,
+    "text": "This is a lost cause."
+   },
+   "known": "john"
+  },
+  {
+   "name": "resumes_actorsaccess",
+   "category": "Social",
+   "check": "https://resumes.actorsaccess.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "- Resume | Actors Access</title>"
+   },
+   "missing": {
+    "status": 200,
+    "text": "File was not found on this SERVER"
+   },
+   "known": "veronicashelby"
+  },
+  {
+   "name": "Revolut",
+   "category": "Finance",
+   "check": "https://revolut.me/api/web-profile/{account}",
+   "page": "https://revolut.me/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"firstName\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"User not found\""
+   },
+   "known": "theaswdc"
+  },
+  {
+   "name": "risk.ru",
+   "category": "Hobby",
+   "check": "https://risk.ru/people/{account}",
+   "found": {
+    "status": 200,
+    "text": "— Люди — Risk.ru"
+   },
+   "missing": {
+    "status": 404,
+    "text": "404 — Risk.ru"
+   },
+   "known": "igor1"
+  },
+  {
+   "name": "Roberts Space Industries",
+   "category": "Gaming",
+   "check": "https://robertsspaceindustries.com/community-hub/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "Query\",\"creator"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"/404\",\"query"
+   },
+   "known": "BASXIII"
+  },
+  {
+   "name": "Roblox",
+   "category": "Gaming",
+   "check": "https://auth.roblox.com/v1/usernames/validate?username={account}&birthday=2019-12-31T23:00:00.000Z",
+   "page": "https://www.roblox.com/search/users?keyword={account}",
+   "found": {
+    "status": 200,
+    "text": "Username is already in use"
+   },
+   "missing": {
+    "status": 200,
+    "text": "Username is valid"
+   },
+   "known": "LeetPawn"
+  },
+  {
+   "name": "RubyGems.org",
+   "category": "Coding",
+   "check": "https://rubygems.org/api/v1/profiles/{account}.json",
+   "page": "https://rubygems.org/profiles/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"Not Found\""
+   },
+   "known": "awscloud"
+  },
+  {
+   "name": "ruVoIP.net",
+   "category": "Tech",
+   "check": "https://ruvoip.net/members/{account}/",
+   "found": {
+    "status": 200,
+    "text": "id=\"user-xprofile\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "Error 404 - Not Found"
+   },
+   "known": "dominique"
+  },
+  {
+   "name": "Scored",
+   "category": "Social",
+   "check": "https://scored.co/api/v2/user/about.json?user={account}",
+   "page": "https://scored.co/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"status\":true"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"status\":false"
+   },
+   "known": "LowEnergyFaggot"
+  },
+  {
+   "name": "Scratch",
+   "category": "Coding",
+   "check": "https://api.scratch.mit.edu/accounts/checkusername/{account}/",
+   "page": "https://scratch.mit.edu/users/{account}/",
+   "found": {
+    "status": 200,
+    "text": "\"msg\":\"username exists\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"msg\":\"valid username\""
+   },
+   "known": "griffpatch"
+  },
+  {
+   "name": "Scribd",
+   "category": "Hobby",
+   "check": "https://www.scribd.com/search/query?query={account}&verbatim=true",
+   "page": "https://www.scribd.com/search?query={account}&verbatim=true",
+   "found": {
+    "status": 200,
+    "text": "\"compilationId\":\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"compilationId\":null"
+   },
+   "known": "WebBreacher"
+  },
+  {
+   "name": "setlist.fm",
+   "category": "Music",
+   "check": "https://www.setlist.fm/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "s setlist.fm | setlist.fm</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Sorry, the page you requested doesn't exist"
+   },
+   "known": "bendobrin"
+  },
+  {
+   "name": "Shikimori",
+   "category": "Social",
+   "check": "https://shikimori.io/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"profile-head\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"error-404\""
+   },
+   "known": "STARHun"
+  },
+  {
+   "name": "shopify",
+   "category": "Shopping",
+   "check": "https://{account}.myshopify.com",
+   "found": {
+    "status": 200,
+    "text": "home"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Sorry, this shop is currently unavailable."
+   },
+   "known": "john",
+   "noDots": true
+  },
+  {
+   "name": "slides",
+   "category": "Social",
+   "check": "https://slides.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "Presentations by"
+   },
+   "missing": {
+    "status": 404,
+    "text": "You may have mistyped the address"
+   },
+   "known": "arunthomas"
+  },
+  {
+   "name": "SmugMug",
+   "category": "Images",
+   "check": "https://{account}.smugmug.com",
+   "found": {
+    "status": 200,
+    "text": "schema.org/Person"
+   },
+   "missing": {
+    "status": 404,
+    "text": "schema.org/Thing"
+   },
+   "known": "wow",
+   "noDots": true
+  },
+  {
+   "name": "Snapchat",
+   "category": "Social",
+   "check": "https://www.snapchat.com/@{account}",
+   "found": {
+    "status": 200,
+    "text": "is on Snapchat!"
+   },
+   "missing": {
+    "status": 200,
+    "text": "NOT_FOUND"
+   },
+   "known": "djkhaled305"
+  },
+  {
+   "name": "social.bund.de",
+   "category": "Social",
+   "check": "https://social.bund.de/@{account}",
+   "found": {
+    "status": 200,
+    "text": "@social.bund.de) - social.bund.de</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>The page you are looking for isn&#39;t here."
+   },
+   "known": "bfdi"
+  },
+  {
+   "name": "SoundCloud",
+   "category": "Music",
+   "check": "https://soundcloud.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"hydratable\":\"user\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>SoundCloud - Hear the world’s sounds</title>"
+   },
+   "known": "wakaflockaflame"
+  },
+  {
+   "name": "Sourceforge",
+   "category": "Coding",
+   "check": "https://sourceforge.net/rest/u/{account}/profile",
+   "page": "https://sourceforge.net/u/{account}/profile",
+   "found": {
+    "status": 200,
+    "text": "\"username\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "id=\"message-image-404\""
+   },
+   "known": "alice"
+  },
+  {
+   "name": "Speaker Deck",
+   "category": "Social",
+   "check": "https://speakerdeck.com/{account}/",
+   "found": {
+    "status": 200,
+    "text": ") on Speaker Deck</title>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "User Not Found - Speaker Deck"
+   },
+   "known": "petecheslock"
+  },
+  {
+   "name": "Spotify",
+   "category": "Music",
+   "check": "https://open.spotify.com/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "content=\"profile\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "Page not found"
+   },
+   "known": "kexp_official"
+  },
+  {
+   "name": "StackOverflow",
+   "category": "Coding",
+   "check": "https://api.stackexchange.com/2.3/users?order=desc&sort=name&inname={account}&site=stackoverflow",
+   "page": "https://stackoverflow.com/users/filter?search={account}",
+   "found": {
+    "status": 200,
+    "text": "\"items\":[{"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"items\":[]"
+   },
+   "known": "vonc"
+  },
+  {
+   "name": "stats.fm",
+   "category": "Music",
+   "check": "https://api.stats.fm/api/v1/users/{account}",
+   "page": "https://stats.fm/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"item\":{"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"status\":404"
+   },
+   "known": "korel"
+  },
+  {
+   "name": "Steam",
+   "category": "Gaming",
+   "check": "https://steamcommunity.com/id/{account}",
+   "found": {
+    "status": 200,
+    "text": "g_rgProfileData ="
+   },
+   "missing": {
+    "status": 200,
+    "text": "Steam Community :: Error"
+   },
+   "known": "test"
+  },
+  {
+   "name": "StreamElements",
+   "category": "Finance",
+   "check": "https://api.streamelements.com/kappa/v2/channels/{account}",
+   "page": "https://streamelements.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"providerId\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "error"
+   },
+   "known": "honey"
+  },
+  {
+   "name": "Substack",
+   "category": "Social",
+   "check": "https://substack.com/api/v1/user/{account}/public_profile",
+   "page": "https://substack.com/@{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"profile not found\""
+   },
+   "known": "janellehardacre"
+  },
+  {
+   "name": "Suzuri",
+   "category": "Business",
+   "check": "https://suzuri.jp/{account}",
+   "found": {
+    "status": 200,
+    "text": "Items"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Push Space-key"
+   },
+   "known": "itochanxxx"
+  },
+  {
+   "name": "Telegram",
+   "category": "Social",
+   "check": "https://t.me/{account}",
+   "found": {
+    "status": 200,
+    "text": "tgme_page_title"
+   },
+   "missing": {
+    "status": 200,
+    "text": "noindex, nofollow"
+   },
+   "known": "alice"
+  },
+  {
+   "name": "Teletype",
+   "category": "Blog",
+   "check": "https://teletype.in/@{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"layout__content m_main blog\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"error\""
+   },
+   "known": "mart11"
+  },
+  {
+   "name": "Tenor",
+   "category": "Images",
+   "check": "https://tenor.com/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"ProfilePage page\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"error-page container page\""
+   },
+   "known": "maggie342"
+  },
+  {
+   "name": "TETR.IO",
+   "category": "Gaming",
+   "check": "https://ch.tetr.io/api/users/{account}",
+   "page": "https://ch.tetr.io/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"success\":true"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"success\":false"
+   },
+   "known": "icly"
+  },
+  {
+   "name": "theguardian",
+   "category": "News",
+   "check": "https://www.theguardian.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "content=\"&#x3C;p&#x3E;"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Page Not Found | The Guardian</title>"
+   },
+   "known": "minna-salami"
+  },
+  {
+   "name": "themeforest",
+   "category": "Art",
+   "check": "https://themeforest.net/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "s profile on ThemeForest"
+   },
+   "missing": {
+    "status": 301,
+    "text": "Page Not Found | ThemeForest"
+   },
+   "known": "john"
+  },
+  {
+   "name": "Threads",
+   "category": "Social",
+   "check": "https://www.threads.com/@{account}",
+   "found": {
+    "status": 200,
+    "text": "\"username\":"
+   },
+   "missing": {
+    "status": 302,
+    "text": ""
+   },
+   "known": "dmitry_fedotov70",
+   "noDots": true
+  },
+  {
+   "name": "TikTok",
+   "category": "Social",
+   "check": "https://www.tiktok.com/oembed?url=https://www.tiktok.com/@{account}",
+   "page": "https://www.tiktok.com/@{account}?lang=en",
+   "found": {
+    "status": 200,
+    "text": "\"author_url\":"
+   },
+   "missing": {
+    "status": 400,
+    "text": "\"code\":400"
+   },
+   "known": "gordonramsayofficial"
+  },
+  {
+   "name": "Tilde.zone (Mastodon)",
+   "category": "Social",
+   "check": "https://tilde.zone/api/v1/accounts/lookup?acct={account}",
+   "page": "https://tilde.zone/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "ben"
+  },
+  {
+   "name": "TipeeeStream",
+   "category": "Finance",
+   "check": "https://www.tipeeestream.com/v3.0/pages/{account}",
+   "page": "https://www.tipeeestream.com/{account}/",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"message\":\"Not found\""
+   },
+   "known": "gagzzz"
+  },
+  {
+   "name": "Tooting.ch (Mastodon)",
+   "category": "Social",
+   "check": "https://tooting.ch/api/v1/accounts/lookup?acct={account}",
+   "page": "https://tooting.ch/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "mikebeganyi"
+  },
+  {
+   "name": "TradingView",
+   "category": "Finance",
+   "check": "https://www.tradingview.com/u/{account}/",
+   "found": {
+    "status": 200,
+    "text": "class=\"js-user-profile\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"tv-http-error-page__image tv-http-error-page__image--404\""
+   },
+   "known": "liam"
+  },
+  {
+   "name": "Trello",
+   "category": "Social",
+   "check": "https://trello.com/1/Members/{account}",
+   "page": "https://trello.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<h1>Oh no! 404!</h1>"
+   },
+   "known": "naranjasan"
+  },
+  {
+   "name": "TruckersMP.Ru",
+   "category": "Gaming",
+   "check": "https://truckersmp.ru/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"b-user-page\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "class=\"b-handler-error-404\""
+   },
+   "known": "ramanbardashevich"
+  },
+  {
+   "name": "Tumblr",
+   "category": "Images",
+   "check": "https://www.tumblr.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"queryKey\":[\"user-info"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"status\":404"
+   },
+   "known": "luumia",
+   "noDots": true
+  },
+  {
+   "name": "tunefind",
+   "category": "Music",
+   "check": "https://www.tunefind.com/api-request/account/profile?userName={account}",
+   "page": "https://www.tunefind.com/user/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"user-stats-engagement\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"code\":\"not_found\""
+   },
+   "known": "baywolfmusic"
+  },
+  {
+   "name": "Tweetapus",
+   "category": "Social",
+   "check": "https://tweetapus.tiag.workers.dev/@{account}.json",
+   "page": "https://tweeta.tiago.zip/@{account}",
+   "found": {
+    "status": 200,
+    "text": "\"username\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\": \"User not found\""
+   },
+   "known": "tiago"
+  },
+  {
+   "name": "Twitcast",
+   "category": "Social",
+   "check": "https://frontendapi.twitcasting.tv/users/{account}",
+   "page": "https://twitcasting.tv/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"user\":{"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"message\":\"User Not Found\""
+   },
+   "known": "yuno___nico"
+  },
+  {
+   "name": "Twitch",
+   "category": "Gaming",
+   "check": "https://www.twitch.tv/{account}",
+   "found": {
+    "status": 200,
+    "text": "content=\"profile\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "<title>Twitch</title>"
+   },
+   "known": "summit1g"
+  },
+  {
+   "name": "twpro",
+   "category": "Social",
+   "check": "https://twpro.jp/{account}/q-data.json",
+   "page": "https://twpro.jp/{account}",
+   "found": {
+    "status": 200,
+    "text": ",200,\"/"
+   },
+   "missing": {
+    "status": 404,
+    "text": ",404,\"/"
+   },
+   "known": "kipuron_ghibli"
+  },
+  {
+   "name": "UEF CONNECT",
+   "category": "Business",
+   "check": "https://uefconnect.uef.fi/en/{account}/",
+   "found": {
+    "status": 200,
+    "text": "profile-page-header__info"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>Page not found - UEFConnect</title>"
+   },
+   "known": "heli.mutanen"
+  },
+  {
+   "name": "uwu.ai",
+   "category": "Social",
+   "check": "https://{account}.uwu.ai/",
+   "found": {
+    "status": 200,
+    "text": "property=\"twitter:card\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "Sorry, the requested page could not be found."
+   },
+   "known": "elite",
+   "noDots": true
+  },
+  {
+   "name": "Uwumarket",
+   "category": "Business",
+   "check": "https://uwumarket.us/collections/{account}",
+   "found": {
+    "status": 200,
+    "text": "data-collection-filters"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Page not found"
+   },
+   "known": "saki"
+  },
+  {
+   "name": "Venmo",
+   "category": "Finance",
+   "check": "https://account.venmo.com/u/{account}",
+   "found": {
+    "status": 200,
+    "text": "profileInfo_username__"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Sorry, the page you requested does not exist!"
+   },
+   "known": "John-Goolsby-8"
+  },
+  {
+   "name": "Vero",
+   "category": "Art",
+   "check": "https://vero.co/{account}",
+   "found": {
+    "status": 200,
+    "text": "name=\"username"
+   },
+   "missing": {
+    "status": 200,
+    "text": "<h3>Not Found</h3>"
+   },
+   "known": "alex"
+  },
+  {
+   "name": "vibilagare",
+   "category": "Misc",
+   "check": "https://www.vibilagare.se/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "class=\"user-profile\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "Sidan hittades inte |"
+   },
+   "known": "lars01"
+  },
+  {
+   "name": "VIP-blog",
+   "category": "Blog",
+   "check": "https://{account}.vip-blog.com/",
+   "found": {
+    "status": 200,
+    "text": "blog : "
+   },
+   "missing": {
+    "status": 200,
+    "text": "Blog inexistant"
+   },
+   "known": "sarah",
+   "noDots": true
+  },
+  {
+   "name": "Vivino",
+   "category": "Shopping",
+   "check": "https://api.vivino.com/users/{account}",
+   "page": "https://www.vivino.com/users/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"id\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":{\"message\":\"Record not found\"}"
+   },
+   "known": "laurauncorked"
+  },
+  {
+   "name": "Vkl.world (Mastodon)",
+   "category": "Social",
+   "check": "https://vkl.world/api/v1/accounts/lookup?acct={account}",
+   "page": "https://vkl.world/@{account}",
+   "found": {
+    "status": 200,
+    "text": "display_name"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Record not found"
+   },
+   "known": "king"
+  },
+  {
+   "name": "VseTop",
+   "category": "Tech",
+   "check": "https://vsetop.org/user/{account}/",
+   "found": {
+    "status": 200,
+    "text": "class=\"userinfo\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<p>Пользователь с таким именем не найден.</p>"
+   },
+   "known": "pyau"
+  },
+  {
+   "name": "Wakatime",
+   "category": "Coding",
+   "check": "https://wakatime.com/api/v1/users/{account}",
+   "page": "https://wakatime.com/@{account}",
+   "found": {
+    "status": 200,
+    "text": "\"data\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\": \"Not found.\""
+   },
+   "known": "alimirzayev"
+  },
+  {
+   "name": "Warmerise",
+   "category": "Gaming",
+   "check": "https://warmerise.com/profile/{account}",
+   "found": {
+    "status": 200,
+    "text": "<div id='profile_photo"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<h2>Page Not Found"
+   },
+   "known": "alfrevid"
+  },
+  {
+   "name": "warriorforum",
+   "category": "Hobby",
+   "check": "https://www.warriorforum.com/members/{account}.html",
+   "found": {
+    "status": 200,
+    "text": "Last Activity:"
+   },
+   "missing": {
+    "status": 400,
+    "text": "Oops | Warrior Forum -"
+   },
+   "known": "alex"
+  },
+  {
+   "name": "Wattpad",
+   "category": "Social",
+   "check": "https://www.wattpad.com/api/v3/users/{account}",
+   "page": "https://www.wattpad.com/user/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"username\":"
+   },
+   "missing": {
+    "status": 400,
+    "text": "\"error_code\":"
+   },
+   "known": "Test123"
+  },
+  {
+   "name": "weebly",
+   "category": "Misc",
+   "check": "https://{account}.weebly.com/",
+   "found": {
+    "status": 200,
+    "text": "<div id=\"navigation\">"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>404 - Page Not Found"
+   },
+   "known": "dave",
+   "noDots": true
+  },
+  {
+   "name": "WeTransfer",
+   "category": "Art",
+   "check": "https://wepresent.wetransfer.com/artists/{account}",
+   "found": {
+    "status": 200,
+    "text": "name\":\"WePresent | "
+   },
+   "missing": {
+    "status": 404,
+    "text": "text-display-4\">404 error"
+   },
+   "known": "orly-anan"
+  },
+  {
+   "name": "Wikidot",
+   "category": "Social",
+   "check": "https://www.wikidot.com/user:info/{account}",
+   "found": {
+    "status": 200,
+    "text": "<h1 class=\"profile-title\">"
+   },
+   "missing": {
+    "status": 200,
+    "text": "<div class=\"error-block\">User does not exist.</div>"
+   },
+   "known": "jack"
+  },
+  {
+   "name": "Wikimapia",
+   "category": "Social",
+   "check": "https://wikimapia.org/user/register/?check=username&value={account}",
+   "page": "https://wikimapia.org/user/tools/users_rating/?username={account}",
+   "found": {
+    "status": 200,
+    "text": "\"ok\":false"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"ok\":true"
+   },
+   "known": "bubnilka"
+  },
+  {
+   "name": "Wishlistr",
+   "category": "Shopping",
+   "check": "https://www.wishlistr.com/sign-up/?rs=checkUserName&rsargs[]={account}",
+   "page": "https://www.wishlistr.com/{account}/",
+   "found": {
+    "status": 200,
+    "text": "+:var res = \""
+   },
+   "missing": {
+    "status": 200,
+    "text": "+:var res = parseInt(0);"
+   },
+   "known": "bodymodgrrrl"
+  },
+  {
+   "name": "WordPress.com (Public)",
+   "category": "Blog",
+   "check": "https://public-api.wordpress.com/rest/v1.1/sites/{account}.wordpress.com",
+   "page": "https://{account}.wordpress.com",
+   "found": {
+    "status": 200,
+    "text": "\"ID\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"error\":\"unknown_blog\""
+   },
+   "known": "dukeupress"
+  },
+  {
+   "name": "WordPress.org (Forums)",
+   "category": "Blog",
+   "check": "https://login.wordpress.org/wp-json/wporg/v1/username-available/{account}",
+   "page": "https://wordpress.org/support/users/{account}/",
+   "found": {
+    "status": 200,
+    "text": "\"error\":\"That username is already in use."
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"available\":true"
+   },
+   "known": "jane"
+  },
+  {
+   "name": "WordPress.org (Profiles)",
+   "category": "Blog",
+   "check": "https://login.wordpress.org/wp-json/wporg/v1/username-available/{account}",
+   "page": "https://profiles.wordpress.org/{account}/",
+   "found": {
+    "status": 200,
+    "text": "\"error\":\"That username is already in use."
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"available\":true"
+   },
+   "known": "toszcze"
+  },
+  {
+   "name": "Wykop",
+   "category": "Social",
+   "check": "https://wykop.pl/ludzie/{account}",
+   "found": {
+    "status": 200,
+    "text": "<title>Profil:"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Wystąpił błąd 404."
+   },
+   "known": "test"
+  },
+  {
+   "name": "X",
+   "category": "Social",
+   "check": "https://api.x.com/i/users/username_available.json?username={account}",
+   "page": "https://x.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"reason\":\"taken\""
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"reason\":\"available\""
+   },
+   "known": "WebBreacher"
+  },
+  {
+   "name": "Xanga",
+   "category": "Blog",
+   "check": "https://{account}.xanga.com/",
+   "found": {
+    "status": 200,
+    "text": "class=\"module module-weblog\""
+   },
+   "missing": {
+    "status": 302,
+    "text": ""
+   },
+   "known": "kwantifiable",
+   "noDots": true
+  },
+  {
+   "name": "Xbox Gamertag",
+   "category": "Gaming",
+   "check": "https://www.xboxgamertag.com/search/{account}",
+   "found": {
+    "status": 200,
+    "text": "Games Played"
+   },
+   "missing": {
+    "status": 404,
+    "text": "Gamertag doesn't exist"
+   },
+   "known": "Spiken8"
+  },
+  {
+   "name": "YesWeHack",
+   "category": "Tech",
+   "check": "https://api.yeswehack.com/hunters/{account}",
+   "page": "https://yeswehack.com/hunters/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"username\":"
+   },
+   "missing": {
+    "status": 404,
+    "text": "\"code\":404"
+   },
+   "known": "xel"
+  },
+  {
+   "name": "YouNow",
+   "category": "Social",
+   "check": "https://api.younow.com/php/api/broadcast/info/user={account}",
+   "page": "https://www.younow.com/{account}",
+   "found": {
+    "status": 200,
+    "text": "\"userId\":"
+   },
+   "missing": {
+    "status": 200,
+    "text": "\"errorMsg\":\"No users found\""
+   },
+   "known": "lydia_tan33"
+  },
+  {
+   "name": "youpic",
+   "category": "Hobby",
+   "check": "https://youpic.com/photographer/{account}",
+   "found": {
+    "status": 200,
+    "text": "<meta name=\"og:title\""
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>YouPic — Not Found</title>"
+   },
+   "known": "photodude"
+  },
+  {
+   "name": "YouTube",
+   "category": "Video",
+   "check": "https://www.youtube.com/@{account}",
+   "found": {
+    "status": 200,
+    "text": "canonicalBaseUrl"
+   },
+   "missing": {
+    "status": 404,
+    "text": "<title>404 Not Found</title>"
+   },
+   "known": "tactical-systems"
+  },
+  {
+   "name": "Zepeto",
+   "category": "Social",
+   "check": "https://gw-napi.zepeto.io/profiles/{account}",
+   "page": "https://web.zepeto.me/share/user/profile/{account}?language=en",
+   "found": {
+    "status": 200,
+    "text": "zepetoId\":"
+   },
+   "missing": {
+    "status": 200,
+    "text": "errorCode\":"
+   },
+   "known": "joe"
+  },
+  {
+   "name": "Zomato",
+   "category": "Social",
+   "check": "https://www.zomato.com/{account}/reviews",
+   "found": {
+    "status": 200,
+    "text": "Activity</h4>"
+   },
+   "missing": {
+    "status": 404,
+    "text": "This is a 404 page and we think it's fairly clear"
+   },
+   "known": "john"
+  }
+ ]
+}

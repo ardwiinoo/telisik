@@ -9,6 +9,7 @@ type Tool<Schema extends z.ZodType> = {
   schema: Schema;
   limit: Limit;
   maxBodyBytes?: number;
+  /** Returns data to send as JSON, or a response of its own, such as a stream. */
   handler: (input: z.output<Schema>) => Promise<unknown>;
 };
 
@@ -30,7 +31,8 @@ export async function runTool<Schema extends z.ZodType>(
   try {
     const input = parseInput(await readBody(request, tool.maxBodyBytes ?? 4_096), tool.schema);
     await enforceLimit(request, tool, consume);
-    response = Response.json(await tool.handler(input), { headers: NO_STORE });
+    const result = await tool.handler(input);
+    response = result instanceof Response ? result : Response.json(result, { headers: NO_STORE });
   } catch (error) {
     const known =
       error instanceof ToolError

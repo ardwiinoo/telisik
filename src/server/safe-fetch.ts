@@ -26,6 +26,10 @@ type Options = {
   /** Limit for the whole chain, redirects included. */
   timeoutMs?: number;
   maxRedirects?: number;
+  /** Off returns the first answer as it is, even when it is a redirect. */
+  followRedirects?: boolean;
+  /** Stops the request early, for example when the user leaves. */
+  signal?: AbortSignal;
   headers?: Record<string, string>;
 };
 
@@ -36,7 +40,7 @@ export type Policy = {
   isAllowedAddress: (address: string) => boolean;
   isAllowedPort: (port: number) => boolean;
 };
-const PUBLIC_WEB: Policy = {
+export const PUBLIC_WEB: Policy = {
   resolve: (host) => dnsLookup(host, { all: true }),
   isAllowedAddress: isPublicIp,
   isAllowedPort: (port) => port === 80 || port === 443,
@@ -71,10 +75,11 @@ const REDIRECTS = new Set([301, 302, 303, 307, 308]);
  */
 export async function safeFetch(
   input: string,
-  { maxBytes = 0, timeoutMs = 10_000, maxRedirects = 10, headers }: Options = {},
+  { maxBytes = 0, timeoutMs = 10_000, maxRedirects = 10, followRedirects = true, signal: stop, headers }: Options = {},
   policy: Policy = PUBLIC_WEB,
 ): Promise<SafeResponse> {
-  const signal = AbortSignal.timeout(timeoutMs);
+  const timeout = AbortSignal.timeout(timeoutMs);
+  const signal = stop ? AbortSignal.any([timeout, stop]) : timeout;
   const hops: Hop[] = [];
   let address = input;
   try {
@@ -85,7 +90,7 @@ export async function safeFetch(
       hops.push({ url: address = url.href, status });
 
       const { location } = response.headers;
-      if (REDIRECTS.has(status) && location) {
+      if (followRedirects && REDIRECTS.has(status) && location) {
         response.destroy();
         if (hops.length > maxRedirects)
           throw new SafeFetchError(502, "too_many_redirects", `The site redirected more than ${maxRedirects} times, so checking stopped.`);

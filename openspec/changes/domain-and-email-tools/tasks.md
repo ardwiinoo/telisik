@@ -29,8 +29,8 @@
 
 ## 4. Username Checker
 
-- [ ] 4.1 Build and test the list of sites; verify that every site passes with an existing and two unused names
-- [ ] 4.2 Stream results with progress, cancel, limits and warning; verify tests and in a browser
+- [x] 4.1 Build and test the list of sites; verify that every site passes with an existing and two unused names
+- [x] 4.2 Stream results with progress, cancel, limits and warning; verify tests and in a browser
 
 ## 5. Integration
 
