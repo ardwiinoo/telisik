@@ -10,7 +10,7 @@
 
 - [x] 2.1 Reverse DNS; verify tests for IPv4, IPv6, confirmed and unconfirmed names
 - [x] 2.2 MX Lookup; verify tests for order, providers and domains without mail
-- [ ] 2.3 TXT Lookup; verify tests for known and unknown purposes
+- [x] 2.3 TXT Lookup; verify tests for known and unknown purposes
 - [ ] 2.4 NS Lookup; verify tests for name servers without address
 - [ ] 2.5 CAA Lookup; verify tests for inheritance and `;`
 - [ ] 2.6 DNS Propagation; verify tests for order, differences and failing services
