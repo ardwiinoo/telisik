@@ -3,7 +3,7 @@ import { ToolError } from "@/lib/tool-error";
 import { askService } from "@/server/service";
 import type { ScanProgress, ScanStarted } from "./types";
 
-const SERVICE = { service: "urlscan.io", quotaMessage: "The scan quota that all Telisik users share is used up for now. Try again later." };
+const SERVICE = { service: "urlscan.io", statusOf: "urlscan" as const, quotaMessage: "The scan quota that all Telisik users share is used up for now. Try again later." };
 const API = "https://urlscan.io/api/v1";
 
 const startedSchema = z.object({ uuid: z.uuid() });

@@ -4,9 +4,11 @@ import { db } from "@/db";
 import { notConfigured } from "./api-keys";
 import { deleteExpiredCache } from "./cache";
 import { readEnv } from "./env";
+import { checkServices } from "./probes";
 import { deleteExpiredRateLimits } from "./rate-limit";
 
 const CLEANUP_INTERVAL_MS = 30 * 60_000;
+const CHECK_INTERVAL_MS = 5 * 60_000;
 
 async function cleanUp() {
   try {
@@ -30,5 +32,8 @@ export async function runStartupTasks() {
   for (const { slug, name } of notConfigured()) console.log(`[startup] ${slug} is not configured: ${name} is not set`);
   await cleanUp();
   setInterval(cleanUp, CLEANUP_INTERVAL_MS).unref();
+  // Not awaited: a slow third party must not delay the start.
+  void checkServices();
+  setInterval(checkServices, CHECK_INTERVAL_MS).unref();
   console.log("[startup] ready");
 }

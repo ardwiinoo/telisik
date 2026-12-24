@@ -30,3 +30,11 @@ export const cache = pgTable(
     index("cache_expires_at_idx").on(table.expiresAt),
   ],
 );
+
+/** The last check of each third party. Nothing here says what was looked up. */
+export const serviceStatus = pgTable("service_status", {
+  service: text("service").primaryKey(),
+  status: text("status", { enum: ["up", "slow", "down"] }).notNull(),
+  latencyMs: integer("latency_ms").notNull(),
+  checkedAt: timestamp("checked_at", { withTimezone: true }).notNull(),
+});

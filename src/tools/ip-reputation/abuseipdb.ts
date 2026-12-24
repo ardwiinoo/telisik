@@ -21,6 +21,7 @@ export async function checkReputation(ip: string, key: string, fetcher: typeof f
   const query = new URLSearchParams({ ipAddress: ip, maxAgeInDays: String(REPORT_DAYS) });
   const { body } = await askService(`https://api.abuseipdb.com/api/v2/check?${query}`, {
     service: "AbuseIPDB",
+    statusOf: "abuseipdb",
     headers: { Key: key, Accept: "application/json" },
     quotaMessage: "The daily quota that all Telisik users share is used up. It resets at midnight UTC.",
   }, fetcher);

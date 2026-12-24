@@ -1,4 +1,6 @@
+import type { ServiceId } from "@/lib/services";
 import { ToolError } from "@/lib/tool-error";
+import { track } from "./status";
 
 type Options = RequestInit & {
   /** Name shown to the user. */
@@ -9,13 +11,20 @@ type Options = RequestInit & {
   expect?: number[];
   /** Replaces the message for 429, for services with a daily quota. */
   quotaMessage?: string;
+  /** Lets the outcome count as the status of this service. For services with a quota, which are not checked otherwise. */
+  statusOf?: ServiceId;
 };
 
 /** Asks a fixed third party for JSON. Never use it for an address that came from a user: that is what safeFetch is for. */
-export async function askService(
+export function askService(url: string, { statusOf, ...options }: Options, fetcher: typeof fetch = fetch) {
+  // A test with its own fetcher says nothing about the real service.
+  return statusOf && fetcher === fetch ? track(statusOf, () => ask(url, options, fetcher)) : ask(url, options, fetcher);
+}
+
+async function ask(
   url: string,
-  { service, timeoutMs = 10_000, maxBytes = 5_000_000, expect = [], quotaMessage, ...init }: Options,
-  fetcher: typeof fetch = fetch,
+  { service, timeoutMs = 10_000, maxBytes = 5_000_000, expect = [], quotaMessage, ...init }: Omit<Options, "statusOf">,
+  fetcher: typeof fetch,
 ): Promise<{ status: number; body: unknown }> {
   const signal = AbortSignal.timeout(timeoutMs);
   const broken = () => new ToolError(502, "upstream_error", `${service} is having problems. Try again in a moment.`);

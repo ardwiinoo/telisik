@@ -40,6 +40,8 @@ A tool that explains one kind of DNS record needs only a function too. Pass it t
 
 A tool that reads one file needs only a function that returns a `Report`. Pass it to `fileReportTool` from `src/components/file-report-tool.tsx`, as `src/tools/pdf-metadata/` does. Tools with their own page for a file use `FileField` and `useOpenedFile` from `src/components/file-field.tsx`. Put an example file in `public/samples/`, without real people, numbers or addresses.
 
+A tool that depends on a third party belongs in `src/lib/services.ts` too, so that `/status` and its own page show whether that service works. Add a check to `src/server/probes.ts`, or `statusOf` to `askService` when the service has a quota. A test fails when one of these is missing.
+
 Rules for every tool:
 
 - Never log what the user typed, and never put it in a path or query string. Pass it in the URL fragment or a POST body.

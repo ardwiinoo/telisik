@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FavouriteButton } from "@/components/favourite-button";
 import { NotConfigured } from "@/components/not-configured";
+import { ToolStatus } from "@/components/service-status";
+import { servicesOf } from "@/lib/services";
 import { ToolView } from "@/tools/components";
 import { findTool, processingNote, TOOLS } from "@/tools/registry";
 
@@ -29,6 +31,7 @@ export default async function ToolPage({ params }: Props) {
       </div>
       <p className="mt-1">{tool.summary}</p>
       <p className="mt-1 mb-6 text-sm text-muted-foreground">{processingNote(tool)}</p>
+      {servicesOf(tool.slug).length > 0 && <ToolStatus slug={tool.slug} />}
       {tool.needsKey && <NotConfigured slug={tool.slug} service={tool.service} />}
       <ToolView slug={tool.slug} />
     </>
