@@ -12,6 +12,7 @@
     "check:username-sites": "tsx scripts/check-username-sites.ts",
     "update:disposable-domains": "tsx scripts/update-disposable-domains.ts",
     "update:mac-vendors": "tsx scripts/update-mac-vendors.ts",
+    "make:samples": "tsx scripts/make-samples.ts",
     "db:generate": "drizzle-kit generate",
     "db:up": "docker compose -f docker-compose.dev.yml up -d --wait",
     "db:down": "docker compose -f docker-compose.dev.yml down"
