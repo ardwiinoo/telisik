@@ -123,6 +123,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "mac-vendor", name: "MAC Vendor", summary: "Find the maker of a device from its MAC address.", category: "Network", alsoKnownAs: "cek vendor mac address pembuat perangkat oui", accepts: [], runsIn: "server", service: null, available: true },
   { slug: "lookalike-domains", name: "Lookalike Domains", summary: "Find registered domains that resemble yours, or see whom a domain imitates.", category: "Anti-fraud", alsoKnownAs: "cek domain mirip brand palsu tiruan typosquatting", accepts: ["domain"], narrow: true, runsIn: "server", service: "Cloudflare DoH", available: true },
   { slug: "qr-code-reader", name: "QR Code Reader", summary: "See what a QR code holds before you open or pay it.", category: "Anti-fraud", alsoKnownAs: "baca pindai scan qr decoder qris palsu barcode", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "scam-chat-checker", name: "Scam Chat Checker", summary: "Find signs of a scam in a message.", category: "Anti-fraud", alsoKnownAs: "cek pola chat penipuan wa whatsapp sms otp undangan apk", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

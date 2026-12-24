@@ -9,7 +9,7 @@
 
 - [x] 2.1 Lookalike Domains; verify tests for variants, imitations, official domains, same owner and failed lookups, then a real lookup
 - [x] 2.2 QR Code Reader; verify tests for links, Wi-Fi, contacts, QRIS and its checksum, then an image in a browser
-- [ ] 2.3 Scam Chat Checker; verify tests for each pattern with honest counterparts
+- [x] 2.3 Scam Chat Checker; verify tests for each pattern with honest counterparts
 - [ ] 2.4 Phishing Quiz; verify tests that addresses are reserved and every message has an explanation, then a full round in a browser
 - [ ] 2.5 Online Shop Checklist; verify the advice and the official links
 

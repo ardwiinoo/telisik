@@ -92,6 +92,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "mac-vendor": dynamic(() => import("./mac-vendor/mac-vendor").then((m) => m.MacVendor)),
   "lookalike-domains": dynamic(() => import("./lookalike-domains/lookalike-domains").then((m) => m.LookalikeDomains)),
   "qr-code-reader": dynamic(() => import("./qr-code-reader/qr-code-reader").then((m) => m.QrCodeReader)),
+  "scam-chat-checker": dynamic(() => import("./scam-chat-checker/scam-chat-checker").then((m) => m.ScamChatChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
