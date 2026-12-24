@@ -19,7 +19,7 @@
 - [x] 3.2 Office Metadata; verify tests for all formats, comments, tracked changes, hidden parts and macros
 - [x] 3.3 File Checksum; verify tests against Node's hashes and a large file in a browser
 - [x] 3.4 File Type Checker; verify tests for signatures and misleading names
-- [ ] 3.5 Image Redactor; verify in a browser that covered pixels are gone and that the keyboard works
+- [x] 3.5 Image Redactor; verify in a browser that covered pixels are gone and that the keyboard works
 - [ ] 3.6 Image Compare; verify tests for equal, scaled and different pixels
 - [ ] 3.7 Error Level Analysis; verify that an edited area stands out in a made-up image
 - [ ] 3.8 Video Frames; verify size and moment of a saved frame in a browser

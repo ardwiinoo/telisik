@@ -102,6 +102,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "passphrase-generator": dynamic(() => import("./passphrase-generator/passphrase-generator").then((m) => m.PassphraseGenerator)),
   "password-strength": dynamic(() => import("./password-strength/password-strength").then((m) => m.PasswordStrength)),
   "totp-codes": dynamic(() => import("./totp-codes/totp-codes").then((m) => m.TotpCodes)),
+  "image-redactor": dynamic(() => import("./image-redactor/image-redactor").then((m) => m.ImageRedactor)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
