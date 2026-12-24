@@ -132,6 +132,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "file-type-checker", name: "File Type Checker", summary: "See what a file really is, whatever its name says.", category: "File", alsoKnownAs: "cek tipe jenis file berkas ekstensi palsu magic bytes apk", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "passphrase-generator", name: "Passphrase Generator", summary: "Create a strong password out of ordinary words.", category: "Account", alsoKnownAs: "buat frasa sandi passphrase diceware kata", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "password-strength", name: "Password Strength", summary: "See how long a password would stand up to guessing.", category: "Account", alsoKnownAs: "cek kekuatan password kata sandi kuat lemah", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "totp-codes", name: "TOTP Codes", summary: "Get the one-time codes for a two-step login key.", category: "Account", alsoKnownAs: "kode totp otp authenticator 2fa verifikasi dua langkah", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

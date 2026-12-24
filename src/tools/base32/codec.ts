@@ -20,7 +20,7 @@ export function encodeBase32(text: string): TextResult {
 }
 
 /** Ignores case, spaces, hyphens and padding, because keys for authenticator apps are written that way. */
-export function decodeBase32(input: string): TextResult {
+export function fromBase32(input: string): Uint8Array {
   const text = input.replace(/[\s-]+/g, "").replace(/={1,6}$/, "").toUpperCase();
   const bytes: number[] = [];
   let bits = 0;
@@ -36,5 +36,7 @@ export function decodeBase32(input: string): TextResult {
     }
   }
   if ([1, 3, 6].includes(text.length % 8)) throw new InputError("This Base32 is incomplete. A part at the start or end is missing.");
-  return decodedResult(Uint8Array.from(bytes));
+  return Uint8Array.from(bytes);
 }
+
+export const decodeBase32 = (input: string): TextResult => decodedResult(fromBase32(input));
