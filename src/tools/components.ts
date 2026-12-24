@@ -68,6 +68,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "username-checker": dynamic(() => import("./username-checker/username-checker").then((m) => m.UsernameChecker)),
   "dkim-checker": dynamic(() => import("./dkim-checker/dkim-checker").then((m) => m.DkimChecker)),
   "bimi-checker": dynamic(() => import("./bimi-checker/bimi-checker").then((m) => m.BimiChecker)),
+  "spf-generator": dynamic(() => import("./spf-generator/spf-generator").then((m) => m.SpfGenerator)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
