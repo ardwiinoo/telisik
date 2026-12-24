@@ -12,7 +12,7 @@ import { ToolError } from "@/lib/tool-error";
 import { INVALID_USERNAME, parseUsername } from "@/lib/username";
 import type { Account, Line } from "./types";
 
-const EXAMPLE = "torvalds";
+const EXAMPLE = "octocat";
 
 type Search = {
   username: string;
