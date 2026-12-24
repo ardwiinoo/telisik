@@ -100,6 +100,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "file-checksum": dynamic(() => import("./file-checksum/file-checksum").then((m) => m.FileChecksum)),
   "file-type-checker": dynamic(() => import("./file-type-checker/file-type-checker").then((m) => m.FileTypeChecker)),
   "passphrase-generator": dynamic(() => import("./passphrase-generator/passphrase-generator").then((m) => m.PassphraseGenerator)),
+  "password-strength": dynamic(() => import("./password-strength/password-strength").then((m) => m.PasswordStrength)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
