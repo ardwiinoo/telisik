@@ -33,7 +33,7 @@ Open http://localhost:3000. Database migrations run when the server starts.
 3. Add its entry to `src/tools/registry.ts` with `available: true`, and Indonesian search words in `alsoKnownAs`. The home page, tool search and page address follow from that.
 4. If it runs on the server, add `src/app/api/tools/<slug>/route.ts` using `runTool`, which handles input size, validation, rate limiting, errors and logging.
 
-A tool that turns text into text needs only a function and its test. Pass the function to `textTool` from `src/components/text-tool.tsx`, as `src/tools/rot13/` does. Do not give the function's file the same name as the component's file.
+A tool that turns text into text needs only a function and its test. Pass the function to `textTool` from `src/components/text-tool.tsx`, as `src/tools/rot13/` does. Give it a `button` when it is slow on purpose, as `src/tools/bcrypt/` does, and run anything that can hang in a worker, as `src/tools/regex-tester/` does. Do not give the function's file the same name as the component's file.
 
 Rules for every tool:
 

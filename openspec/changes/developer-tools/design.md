@@ -27,6 +27,9 @@ PBKDF2 with SHA-256 and 600,000 rounds (the OWASP recommendation) and a new rand
 ### Favourites stay in the browser
 There are no accounts. The list of tool names is kept in `localStorage`, and input is never stored. Favourites repeat above the categories, so a tool never disappears from its usual place.
 
+### Tool code is split in a client file
+Next.js does not split code that a server component loads with `dynamic()`, so every tool page downloaded every tool: 543 KB on each page, measured on 2026-12-24. `ToolView` moves the loading into a client component. ROT13 then takes 298 KB, and the libraries load only on their own pages.
+
 ### Cron follows the original Unix rules
 When both day fields are limited, either one is enough. The page says so when it applies, because it surprises people.
 

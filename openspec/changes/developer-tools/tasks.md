@@ -2,8 +2,8 @@
 
 ## 1. Groundwork
 
-- [ ] 1.1 Add favourites to the home page and tool pages; verify by keyboard, after a reload, and with storage blocked
-- [ ] 1.2 Extend the shared text tool page with a button, a second text, rows and differences; verify that wave 1 tools still pass
+- [x] 1.1 Add favourites to the home page and tool pages; verify by keyboard, after a reload, and with storage blocked
+- [x] 1.2 Extend the shared text tool page with a button, a second text, rows and differences; verify that wave 1 tools still pass
 
 ## 2. Developer tools (one commit each)
 
@@ -27,6 +27,6 @@
 
 ## 4. Integration
 
-- [ ] 4.1 Run lint, typecheck, tests and build; verify all pass
-- [ ] 4.2 Check every new page at 360 px and on desktop, by keyboard, with an accessibility scan
-- [ ] 4.3 Verify that nothing typed leaves the browser or enters the address or storage
+- [x] 4.1 Run lint, typecheck, tests and build; verify all pass
+- [x] 4.2 Check every new page at 360 px and on desktop, by keyboard, with an accessibility scan
+- [x] 4.3 Verify that nothing typed leaves the browser or enters the address or storage
