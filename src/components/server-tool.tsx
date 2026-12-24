@@ -59,10 +59,12 @@ type OutputProps<Result> = {
   title: (result: Result) => string;
   /** Leave out the file name when there is nothing worth exporting. */
   filename: (result: Result) => string | null;
+  /** What the file holds, when that is not the whole result. */
+  exported?: (result: Result) => unknown;
   children: (result: Result) => ReactNode;
 };
 
-export function ToolOutput<Result>({ state, onRetry, verb = "Checking", skeleton = ["", "", ""], waiting, title, filename, children }: OutputProps<Result>) {
+export function ToolOutput<Result>({ state, onRetry, verb = "Checking", skeleton = ["", "", ""], waiting, title, filename, exported = (result) => result, children }: OutputProps<Result>) {
   const file = state.status === "done" && filename(state.result);
   return (
     <>
@@ -98,7 +100,7 @@ export function ToolOutput<Result>({ state, onRetry, verb = "Checking", skeleton
           <Appear key={state.turn}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <h2 className="min-w-0 font-mono font-medium wrap-anywhere">{title(state.result)}</h2>
-              {file && <ExportJsonButton data={state.result} filename={file} />}
+              {file && <ExportJsonButton data={exported(state.result)} filename={file} />}
             </div>
             {children(state.result)}
           </Appear>

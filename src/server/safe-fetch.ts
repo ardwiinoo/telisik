@@ -8,6 +8,8 @@ import { ToolError } from "@/lib/tool-error";
 import { isPublicIp } from "./public-ip";
 
 export type Hop = { url: string; status: number };
+/** Milliseconds per step of one request. Null for steps that were not needed, such as TLS for http. */
+export type Timings = { dns: number | null; connect: number; tls: number | null; wait: number; download: number };
 export type SafeResponse = {
   /** Final address, after redirects. */
   url: string;
@@ -19,6 +21,8 @@ export type SafeResponse = {
   truncated: boolean;
   /** Every address opened, in order. The last one is the final address. */
   hops: Hop[];
+  /** Of the last request only. */
+  timings: Timings;
 };
 type Options = {
   /** Largest body to read, after decompression. Without it the body is not read at all. */
@@ -31,6 +35,10 @@ type Options = {
   /** Stops the request early, for example when the user leaves. */
   signal?: AbortSignal;
   headers?: Record<string, string>;
+  /** Off returns the body as it was sent, so `maxBytes` counts compressed bytes. */
+  decompress?: boolean;
+  /** Called for every address opened, redirects included. */
+  onAnswer?: (answer: { url: string; status: number; headers: IncomingHttpHeaders }) => void;
 };
 
 type Resolved = { address: string; family: number };
@@ -75,7 +83,7 @@ const REDIRECTS = new Set([301, 302, 303, 307, 308]);
  */
 export async function safeFetch(
   input: string,
-  { maxBytes = 0, timeoutMs = 10_000, maxRedirects = 10, followRedirects = true, signal: stop, headers }: Options = {},
+  { maxBytes = 0, timeoutMs = 10_000, maxRedirects = 10, followRedirects = true, signal: stop, headers, decompress: unpack = true, onAnswer }: Options = {},
   policy: Policy = PUBLIC_WEB,
 ): Promise<SafeResponse> {
   const timeout = AbortSignal.timeout(timeoutMs);
@@ -85,9 +93,10 @@ export async function safeFetch(
   try {
     for (;;) {
       const url = checkUrl(address, policy);
-      const response = await open(url, { ...HEADERS, ...headers }, policy, signal);
+      const { response, timings } = await open(url, { ...HEADERS, ...headers }, policy, signal);
       const status = response.statusCode ?? 0;
       hops.push({ url: address = url.href, status });
+      onAnswer?.({ url: url.href, status, headers: response.headers });
 
       const { location } = response.headers;
       if (followRedirects && REDIRECTS.has(status) && location) {
@@ -97,8 +106,12 @@ export async function safeFetch(
         address = URL.canParse(location, url) ? new URL(location, url).href : location;
         continue;
       }
-      const { body, truncated } = await readBody(response, maxBytes);
-      return { url: url.href, status, headers: response.headers, body, truncated, hops };
+      const answeredAt = performance.now();
+      const { body, truncated } = await readBody(response, maxBytes, unpack);
+      return {
+        url: url.href, status, headers: response.headers, body, truncated, hops,
+        timings: { ...timings, download: performance.now() - answeredAt },
+      };
     }
   } catch (error) {
     const { status, code, message } = explain(error, signal);
@@ -123,13 +136,15 @@ function checkUrl(address: string, policy: Policy): URL {
 }
 
 const hostOf = (url: URL) => url.hostname.replace(/^\[|\]$/g, "");
-const privateAddress = () =>
+export const privateAddress = () =>
   new ToolError(400, "blocked_address", "This address is inside a private network, so it was not opened.");
 
-function open(url: URL, headers: Record<string, string>, policy: Policy, signal: AbortSignal) {
-  // Node connects to exactly what this returns, so DNS cannot answer differently
-  // between the check and the connection.
-  const lookup: LookupFunction = (host, options, callback) => {
+/**
+ * Looks a name up and refuses it when any of its addresses is not allowed. Node connects to
+ * exactly what this returns, so DNS cannot answer differently between the check and the connection.
+ */
+export const checkedLookup = (policy: Policy): LookupFunction =>
+  (host, options, callback) => {
     policy.resolve(host).then(
       (found) => {
         if (found.length === 0) return callback(Object.assign(new Error(), { code: "ENOTFOUND" }), "");
@@ -140,7 +155,17 @@ function open(url: URL, headers: Record<string, string>, policy: Policy, signal:
       (error) => callback(error, ""),
     );
   };
-  return new Promise<IncomingMessage>((resolve, reject) => {
+
+function open(url: URL, headers: Record<string, string>, policy: Policy, signal: AbortSignal) {
+  const startedAt = performance.now();
+  let foundAt: number | null = null, connectedAt = startedAt, securedAt: number | null = null;
+  const check = checkedLookup(policy);
+  const lookup: LookupFunction = (host, options, callback) =>
+    check(host, options, (...found) => {
+      foundAt = performance.now();
+      callback(...found);
+    });
+  return new Promise<{ response: IncomingMessage; timings: Omit<Timings, "download"> }>((resolve, reject) => {
     // The URL is taken apart by hand: passing it whole would also send its user name and password.
     const request = (url.protocol === "https:" ? https : http).request({
       hostname: hostOf(url),
@@ -152,15 +177,28 @@ function open(url: URL, headers: Record<string, string>, policy: Policy, signal:
       agent: false,
       maxHeaderSize: 65_536,
     });
-    request.on("response", resolve).on("error", reject).end();
+    request.on("socket", (socket) => {
+      socket.once("connect", () => (connectedAt = performance.now()));
+      socket.once("secureConnect", () => (securedAt = performance.now()));
+    });
+    request.on("response", (response) => {
+      const timings = {
+        dns: foundAt && foundAt - startedAt,
+        connect: connectedAt - (foundAt ?? startedAt),
+        tls: securedAt && securedAt - connectedAt,
+        wait: performance.now() - (securedAt ?? connectedAt),
+      };
+      resolve({ response, timings });
+    });
+    request.on("error", reject).end();
   });
 }
 
-async function readBody(response: IncomingMessage, maxBytes: number) {
+async function readBody(response: IncomingMessage, maxBytes: number, unpack: boolean) {
   const chunks: Buffer[] = [];
   let size = 0;
   if (maxBytes > 0) {
-    for await (const chunk of decompress(response) as AsyncIterable<Buffer>) {
+    for await (const chunk of (unpack ? decompress(response) : response) as AsyncIterable<Buffer>) {
       chunks.push(chunk);
       size += chunk.length;
       if (size > maxBytes) break;
@@ -180,7 +218,7 @@ function decompress(response: IncomingMessage): Readable {
 }
 
 /** Turns any failure into a message for the user. The original can contain the address, so it is dropped. */
-function explain(error: unknown, signal: AbortSignal): ToolError {
+export function explain(error: unknown, signal: AbortSignal): ToolError {
   if (error instanceof ToolError) return error;
   if (signal.aborted) return new ToolError(504, "site_timeout", "The site took too long to answer.");
   const code = String((error as { code?: unknown }).code ?? "");

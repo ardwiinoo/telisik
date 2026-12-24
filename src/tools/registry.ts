@@ -32,6 +32,8 @@ export type ToolMeta = {
   service: string | null;
   /** The service only works with an API key, which may be missing. */
   needsKey?: true;
+  /** Answers a narrow question, so it is suggested after the general tools. */
+  narrow?: true;
   available: boolean;
 };
 
@@ -108,7 +110,8 @@ export type Suggestion = { tool: ToolMeta; input: string };
 
 /**
  * Tools that fit the input, each with the input in the form it takes. Available ones come first, then
- * tools for the whole input before tools for the domain in it, then tools that work without a key.
+ * general tools before narrow ones, tools for the whole input before tools for the domain in it, and
+ * tools that work without a key.
  */
 export function suggestTools({ kind, value, domain }: Detection): Suggestion[] {
   return TOOLS.flatMap((tool): Suggestion[] => {
@@ -117,7 +120,7 @@ export function suggestTools({ kind, value, domain }: Detection): Suggestion[] {
     return [];
   }).sort((a, b) => rank(a) - rank(b));
   function rank({ tool, input }: Suggestion) {
-    return (tool.available ? 0 : 4) + (input === value ? 0 : 2) + (tool.needsKey ? 1 : 0);
+    return (tool.available ? 0 : 8) + (tool.narrow ? 4 : 0) + (input === value ? 0 : 2) + (tool.needsKey ? 1 : 0);
   }
 }
 

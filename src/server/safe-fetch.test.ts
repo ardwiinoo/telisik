@@ -154,6 +154,23 @@ test("counts size after decompression", async () => {
   assert.equal(small.truncated, false);
 });
 
+test("can hand out the body as it was sent, and the time each step took", async () => {
+  const packed = gzipSync("hello");
+  handler = (_, response) => void setTimeout(() => response.writeHead(200, { "content-encoding": "gzip" }).end(packed), 60);
+  const { body, timings } = await get("/", { maxBytes: 1_000, decompress: false });
+  assert.deepEqual(body, packed);
+  assert.ok(timings.wait >= 50 && timings.dns !== null && timings.connect >= 0 && timings.download >= 0);
+  assert.equal(timings.tls, null);
+});
+
+test("shows the headers of every step", async () => {
+  handler = (request, response) =>
+    request.url === "/" ? response.writeHead(302, { location: "/b", "set-cookie": "a=1" }).end() : response.end();
+  const seen: unknown[] = [];
+  await get("/", { onAnswer: ({ url, headers }: { url: string; headers: Record<string, unknown> }) => seen.push([url, headers["set-cookie"]]) });
+  assert.deepEqual(seen, [[`${base}/`, ["a=1"]], [`${base}/b`, undefined]]);
+});
+
 test("passes on neither credentials nor cookies", async () => {
   const seen: unknown[] = [];
   handler = (request, response) => {
