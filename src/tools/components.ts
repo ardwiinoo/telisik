@@ -8,4 +8,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "password-breach-check": dynamic(() => import("./password-breach-check/password-breach-check").then((m) => m.PasswordBreachCheck)),
   "password-generator": dynamic(() => import("./password-generator/password-generator").then((m) => m.PasswordGenerator)),
   "exif-reader": dynamic(() => import("./exif-reader/exif-reader").then((m) => m.ExifReader)),
+  "jwt-decoder": dynamic(() => import("./jwt-decoder/jwt-decoder").then((m) => m.JwtDecoder)),
 };
