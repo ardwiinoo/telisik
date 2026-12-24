@@ -99,6 +99,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "bimi-checker", name: "BIMI Checker", summary: "Check the logo that mail apps show for a domain.", category: "Email", alsoKnownAs: "cek logo email", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH and the site with the logo", available: true },
   { slug: "spf-generator", name: "SPF Generator", summary: "Write an SPF record for your domain.", category: "Email", alsoKnownAs: "buat spf record email", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "dmarc-generator", name: "DMARC Generator", summary: "Write a DMARC record for your domain.", category: "Email", alsoKnownAs: "buat dmarc record email", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "disposable-email-checker", name: "Disposable Email Checker", summary: "Find out whether an address is from a throwaway email service.", category: "Email", alsoKnownAs: "email sekali pakai sementara temp mail", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

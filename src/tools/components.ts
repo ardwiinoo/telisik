@@ -70,6 +70,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "bimi-checker": dynamic(() => import("./bimi-checker/bimi-checker").then((m) => m.BimiChecker)),
   "spf-generator": dynamic(() => import("./spf-generator/spf-generator").then((m) => m.SpfGenerator)),
   "dmarc-generator": dynamic(() => import("./dmarc-generator/dmarc-generator").then((m) => m.DmarcGenerator)),
+  "disposable-email-checker": dynamic(() => import("./disposable-email-checker/disposable-email-checker").then((m) => m.DisposableEmailChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
