@@ -88,13 +88,17 @@ export function readDmarc(txt: string[] | null, inheritedFrom?: string): Dmarc {
 
   const tags = readTags(records[0]);
   const asked = ((inheritedFrom && tags.get("sp")) || tags.get("p"))?.toLowerCase();
-  const policy = ["none", "quarantine", "reject"].includes(asked ?? "") ? (asked as Policy) : null;
+  const written = ["none", "quarantine", "reject"].includes(asked ?? "") ? (asked as Policy) : null;
+  // Test mode asks receivers for one level less (RFC 9989, section 4.7).
+  const isTest = tags.get("t")?.toLowerCase() === "y" && written !== null && written !== "none";
+  const policy = isTest ? (written === "reject" ? "quarantine" : "none") : written;
   const percent = /^\d{1,3}$/.test(tags.get("pct") ?? "") ? Math.min(100, Number(tags.get("pct"))) : 100;
   const reportsTo = (tags.get("rua") ?? "").split(",").map((uri) => uri.trim().replace(/^mailto:/i, "")).filter(Boolean);
 
   const problems: string[] = [];
   if (!policy) problems.push("The record has no valid policy (p=), so receivers do nothing with forged mail.");
-  if (policy === "none") problems.push("The policy is none, which only watches. Move to quarantine and then reject once your own mail passes.");
+  if (isTest) problems.push(`Test mode is on (t=y), so receivers apply ${policy} instead of ${written}.`);
+  if (written === "none") problems.push("The policy is none, which only watches. Move to quarantine and then reject once your own mail passes.");
   if (policy && policy !== "none" && percent < 100) problems.push(`The policy covers only ${percent}% of forged mail.`);
   if (reportsTo.length === 0) problems.push("No address for reports (rua=), so the owner does not see who sends mail in this name.");
   return { status: "found", records, ...(inheritedFrom && { inheritedFrom }), policy, percent, reportsTo, problems };

@@ -95,3 +95,11 @@ test("separates missing domains from DNS failures", async () => {
   await assert.rejects(checkEmailAuth("example.com", dns(down)), { code: "upstream_error" });
   assert.equal((await check({ "TXT example.com": "failed" })).spf.status, "failed");
 });
+
+test("test mode counts as one level less", () => {
+  const reject = readDmarc(["v=DMARC1; p=reject; t=y; rua=mailto:a@example.com"]);
+  assert.deepEqual([reject.policy, judge(reject)], ["quarantine", "marked"]);
+  assert.match(reject.problems.join(), /quarantine instead of reject/);
+  assert.equal(judge(readDmarc(["v=DMARC1; p=quarantine; t=y"])), "open");
+  assert.equal(readDmarc(["v=DMARC1; p=reject; t=n"]).policy, "reject");
+});
