@@ -61,6 +61,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "tracking-link-cleaner", name: "Tracking Link Cleaner", summary: "Remove trackers from a link before you share it.", category: "Anti-fraud", alsoKnownAs: "pembersih link pelacak utm fbclid", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "text-hash", name: "Text Hash", summary: "Compute the MD5 and SHA hashes of a text.", category: "Encoding", alsoKnownAs: "hash teks md5 sha1 sha256 sha512", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "hmac", name: "HMAC", summary: "Sign a message with a secret key.", category: "Encoding", alsoKnownAs: "tanda tangan webhook", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "base64", name: "Base64", summary: "Encode text as Base64, or decode it.", category: "Encoding", alsoKnownAs: "ubah encode decode", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

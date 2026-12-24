@@ -27,4 +27,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "tracking-link-cleaner": dynamic(() => import("./tracking-link-cleaner/tracking-link-cleaner").then((m) => m.TrackingLinkCleaner)),
   "text-hash": dynamic(() => import("./text-hash/text-hash").then((m) => m.TextHash)),
   "hmac": dynamic(() => import("./hmac/hmac").then((m) => m.Hmac)),
+  "base64": dynamic(() => import("./base64/base64").then((m) => m.Base64)),
 };
