@@ -3,7 +3,7 @@
 Check before you trust: a set of OSINT and security tools for links, domains, files and accounts.
 No login. Recent results are cached for up to a day without any trace of who asked.
 
-20 tools are planned. Those that are not built yet are listed in the app as "Not available yet".
+100 tools are planned and added in waves. A listed tool that is not built yet says "Not available yet".
 Three tools need a free API key, see `.env.example`. Without it they say "Not configured".
 
 ## Run it locally
@@ -30,8 +30,10 @@ Open http://localhost:3000. Database migrations run when the server starts.
 
 1. Create `src/tools/<slug>/` with the page component and its logic.
 2. Add the component to `src/tools/components.ts`, loaded with `dynamic` so only its own page downloads it.
-3. Set `available: true` for its entry in `src/tools/registry.ts`. The home page, tool search and page address follow from that.
+3. Add its entry to `src/tools/registry.ts` with `available: true`, and Indonesian search words in `alsoKnownAs`. The home page, tool search and page address follow from that.
 4. If it runs on the server, add `src/app/api/tools/<slug>/route.ts` using `runTool`, which handles input size, validation, rate limiting, errors and logging.
+
+A tool that turns text into text needs only a function and its test. Pass the function to `textTool` from `src/components/text-tool.tsx`, as `src/tools/rot13/` does. Do not give the function's file the same name as the component's file.
 
 Rules for every tool:
 

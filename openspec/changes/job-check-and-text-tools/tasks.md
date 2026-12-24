@@ -3,14 +3,14 @@
 ## 1. Groundwork
 
 - [x] 1.1 Add search and a category filter to the home page, with Indonesian names; verify tests for matching, then the page by keyboard and at 360 px
-- [ ] 1.2 Build the shared text tool page; verify it in a browser with the first tool, including errors and the size limit
+- [x] 1.2 Build the shared text tool page; verify it in a browser with the first tool, including errors and the size limit
 - [x] 1.3 Add shared detection of links, addresses and emails in text; verify tests, including on a long hostile text
 
 ## 2. Job Offer Checker
 
 - [x] 2.1 Text rules for payment, salary and chat apps; verify tests with honest and fake offers in Indonesian and English, including denied payments
 - [x] 2.2 Email, link and domain age checks; verify tests for each sign and for failed lookups
-- [ ] 2.3 Page with risk, reasons, manual checks and export; verify in a browser that only domain names are sent
+- [x] 2.3 Page with risk, reasons, manual checks and export; verify in a browser that only domain names are sent
 
 ## 3. Text tools (one commit each)
 
@@ -31,6 +31,6 @@
 
 ## 4. Integration
 
-- [ ] 4.1 Run lint, typecheck, tests and build; verify all pass
-- [ ] 4.2 Check every new page at 360 px and on desktop, by keyboard, with an accessibility scan; verify no sideways scrolling, console errors or violations
-- [ ] 4.3 Check network traffic of every new tool; verify that nothing typed leaves the browser, apart from the domain names of Job Offer Checker
+- [x] 4.1 Run lint, typecheck, tests and build; verify all pass
+- [x] 4.2 Check every new page at 360 px and on desktop, by keyboard, with an accessibility scan; verify no sideways scrolling, console errors or violations
+- [x] 4.3 Check network traffic of every new tool; verify that nothing typed leaves the browser, apart from the domain names of Job Offer Checker
