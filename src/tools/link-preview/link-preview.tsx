@@ -40,7 +40,7 @@ function Card({ site, title, description, image, imageProblem, imageAlt }: Previ
           {description && <p className="mt-1 line-clamp-2 text-sm wrap-anywhere text-muted-foreground">{description}</p>}
         </div>
       </div>
-      {size && <p className="mt-2 text-sm text-muted-foreground">The image is {size}. It is cut to 1200 by 630 here, as most apps do.</p>}
+      {size && <p className="mt-2 text-sm text-muted-foreground">The image is {size}. Most apps cut it to the shape shown here, 1200 by 630.</p>}
     </ResultSection>
   );
 }

@@ -33,7 +33,7 @@
 
 ## 4. Integration
 
-- [ ] 4.1 Run lint, typecheck, tests and build; verify all pass
-- [ ] 4.2 Check every new page at 360 px and on desktop, by keyboard, with an accessibility scan
-- [ ] 4.3 Try every new tool against the real services
-- [ ] 4.4 Update README
+- [x] 4.1 Run lint, typecheck, tests and build; verify all pass
+- [x] 4.2 Check every new page at 360 px and on desktop, by keyboard, with an accessibility scan
+- [x] 4.3 Try every new tool against the real services
+- [x] 4.4 Update README

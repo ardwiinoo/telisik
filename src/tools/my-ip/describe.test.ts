@@ -8,7 +8,7 @@ test("shows the address with ways to go on", () => {
   assert.equal(report.links![0].href, "/tools/asn-lookup#q=2606%3A4700%3A%3A1");
 });
 
-test("offers no lookups for a private address, and says when there is none", () => {
-  assert.deepEqual(describeVisitor("192.168.1.2").links, []);
+test("does not call a local address public, and says when there is none", () => {
+  for (const ip of ["192.168.1.2", "::1"]) assert.equal(describeVisitor(ip).notice.title, "This is a local address");
   assert.throws(() => describeVisitor(null), { code: "no_address" });
 });

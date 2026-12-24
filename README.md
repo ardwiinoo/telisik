@@ -35,7 +35,7 @@ Open http://localhost:3000. Database migrations run when the server starts.
 
 A tool that turns text into text needs only a function and its test. Pass the function to `textTool` from `src/components/text-tool.tsx`, as `src/tools/rot13/` does. Give it a `button` when it is slow on purpose, as `src/tools/bcrypt/` does, and run anything that can hang in a worker, as `src/tools/regex-tester/` does. Do not give the function's file the same name as the component's file.
 
-A tool that explains one kind of DNS record needs only a function too. Pass it to `recordTool` from `src/components/record-tool.tsx`, as `src/tools/mx-lookup/` does. A server tool that finds its results one by one returns `streamLines`, as `src/tools/username-checker/` does.
+A tool that explains one kind of DNS record needs only a function too. Pass it to `recordTool` from `src/components/record-tool.tsx`, as `src/tools/mx-lookup/` does. Most other server tools answer with a `Report` from `src/lib/report.ts`: a conclusion, facts, lists and advice. Pass their slug and input to `reportTool` from `src/components/report-tool.tsx`, as `src/tools/ssl-checker/` does. Test them with `fakeSite` or `fakeDns` instead of the network. A server tool that finds its results one by one returns `streamLines`, as `src/tools/username-checker/` does.
 
 Rules for every tool:
 
@@ -49,10 +49,11 @@ VirusTotal's public API and Shodan InternetDB are for non-commercial use only.
 
 ## Update the lists
 
-Two tools depend on a list in this repository. Update them now and then, and look at the changes before you commit.
+Three tools depend on a list in this repository. Update them now and then, and look at the changes before you commit.
 
 - `pnpm check:username-sites` asks every site of the Username Checker for an account that exists and for two names that nobody has, and reports the sites that changed. It takes about a minute. Run it a second time before you add `--remove`, because sites can be slow for a moment. The list is adapted from [WhatsMyName](https://github.com/WebBreacher/WhatsMyName) and is licensed under CC BY-SA 4.0, unlike the code around it.
 - `pnpm update:disposable-domains` downloads the newest [list of disposable email domains](https://github.com/disposable-email-domains/disposable-email-domains) (CC0).
+- `pnpm update:mac-vendors` downloads the newest [registry of MAC address blocks](https://standards-oui.ieee.org/) from IEEE.
 
 ## Deploy
 

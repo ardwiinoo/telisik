@@ -58,5 +58,5 @@ function judge(status: number): Report["notice"] {
     return { tone: "accent", title: "Up, but it refused our visit", text: `The server answers with ${status}. Many sites refuse automatic visits, so it probably works in a browser.` };
   if (status === 404 || status === 410) return { tone: "accent", title: "The site is up, but this page is not there", text: `The server answers with ${status}.` };
   if (status >= 400) return { tone: "accent", title: "Up, but it did not accept the request", text: `The server answers with ${status}.` };
-  return { tone: "accent", title: "Up", text: "If it does not open for you, the problem is on your side: try another network, or empty the cache of your browser." };
+  return { tone: "accent", title: "Up", text: "If it does not open for you, the problem is probably on your side. Try another network, or empty the cache of your browser." };
 }
