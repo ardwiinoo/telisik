@@ -34,6 +34,11 @@ test("suggests tools for the whole URL before tools for its domain", () => {
   assert.equal(suggestions[dns].input, "example.com");
 });
 
+test("suggests narrow tools after the general ones", () => {
+  const isNarrow = suggestTools(detectInput("https://example.com/")!).map(({ tool }) => Boolean(tool.narrow));
+  assert.deepEqual(isNarrow, [...isNarrow].sort());
+});
+
 test("puts the input in the fragment", () => {
   assert.equal(toolHref("dns-lookup", "a b&c"), "/tools/dns-lookup#q=a%20b%26c");
 });

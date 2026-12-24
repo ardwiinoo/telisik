@@ -134,3 +134,10 @@ The home page SHALL show at most six suggested tools at first, the most general 
 #### Scenario: Few suggestions
 - **WHEN** a user types a username
 - **THEN** all matching tools are shown and there is no button
+
+### Requirement: General tools first
+The home page SHALL suggest tools that answer a narrow question after the general ones.
+
+#### Scenario: URL
+- **WHEN** a user types a web address
+- **THEN** DNS Lookup is among the first six suggestions, and tools such as Compression Checker follow after the button

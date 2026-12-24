@@ -9,4 +9,10 @@ export function parseIp(input: string): string | null {
   return null;
 }
 
+export function parseIpv4(input: string): string | null {
+  const ip = parseIp(input);
+  return ip?.includes(":") ? null : ip;
+}
+
+export const INVALID_IPV4 = "Enter an IPv4 address, such as 8.8.8.8. Most email blocklists do not cover IPv6.";
 export const INVALID_IP = "Enter an IP address, such as 1.1.1.1.";

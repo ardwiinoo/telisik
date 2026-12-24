@@ -32,6 +32,8 @@ export type ToolMeta = {
   service: string | null;
   /** The service only works with an API key, which may be missing. */
   needsKey?: true;
+  /** Answers a narrow question, so it is suggested after the general tools. */
+  narrow?: true;
   available: boolean;
 };
 
@@ -100,6 +102,25 @@ export const TOOLS: ToolMeta[] = [
   { slug: "spf-generator", name: "SPF Generator", summary: "Write an SPF record for your domain.", category: "Email", alsoKnownAs: "buat spf record email", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "dmarc-generator", name: "DMARC Generator", summary: "Write a DMARC record for your domain.", category: "Email", alsoKnownAs: "buat dmarc record email", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "disposable-email-checker", name: "Disposable Email Checker", summary: "Find out whether an address is from a throwaway email service.", category: "Email", alsoKnownAs: "email sekali pakai sementara temp mail", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "up-or-down", name: "Up or Down", summary: "Find out whether a website is down for everyone or just for you.", category: "Website", alsoKnownAs: "cek web down mati error tidak bisa dibuka uptime", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "response-time", name: "Response Time", summary: "Measure how fast a website answers.", category: "Website", alsoKnownAs: "waktu respons kecepatan web lambat ttfb", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "http-headers", name: "HTTP Headers", summary: "Read the headers a website sends, with explanations.", category: "Website", alsoKnownAs: "lihat header http respons", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "redirect-checker", name: "Redirect Checker", summary: "Follow the redirects of a page and find mistakes in them.", category: "Website", alsoKnownAs: "rantai pengalihan redirect chain 301 302 www", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "ssl-checker", name: "SSL Checker", summary: "Check the certificate of a website and when it expires.", category: "Website", alsoKnownAs: "cek sertifikat ssl tls https kedaluwarsa", accepts: ["domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "robots-txt-checker", name: "Robots.txt Checker", summary: "See which search engines and AI crawlers may visit a page.", category: "Website", alsoKnownAs: "cek robots txt crawler perayap", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "sitemap-checker", name: "Sitemap Checker", summary: "Find the sitemap of a website, count its pages and spot mistakes.", category: "Website", alsoKnownAs: "cek peta situs sitemap xml", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "link-preview", name: "Link Preview", summary: "See how a link looks when you share it.", category: "Website", alsoKnownAs: "pratinjau link meta og open graph whatsapp", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "cookie-checker", name: "Cookie Checker", summary: "List the cookies a website sets before you agree to anything.", category: "Website", alsoKnownAs: "cek kuki pelacak consent", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "hsts-checker", name: "HSTS Checker", summary: "Check whether browsers always use HTTPS for a domain.", category: "Website", alsoKnownAs: "cek hsts preload https", accepts: ["domain"], narrow: true, runsIn: "server", service: "hstspreload.org", available: true },
+  { slug: "compression-checker", name: "Compression Checker", summary: "See how much smaller gzip and Brotli make a page.", category: "Website", alsoKnownAs: "cek kompresi gzip brotli zstd ukuran", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "security-txt-checker", name: "Security.txt Checker", summary: "Find out where to report a security problem of a website.", category: "Website", alsoKnownAs: "cek security txt lapor celah kontak keamanan", accepts: ["domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "my-ip", name: "My IP", summary: "See the address that websites see when you visit.", category: "Network", alsoKnownAs: "ip saya alamat ip publik", accepts: [], runsIn: "server", service: null, available: true },
+  { slug: "asn-lookup", name: "ASN Lookup", summary: "Find out which network an IP address belongs to.", category: "Network", alsoKnownAs: "cek asn penyedia internet isp jaringan pemilik ip", accepts: ["ip"], runsIn: "server", service: "Team Cymru, through Cloudflare DoH, and RIPEstat", available: true },
+  { slug: "email-blocklist-checker", name: "Email Blocklist Checker", summary: "Check whether a mail server is on a spam list.", category: "Network", alsoKnownAs: "cek blacklist ip email daftar hitam rbl dnsbl", accepts: ["ip"], narrow: true, runsIn: "server", service: "ten blocklists, through Cloudflare DoH", available: true },
+  { slug: "subnet-calculator", name: "Subnet Calculator", summary: "Work out the addresses of a network, and split it.", category: "Network", alsoKnownAs: "kalkulator subnet mask netmask hitung", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "cidr-converter", name: "CIDR Converter", summary: "Turn network blocks into ranges, and ranges into blocks.", category: "Network", alsoKnownAs: "cidr ke range rentang ip", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "ipv4-to-ipv6", name: "IPv4 to IPv6", summary: "Write an IPv4 address in its IPv6 forms, and back.", category: "Network", alsoKnownAs: "ubah ipv4 ke ipv6 konversi", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "mac-vendor", name: "MAC Vendor", summary: "Find the maker of a device from its MAC address.", category: "Network", alsoKnownAs: "cek vendor mac address pembuat perangkat oui", accepts: [], runsIn: "server", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
@@ -108,7 +129,8 @@ export type Suggestion = { tool: ToolMeta; input: string };
 
 /**
  * Tools that fit the input, each with the input in the form it takes. Available ones come first, then
- * tools for the whole input before tools for the domain in it, then tools that work without a key.
+ * general tools before narrow ones, tools for the whole input before tools for the domain in it, and
+ * tools that work without a key.
  */
 export function suggestTools({ kind, value, domain }: Detection): Suggestion[] {
   return TOOLS.flatMap((tool): Suggestion[] => {
@@ -117,7 +139,7 @@ export function suggestTools({ kind, value, domain }: Detection): Suggestion[] {
     return [];
   }).sort((a, b) => rank(a) - rank(b));
   function rank({ tool, input }: Suggestion) {
-    return (tool.available ? 0 : 4) + (input === value ? 0 : 2) + (tool.needsKey ? 1 : 0);
+    return (tool.available ? 0 : 8) + (tool.narrow ? 4 : 0) + (input === value ? 0 : 2) + (tool.needsKey ? 1 : 0);
   }
 }
 
