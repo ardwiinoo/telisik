@@ -49,3 +49,10 @@ The system MUST NOT send user names or passwords contained in an address, nor co
 #### Scenario: Address with a user name
 - **WHEN** the address is `http://bank.example@evil.example/`
 - **THEN** `evil.example` is opened without an `Authorization` header
+
+### Requirement: Certificates are read under the same rules
+The system SHALL apply the same address checks to a connection that only reads a certificate, connect to exactly the address that was checked, and send nothing after the handshake.
+
+#### Scenario: Name that points inside
+- **WHEN** a domain resolves to a private address
+- **THEN** no connection is made
