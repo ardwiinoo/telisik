@@ -42,6 +42,8 @@ A tool that reads one file needs only a function that returns a `Report`. Pass i
 
 A tool that depends on a third party belongs in `src/lib/services.ts` too, so that `/status` and its own page show whether that service works. Add a check to `src/server/probes.ts`, or `statusOf` to `askService` when the service has a quota. A test fails when one of these is missing.
 
+A tool that judges a risk returns a `Judgement` from `src/lib/verdict.ts`: a level, the reasons and what to do. Write its rules in one function with a test, as `src/tools/domain-age/judge.ts` does. Give it to `ServerTool` as `judge`, or set `risk: true` and return it as the `notice` of the report. A failed check is never "No signs of danger", and a result without signs says that it is no guarantee. When the shape of a cached result changes, raise the number in its cache name.
+
 Rules for every tool:
 
 - Never log what the user typed, and never put it in a path or query string. Pass it in the URL fragment or a POST body.

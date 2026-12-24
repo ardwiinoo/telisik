@@ -29,12 +29,24 @@ test("lists cookies of every step without their values", async () => {
     "https://a.test/": { headers: { "set-cookie": ["_ga=secret2; Max-Age=63072000; Domain=a.test", "old=; Max-Age=0", "sid=secret3; HttpOnly; Secure"] } },
   }));
   assert.equal(report.notice.title, "3 cookies on the first visit");
-  assert.equal(report.notice.text, "1 of them is known to recognise visitors.");
+  assert.equal(report.notice.level, "caution");
+  assert.match(report.notice.reasons!.join("\n"), /^1 is known to recognise visitors[\s\S]*2 are without Secure/);
   assert.deepEqual(report.lists![0].items.map(({ value }) => value), ["first", "_ga", "sid"]);
   assert.doesNotMatch(JSON.stringify(report), /secret/);
 });
 
 test("no cookies is not a promise about scripts", async () => {
   const { notice } = await checkCookies("https://a.test/", fakeSite({ "https://a.test/": {} }));
-  assert.match(notice.text!, /Scripts on the page can still/);
+  assert.equal(notice.level, "safe");
+  assert.match(notice.advice!, /scripts on the page can still/);
+});
+
+test("judges what is missing", async () => {
+  const level = async (cookie: string, status = 200) => (await checkCookies("https://a.test/", fakeSite({ "https://a.test/": { status, headers: { "set-cookie": [cookie] } } }))).notice.level;
+  assert.equal(await level("a=1; Secure"), "safe");
+  assert.equal(await level("PHPSESSID=1; Secure; HttpOnly"), "safe");
+  assert.equal(await level("PHPSESSID=1; Secure"), "caution");
+  assert.equal(await level("a=1"), "caution");
+  assert.equal(await level("_ga=1; Secure"), "caution");
+  assert.equal(await level("a=1; Secure", 403), "caution");
 });

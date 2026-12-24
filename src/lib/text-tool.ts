@@ -1,6 +1,8 @@
+import type { Conclusion } from "@/lib/verdict";
+
 /** What a text tool shows for its input. Plain data, so the logic can be tested without a page. */
 export type TextResult = {
-  notice?: { tone?: "danger" | "accent" | "neutral"; title: string; text?: string };
+  notice?: Conclusion;
   /** Longer results, each in a box of its own. */
   values?: { label: string; value: string }[];
   /** Short facts, one per row. */

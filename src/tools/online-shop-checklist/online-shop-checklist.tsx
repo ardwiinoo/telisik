@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CopyButton } from "@/components/copy-button";
-import { ExampleButton, ExternalLink, Footnote, Notice, ResultSection } from "@/components/result";
+import { ExampleButton, ExternalLink, Footnote, ResultSection } from "@/components/result";
+import { VerdictAura, VerdictRegion } from "@/components/verdict-aura";
 import { adviceFor, asText, CHECKED_ON, CHECKS, type Answer, type Check } from "./checks";
 
 const EXAMPLE: [string, Answer][] = [["account", "fine"], ["platform", "wrong"], ["age", "wrong"], ["price", "wrong"], ["returns", "fine"]];
@@ -14,15 +15,12 @@ const CHOICES: { value: Answer; label: string }[] = [
 
 export function OnlineShopChecklist() {
   const [answers, setAnswers] = useState<ReadonlyMap<string, Answer>>(new Map());
-  const { tone, title, text } = adviceFor(answers);
 
   return (
     <>
-      <div role="status">
-        <Notice tone={tone} title={title}>
-          {text}
-        </Notice>
-      </div>
+      <VerdictRegion>
+        <VerdictAura {...adviceFor(answers)} />
+      </VerdictRegion>
       <div className="mt-6 mb-2 flex min-h-8 flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">
           {answers.size} of {CHECKS.length} checked.{" "}

@@ -13,10 +13,3 @@ export type IpReputation = {
   country: string | null;
   tor: boolean;
 };
-
-export type Level = "none" | "low" | "medium" | "high";
-export function levelOf({ score, reports }: Pick<IpReputation, "score" | "reports">): Level {
-  if (score >= 75) return "high";
-  if (score >= 25) return "medium";
-  return score > 0 || reports > 0 ? "low" : "none";
-}

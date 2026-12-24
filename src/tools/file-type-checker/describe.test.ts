@@ -36,20 +36,23 @@ test("recognises types by content", async () => {
 });
 
 test("agrees when name and content fit", async () => {
-  for (const [name, content] of [["foto.JPG", bytes("ffd8ffe0")], ["notes.md", "# halo"], ["laporan.akhir.docx", fakeZip({ "word/document.xml": "x" })]] as const) assert.equal((await check(name, content)).notice.tone, "accent", name);
+  for (const [name, content] of [["foto.JPG", bytes("ffd8ffe0")], ["notes.md", "# halo"], ["laporan.akhir.docx", fakeZip({ "word/document.xml": "x" })]] as const) assert.equal((await check(name, content)).notice.level, "safe", name);
 });
 
 test("warns about an app that is named like a document", async () => {
   const report = await check("Undangan.pdf", fakeZip({ "AndroidManifest.xml": "x" }));
   assert.equal(report.notice.title, "This is not what its name says, but a program");
-  assert.match(report.notice.text!, /Android app/);
+  assert.equal(report.notice.level, "danger");
+  assert.match(report.notice.reasons![0], /Android app/);
 });
 
 test("warns about misleading names", async () => {
-  assert.match((await check("foto.jpg.exe", bytes("4d5a"))).remarks![0], /two endings.*\.exe file and no \.jpg/);
-  assert.match((await check("laporan\u202efdp.exe", bytes("4d5a"))).remarks![0], /reading direction/);
-  assert.match((await check(`foto.jpg${" ".repeat(40)}.exe`, bytes("4d5a"))).remarks!.join(" "), /out of sight/);
-  assert.equal((await check("data.tar.gz", bytes("1f8b08"))).remarks!.length, 0);
+  const reasons = async (name: string, content: Uint8Array<ArrayBuffer>) => (await check(name, content)).notice.reasons!.join(" ");
+  assert.match(await reasons("foto.jpg.exe", bytes("4d5a")), /two endings.*\.exe file and no \.jpg/);
+  assert.match(await reasons("laporan\u202efdp.exe", bytes("4d5a")), /reading direction/);
+  assert.match(await reasons(`foto.jpg${" ".repeat(40)}.exe`, bytes("4d5a")), /out of sight/);
+  assert.equal((await check("foto.jpg.exe", bytes("4d5a"))).notice.level, "danger");
+  assert.equal((await check("data.tar.gz", bytes("1f8b08"))).notice.level, "safe");
 });
 
 test("names a wrong ending", async () => {
@@ -61,4 +64,14 @@ test("names a wrong ending", async () => {
 test("a program with its own ending is still a program", async () => assert.equal((await check("game.apk", fakeZip({ "AndroidManifest.xml": "x" }))).notice.title, "Android app"));
 test("scripts are text, but programs by name", async () => assert.equal((await check("run.bat", "@echo off")).notice.title, "A program (.bat)"));
 
-test("a damaged archive is still named", async () => assert.match((await check("a.zip", fakeZip({ "a.txt": "x" }).slice(0, 40))).remarks!.join(" "), /incomplete/));
+test("a damaged archive is still named", async () => assert.match((await check("a.zip", fakeZip({ "a.txt": "x" }).slice(0, 40))).notice.reasons!.join(" "), /incomplete/));
+
+test("only a file that was recognised and fits is without signs of danger", async () => {
+  const level = async (name: string, content: Uint8Array<ArrayBuffer> | string) => (await check(name, content)).notice.level;
+  assert.equal(await level("game.apk", fakeZip({ "AndroidManifest.xml": "x" })), "caution");
+  assert.equal(await level("run.bat", "@echo off"), "caution");
+  assert.equal(await level("a.png", bytes("ffd8ffe0")), "caution");
+  assert.equal(await level("a.zip", fakeZip({ "a.txt": "x" }).slice(0, 40)), "caution");
+  assert.equal(await level("a.dat", bytes("0102030405")), "failed");
+  assert.equal(await level("tanpa-akhiran", bytes("ffd8ffe0")), "neutral");
+});

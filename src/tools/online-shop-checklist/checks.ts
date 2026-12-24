@@ -1,3 +1,5 @@
+import type { Judgement } from "@/lib/verdict";
+
 type Link = { label: string; href: string };
 export type Check = {
   id: string;
@@ -86,16 +88,17 @@ export const CHECKS: Check[] = [
   },
 ];
 
-export type Advice = { tone: "danger" | "accent" | "neutral"; title: string; text: string };
-
-export function adviceFor(answers: ReadonlyMap<string, Answer>): Advice {
+export function adviceFor(answers: ReadonlyMap<string, Answer>): Judgement {
   const wrong = CHECKS.filter(({ id }) => answers.get(id) === "wrong");
-  if (wrong.some(({ isSerious }) => isSerious)) return { tone: "danger", title: "Do not pay", text: "At least one answer is typical of a fake shop. Buy it somewhere else." };
-  if (wrong.length > 1) return { tone: "danger", title: "Better not pay", text: "One of these can have an innocent reason. Several together rarely do." };
-  if (wrong.length === 1) return { tone: "accent", title: "Be careful", text: "Ask the shop about it, and pay only in a way that lets you get your money back." };
-  if (answers.size === 0) return { tone: "neutral", title: "Not checked yet", text: "Go through the points below before you pay. It takes about ten minutes." };
-  if (answers.size < CHECKS.length) return { tone: "neutral", title: "Nothing wrong so far", text: "Finish the other checks before you pay." };
-  return { tone: "accent", title: "Nothing wrong found", text: "That is a good sign, not a guarantee. Keep the chat, the receipt and the page as proof until the goods arrive." };
+  const open = CHECKS.length - answers.size;
+  const unfinished = open > 0 ? [`${open} of ${CHECKS.length} points not checked yet`] : [];
+  const reasons = [...wrong.map(({ title }) => `Not right: ${title.charAt(0).toLowerCase()}${title.slice(1)}`), ...unfinished];
+  if (answers.size === 0) return { level: "neutral", title: "Not checked yet", reasons: [], advice: "Go through the points below before you pay. It takes about ten minutes." };
+  if (wrong.some(({ isSerious }) => isSerious)) return { level: "danger", title: "Do not pay", reasons, advice: "Buy it somewhere else. At least one answer is typical of a fake shop." };
+  if (wrong.length > 1) return { level: "caution", title: "Better not pay", reasons, advice: "Buy it somewhere else. One of these can have an innocent reason, several together rarely do." };
+  if (wrong.length === 1) return { level: "caution", title: "Be careful", reasons, advice: "Ask the shop about it, and pay only in a way that lets you get your money back." };
+  if (open > 0) return { level: "caution", title: "Nothing wrong so far", reasons, advice: "Finish the other checks before you pay." };
+  return { level: "safe", title: "Nothing wrong found", reasons: [`All ${CHECKS.length} points are fine`], advice: "Keep the chat, the receipt and the page as proof until the goods arrive. This is a good sign, not a guarantee." };
 }
 
 export const asText = (answers: ReadonlyMap<string, Answer>) =>

@@ -10,5 +10,6 @@ export const FileTypeChecker = fileReportTool({
   sample: { label: "Try a fake invitation", file: "invitation.bin", name: "Wedding Invitation.pdf" },
   maxMegabytes: 500,
   about: "Knows about 70 common types. It does not look for viruses.",
+  risk: true,
   read: describeFile,
 });

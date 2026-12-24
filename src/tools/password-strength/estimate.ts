@@ -1,4 +1,5 @@
 import type { ZxcvbnResult } from "@zxcvbn-ts/core";
+import type { Judgement } from "@/lib/verdict";
 
 /** Loads the estimator with English and Indonesian dictionaries, about a megabyte. */
 export async function loadEstimator() {
@@ -12,9 +13,7 @@ export async function loadEstimator() {
 }
 
 export type Strength = {
-  tone: "danger" | "accent" | "neutral";
-  title: string;
-  text: string;
+  judgement: Judgement;
   /** How long guessing takes, for the usual kinds of attack. */
   times: { label: string; value: string }[];
   /** Parts that are easy to guess. */
@@ -22,12 +21,12 @@ export type Strength = {
   advice: string[];
 };
 
-const RATINGS: Pick<Strength, "tone" | "title" | "text">[] = [
-  { tone: "danger", title: "Very weak", text: "One of the first guesses. Do not use it anywhere." },
-  { tone: "danger", title: "Weak", text: "Guessed within seconds once a site is hacked." },
-  { tone: "danger", title: "Not strong enough", text: "It holds only while a site limits the number of attempts." },
-  { tone: "neutral", title: "Reasonable", text: "Fine for unimportant accounts, not for email or a bank." },
-  { tone: "accent", title: "Strong", text: "Guessing it takes too long to be worth it, as long as you use it for one account only." },
+const RATINGS: Judgement[] = [
+  { level: "danger", title: "Very weak", reasons: ["It is one of the first guesses"], advice: "Do not use it anywhere." },
+  { level: "danger", title: "Weak", reasons: ["It is guessed within seconds once a site is hacked"], advice: "Choose another one, and change it where you already use it." },
+  { level: "caution", title: "Not strong enough", reasons: ["It holds only while a site limits the number of attempts"], advice: "Make it longer. A few unrelated words work well." },
+  { level: "caution", title: "Reasonable", reasons: ["It resists a quick attack, but not a long one"], advice: "Use it for unimportant accounts only, not for email or a bank." },
+  { level: "safe", title: "Strong", reasons: ["Guessing it takes too long to be worth it"], advice: "Use it for one account only. This is an estimate, not a guarantee, and it does not show whether the password has leaked." },
 ];
 
 function noteFor(match: ZxcvbnResult["sequence"][number]): string | null {
@@ -50,7 +49,7 @@ function noteFor(match: ZxcvbnResult["sequence"][number]): string | null {
 
 function describe({ score, crackTimes, feedback, sequence }: ZxcvbnResult): Strength {
   return {
-    ...RATINGS[score],
+    judgement: RATINGS[score],
     times: [
       { label: "On a site with a limit, 100 an hour", value: crackTimes.onlineThrottlingXPerHour.display },
       { label: "On a site without a limit", value: crackTimes.onlineNoThrottlingXPerSecond.display },

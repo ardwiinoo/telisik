@@ -19,6 +19,7 @@ const RECRUITING = /karir|karier|career|recruit|rekrut|loker|lowongan|hiring|(?:
 const APP_FILE = /\.(?:apk|xapk|apks|exe|msi|scr)$/i;
 
 const isOn = (host: string, sites: string[]) => sites.some((site) => host === site || host.endsWith(`.${site}`));
+export const isShortLink = (host: string) => isOn(host, SHORT_LINKS);
 
 export type Addresses = { emails: string[]; links: { text: string; url: URL }[] };
 

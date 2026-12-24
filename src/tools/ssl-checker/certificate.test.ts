@@ -21,6 +21,7 @@ const check = (answer: Partial<TlsAnswer> = {}, certificate = {}) =>
 test("shows a valid certificate with its names and chain", async () => {
   const report = await check();
   assert.equal(report.notice.title, "Valid for another 66 days");
+  assert.equal(report.notice.level, "safe");
   assert.deepEqual(report.remarks, []);
   assert.deepEqual(report.lists![0].items.map(({ value }) => value), ["a.test", "*.a.test", "192.0.2.1"]);
   assert.deepEqual(report.lists![1].items, [{ value: "a.test", tag: "the site" }, { value: "R12, Let's Encrypt", tag: "intermediate" }, { value: "Root", tag: "root" }]);
@@ -30,16 +31,16 @@ test("shows a valid certificate with its names and chain", async () => {
 test("warns shortly before the end", async () => {
   const { notice } = await check({}, { valid_to: "Dec 28 00:00:00 2026 GMT" });
   assert.equal(notice.title, "Valid, but expires in 3 days");
-  assert.equal(notice.tone, "danger");
+  assert.equal(notice.level, "caution");
   assert.equal((await check({}, { valid_to: "Dec 24 20:00:00 2026 GMT" })).notice.title, "Valid, but expires today");
 });
 
 test("says why a certificate is not trusted, and does not hide a second problem", async () => {
   assert.equal((await check({ problem: "CERT_HAS_EXPIRED" }, { valid_to: "Dec 20 00:00:00 2026 GMT" })).notice.title, "The certificate has expired");
   const wrong = await check({ problem: "ERR_TLS_CERT_ALTNAME_INVALID" }, { valid_to: "Dec 20 00:00:00 2026 GMT" });
-  assert.equal(wrong.notice.title, "The certificate is for another name");
+  assert.deepEqual([wrong.notice.level, wrong.notice.title], ["danger", "The certificate is for another name"]);
   assert.match(wrong.remarks!.join(), /also expired/);
-  assert.match((await check({ problem: "SOMETHING_NEW" })).notice.text!, /SOMETHING_NEW/);
+  assert.match((await check({ problem: "SOMETHING_NEW" })).notice.reasons![0], /SOMETHING_NEW/);
 });
 
 test("points out an old protocol and a short key, and reads other keys", async () => {

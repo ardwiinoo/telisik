@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { detectInput } from "@/lib/detect-input";
 import { TOOL_COMPONENTS } from "./components";
+import { ICONS } from "./icons";
 import { CATEGORIES, suggestTools, toolHref, TOOLS } from "./registry";
 
 test("slugs are unique", () => {
@@ -41,4 +42,8 @@ test("suggests narrow tools after the general ones", () => {
 
 test("puts the input in the fragment", () => {
   assert.equal(toolHref("dns-lookup", "a b&c"), "/tools/dns-lookup#q=a%20b%26c");
+});
+
+test("every tool has an icon, and every icon a tool", () => {
+  assert.deepEqual(Object.keys(ICONS).sort(), TOOLS.map(({ slug }) => slug).sort());
 });

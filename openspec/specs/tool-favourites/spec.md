@@ -7,7 +7,7 @@ Brings people back quickly to the tools they use most, without an account.
 ## Requirements
 
 ### Requirement: Star tools
-The home page and every tool page SHALL let users add a tool to their favourites or remove it. Favourites SHALL appear above the categories when no search or filter is active, and the tools also stay in their category.
+The home page and every tool page SHALL let users add a tool to their favourites or remove it. Favourites SHALL be the first section of the list and of the category navigation, and the tools also stay in their category.
 
 #### Scenario: Adding a favourite
 - **WHEN** a user stars a tool on its page and opens the home page

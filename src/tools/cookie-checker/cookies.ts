@@ -1,11 +1,13 @@
 import { plural } from "@/lib/format";
 import { makeReport, type Report } from "@/lib/report";
+import { levelFrom, type Judgement } from "@/lib/verdict";
 import { safeFetch } from "@/server/safe-fetch";
 
 const DAY = 86_400;
 /** Browsers shorten anything longer. */
 const MAX_DAYS = 400;
 
+const SESSION = "Session, remembers the visitor during a visit";
 type Purpose = { what: string; tracks?: true };
 const KNOWN: [pattern: RegExp, purpose: Purpose][] = [
   [/^_ga(_|$)/, { what: "Google Analytics, counts visitors", tracks: true }],
@@ -23,7 +25,7 @@ const KNOWN: [pattern: RegExp, purpose: Purpose][] = [
   [/^(ak_bmsc|bm_sv|bm_sz|bm_mi|_abck)$/, { what: "Akamai, tells people from bots" }],
   [/^(incap_ses|visid_incap|nlbi_)/, { what: "Imperva, tells people from bots" }],
   [/^(AWSALB|AWSALBCORS|AWSALBTG|AWSELB)/, { what: "Amazon, keeps a visitor on the same server" }],
-  [/^(PHPSESSID|JSESSIONID|ASP\.NET_SessionId|connect\.sid|laravel_session|ci_session)$/, { what: "Session, remembers the visitor during a visit" }],
+  [/^(PHPSESSID|JSESSIONID|ASP\.NET_SessionId|connect\.sid|laravel_session|ci_session)$/, { what: SESSION }],
   [/^(XSRF-TOKEN|csrftoken|csrf_token|_csrf)$/i, { what: "Protects forms against forged requests" }],
   [/^(wordpress_|wp-)/, { what: "WordPress, login and settings" }],
   [/^(CookieConsent|OptanonConsent|OptanonAlertBoxClosed|euconsent)/, { what: "Remembers the answer to the cookie question" }],
@@ -81,20 +83,31 @@ export async function checkCookies(asked: string, fetcher: typeof safeFetch = sa
     const { name, seconds, domain, from, httpOnly, secure, sameSite } = cookie;
     const readers = domain ? `Sent to ${domain} and all its subdomains.` : `Sent only to ${new URL(from).hostname}.`;
     const facts = [httpOnly ? "Scripts cannot read it." : "Scripts on the page can read it.", ...(secure ? [] : ["Also sent over http."]), ...(sameSite === "none" ? ["Sent along when other sites load this one."] : [])];
-    return { refused: refusal(cookie), tracks: Boolean(purpose?.tracks), item: { value: name || "(no name)", tag: lifetime(seconds), note: [purpose && `${purpose.what}.`, refusal(cookie), readers, ...facts].filter(Boolean).join(" ") } };
+    return { refused: refusal(cookie), tracks: Boolean(purpose?.tracks), isOpen: !secure, isReadable: !httpOnly && purpose?.what === SESSION, item: { value: name || "(no name)", tag: lifetime(seconds), note: [purpose && `${purpose.what}.`, refusal(cookie), readers, ...facts].filter(Boolean).join(" ") } };
   });
-  const tracking = items.filter(({ tracks }) => tracks).length;
-  const refused = items.filter(({ refused }) => refused).length;
-
-  const remarks: string[] = [];
-  if (refused > 0) remarks.push(`Browsers do not store ${refused === 1 ? "one of these cookies" : `${refused} of these cookies`}, so whatever needs it does not work.`);
-  if (tracking > 0) remarks.push("Cookies that recognise visitors were set before anyone could agree. Many countries ask for consent first.");
-  if (status >= 400) remarks.push(`The site answered with an error (${status}), so a browser may get other cookies.`);
+  const count = (key: "tracks" | "refused" | "isOpen" | "isReadable") => items.filter((item) => item[key]).length;
   return makeReport(url, {
-    notice: cookies.length === 0
-      ? { tone: "accent", title: "No cookies from the server", text: "The first visit sets none. Scripts on the page can still set cookies in a browser." }
-      : { tone: tracking > 0 ? "danger" : "accent", title: `${plural(cookies.length, "cookie")} on the first visit`, text: tracking > 0 ? `${plural(tracking, "of them is", "of them are")} known to recognise visitors.` : "None of them is known for tracking." },
-    remarks,
+    notice: judge({ total: items.length, status, tracking: count("tracks"), refused: count("refused"), open: count("isOpen"), readable: count("isReadable") }),
     lists: [{ title: "Cookies", what: "cookie", items: items.map(({ item }) => item) }],
   });
+}
+
+type Counts = Record<"total" | "status" | "tracking" | "refused" | "open" | "readable", number>;
+function judge({ total, status, tracking, refused, open, readable }: Counts): Judgement {
+  const are = (count: number) => `${count} ${count === 1 ? "is" : "are"}`;
+  const problems = [
+    ...(tracking > 0 ? [`${are(tracking)} known to recognise visitors, and set before anyone could agree. Many countries ask for consent first`] : []),
+    ...(readable > 0 ? [`${are(readable)} for a session, but scripts on the page can read it`] : []),
+    ...(open > 0 ? [`${are(open)} without Secure, so also sent over http`] : []),
+    ...(refused > 0 ? [`${are(refused)} refused by browsers, so whatever needs it does not work`] : []),
+    ...(status >= 400 ? [`The site answered with an error (${status}), so a browser may get other cookies`] : []),
+  ];
+  const level = levelFrom({ caution: problems.length > 0 });
+  const title = total === 0 ? "No cookies from the server" : `${plural(total, "cookie")} on the first visit`;
+  if (level === "caution") return { level, title, reasons: problems, advice: "If it is your site, fix these points. As a visitor, you can refuse or delete cookies in your browser." };
+  return {
+    level, title,
+    reasons: [total === 0 ? "The first visit sets none" : "None is known for tracking, and all are sent over HTTPS only"],
+    advice: "Look in your browser too. This is no guarantee, because scripts on the page can still set cookies there.",
+  };
 }

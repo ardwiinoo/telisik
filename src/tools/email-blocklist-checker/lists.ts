@@ -1,5 +1,6 @@
 import { plural } from "@/lib/format";
 import { makeReport, type Report } from "@/lib/report";
+import { levelFrom, type Judgement } from "@/lib/verdict";
 import { ToolError } from "@/lib/tool-error";
 import { queryDns } from "@/tools/dns-lookup/doh";
 
@@ -58,10 +59,7 @@ export async function checkBlocklists(ip: string, fetcher: typeof fetch = fetch)
 
   const query = encodeURIComponent(ip);
   return makeReport(ip, {
-    notice: listed.length > 0
-      ? { tone: "danger", title: `On ${listed.length} of ${plural(listed.length + clean.length, "list")}`, text: "Mail servers that use these lists may refuse email from this address, or put it in spam." }
-      : { tone: "accent", title: `On none of ${plural(clean.length, "list")}`, text: "Mail can still end up in spam for other reasons, such as missing SPF or DKIM." },
-    remarks: listed.length > 0 ? ["First find out why: often a hacked site, an infected computer or a contact form that sends spam. Then ask for removal, or the address will be listed again."] : [],
+    notice: judge(listed, clean, unknown),
     lists: [
       { title: "Listed", what: "list", items: listed.map(({ name, reason, about, site }) => ({ value: name, tag: "listed", note: [reason, about, `More at ${site}`].filter(Boolean).join(" ") })) },
       { title: "Not listed", what: "list", items: clean.map(({ name }) => ({ value: name })) },
@@ -72,4 +70,23 @@ export async function checkBlocklists(ip: string, fetcher: typeof fetch = fetch)
       { label: "Check Barracuda", href: "https://www.barracudacentral.org/lookups" },
     ],
   });
+}
+
+type Named = { name: string }[];
+function judge(listed: Named, clean: Named, unknown: Named): Judgement {
+  const level = levelFrom({ danger: listed.length > 1, caution: listed.length > 0 || unknown.length > 0 });
+  const names = (lists: Named) => lists.map(({ name }) => name).join(", ");
+  const unchecked = unknown.length > 0 ? [`${plural(unknown.length, "list")} did not answer: ${names(unknown)}`] : [];
+  const total = plural(listed.length + clean.length, "list");
+  if (listed.length > 0)
+    return {
+      level, title: `On ${listed.length} of ${total}`,
+      reasons: [`Listed by ${names(listed)}`, "Mail servers that use these lists may refuse email from this address, or put it in spam", ...unchecked],
+      advice: "First find out why: often a hacked site, an infected computer or a contact form that sends spam. Then ask for removal, or the address will be listed again.",
+    };
+  return {
+    level, title: `On none of ${total}`,
+    reasons: unchecked.length > 0 ? unchecked : ["Every list answered, and none of them has this address"],
+    advice: unchecked.length > 0 ? "Check again later for the lists that did not answer." : "Set up SPF, DKIM and DMARC too. This is no guarantee, because mail can also end up in spam without them.",
+  };
 }

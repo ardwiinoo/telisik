@@ -28,8 +28,8 @@ test("one typing mistake", () => {
 });
 
 test("recognises imitations", () => {
-  const cases = { "klikbca-login.com": "BCA", "bca.co.id.secure-check.com": "BCA", "tokopedla.com": "Tokopedia", "t0kopedia.shop": "Tokopedia", "promo-shopee.xyz": "Shopee", "shopee.click": "Shopee", "dana-hadiah.com": "DANA", "xn--80ak6aa92e.com": null, "instagrarn.com": "Instagram", "whatsapp-web.info": "WhatsApp", "bri-verifikasi.my.id": "BRI", "login.telkomsel.poin.top": "Telkomsel" };
-  for (const [host, name] of Object.entries(cases)) if (name) assert.equal(findImitation(host)?.name, name, host);
+  const cases = { "klikbca-login.com": "BCA", "bca.co.id.secure-check.com": "BCA", "tokopedla.com": "Tokopedia", "t0kopedia.shop": "Tokopedia", "promo-shopee.xyz": "Shopee", "shopee.click": "Shopee", "dana-hadiah.com": "DANA", "xn--80ak6aa92e.com": "Apple", "instagrarn.com": "Instagram", "whatsapp-web.info": "WhatsApp", "bri-verifikasi.my.id": "BRI", "login.telkomsel.poin.top": "Telkomsel" };
+  for (const [host, name] of Object.entries(cases)) assert.equal(findImitation(host)?.name, name, host);
 });
 
 test("leaves official and unrelated names alone", () => {
@@ -46,7 +46,9 @@ test("lists registered names, marks the same owner and counts failures", async (
     "MX exampel.com": ["0 ."],
   });
   const report = await findLookalikeDomains("www.example.com", dns);
-  assert.equal(report.notice.title, "2 lookalikes of example.com are registered");
+  assert.deepEqual([report.notice.level, report.notice.title], ["caution", "2 lookalikes of example.com are registered"]);
+  assert.equal((await findLookalikeDomains("klikbca-login.com", fakeDns({}))).notice.level, "danger");
+  assert.equal((await findLookalikeDomains("example.com", fakeDns({}))).notice.level, "safe");
   assert.deepEqual(report.lists![0].items.map(({ value, tag }) => [value, tag]), [["exmple.com", "can receive email"], ["exampel.com", undefined]]);
   assert.deepEqual(report.lists![1].items.map(({ value }) => value), ["example.net"]);
   assert.ok(!report.rows!.some(({ label }) => label === "Could not be checked"));
@@ -63,5 +65,6 @@ test("states what could not be checked, and stops when too much fails", async ()
   };
   const report = await findLookalikeDomains("example.com", dns(10));
   assert.ok(Number(report.rows!.find(({ label }) => label === "Could not be checked")!.value) > 5);
+  assert.deepEqual([report.notice.level, report.notice.title], ["caution", "None found, but not every name was checked"]);
   await assert.rejects(findLookalikeDomains("example.com", dns(2)), /having problems/);
 });

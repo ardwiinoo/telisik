@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { domainToUnicode } from "node:url";
-import { findLookalikes, inspect } from "./lookalikes";
+import { findLookalikes } from "./explain";
+import { inspect } from "./lookalikes";
 import { decodeLabel } from "./punycode";
 
 const codes = (text: string) => inspect(text).findings.map((finding) => finding.code);
@@ -39,8 +40,14 @@ test("decodes xn-- names like Node does", () => {
 test("inspects the decoded name", () => {
   const { values, notice } = findLookalikes("https://xn--80ak6aa92e.com/login");
   assert.deepEqual(values, [{ label: "Decoded name", value: "https://аррӏе.com/login" }, { label: "What it imitates", value: "https://apple.com/login" }]);
-  assert.equal(notice!.title, "5 suspicious characters found");
-  assert.equal(findLookalikes("münchen.de").notice!.title, "No lookalike characters found");
+  assert.deepEqual([notice!.level, notice!.title], ["danger", "This imitates Apple"]);
+});
+
+test("judges known names, other hidden letters and clean text", () => {
+  const level = (text: string) => findLookalikes(text).notice!.level;
+  for (const text of ["https://www.pаypal.com/login", "klikbca-login.com", "Open paypal.com.secure-check.com now", "pay\u200bpal.com"]) assert.equal(level(text), "danger", text);
+  for (const text of ["Rаhаsiа", "münсhen.de", "Bаnk BCA"]) assert.equal(level(text), "caution", text);
+  for (const text of ["münchen.de", "https://www.paypal.com/", "Laporan google.pdf", "Halo, apa kabar?"]) assert.equal(level(text), "safe", text);
 });
 
 test("stays fast on a long text", () => {

@@ -3,20 +3,8 @@ import type { Detection, InputKind } from "@/lib/detect-input";
 // Metadata only. The browser loads this file on every page, so do not import
 // tool components or server code here.
 
-export const CATEGORIES = [
-  "Domain",
-  "Email",
-  "Network",
-  "Anti-fraud",
-  "Website",
-  "Username",
-  "Account",
-  "File",
-  "Encoding",
-  "Developer",
-  "Research",
-  "Guide",
-] as const;
+/** In the order of the home page: what most people come for first. */
+export const CATEGORIES = ["Anti-fraud", "Domain", "Email", "Network", "Website", "Account", "File", "Username", "Developer", "Encoding", "Research", "Guide"] as const;
 
 export type ToolMeta = {
   slug: string;

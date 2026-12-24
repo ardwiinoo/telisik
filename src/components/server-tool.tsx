@@ -8,8 +8,10 @@ import { Notice } from "@/components/result";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { VerdictAura, VerdictRegion } from "@/components/verdict-aura";
 import { callTool } from "@/lib/call-tool";
 import { ToolError } from "@/lib/tool-error";
+import { failedCheck, type Judgement } from "@/lib/verdict";
 
 type RunState<Result> =
   | { status: "idle" }
@@ -56,6 +58,8 @@ type OutputProps<Result> = {
   skeleton?: readonly string[];
   /** Shown above the skeleton for lookups that take long. */
   waiting?: ReactNode;
+  /** For tools that judge a risk. Null when a result has nothing to judge. */
+  judge?: (result: Result) => Judgement | null;
   title: (result: Result) => string;
   /** Leave out the file name when there is nothing worth exporting. */
   filename: (result: Result) => string | null;
@@ -64,16 +68,34 @@ type OutputProps<Result> = {
   children: (result: Result) => ReactNode;
 };
 
-export function ToolOutput<Result>({ state, onRetry, verb = "Checking", skeleton = ["", "", ""], waiting, title, filename, exported = (result) => result, children }: OutputProps<Result>) {
+export function ToolOutput<Result>({ state, onRetry, verb = "Checking", skeleton = ["", "", ""], waiting, judge, title, filename, exported = (result) => result, children }: OutputProps<Result>) {
   const file = state.status === "done" && filename(state.result);
+  const verdict = state.status === "done" ? judge?.(state.result) : null;
+  const retry = state.status === "failed" && state.code !== "not_configured" && (
+    <Button variant="outline" className="mt-3" onClick={() => onRetry(state.value)}>
+      Try again
+    </Button>
+  );
   return (
     <>
       <p role="status" className="sr-only">
-        {state.status === "loading" && `${verb} ${state.value}`}
-        {state.status === "done" && `Results for ${title(state.result)} are ready`}
+        {state.status === "loading" && !judge && `${verb} ${state.value}`}
+        {state.status === "done" && !verdict && `Results for ${title(state.result)} are ready`}
       </p>
+      {judge && (
+        <VerdictRegion>
+          {/* One key, so that the same light goes from one state to the next. */}
+          {state.status === "loading" && <VerdictAura key="aura" loading={`${verb} ${state.value}`} waiting={waiting} />}
+          {state.status === "failed" && (
+            <VerdictAura key="aura" {...failedCheck(state.message)}>
+              {retry}
+            </VerdictAura>
+          )}
+          {verdict && <VerdictAura key="aura" {...verdict} />}
+        </VerdictRegion>
+      )}
       <div className="mt-8">
-        {state.status === "loading" && (
+        {state.status === "loading" && !judge && (
           <>
             {waiting && <p className="mb-3 text-sm text-muted-foreground">{waiting}</p>}
             <div aria-hidden className="divide-y border-y" data-testid="skeleton">
@@ -86,14 +108,10 @@ export function ToolOutput<Result>({ state, onRetry, verb = "Checking", skeleton
             </div>
           </>
         )}
-        {state.status === "failed" && (
+        {state.status === "failed" && !judge && (
           <Notice tone="danger" role="alert">
             <p>{state.message}</p>
-            {state.code !== "not_configured" && (
-              <Button variant="outline" className="mt-3" onClick={() => onRetry(state.value)}>
-                Try again
-              </Button>
-            )}
+            {retry}
           </Notice>
         )}
         {state.status === "done" && (

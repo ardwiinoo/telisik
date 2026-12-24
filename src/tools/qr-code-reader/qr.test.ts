@@ -59,9 +59,19 @@ test("explains links", () => {
   const report = explainCode("https://example.com/menu?table=4");
   assert.equal(report.notice.title, "A link to example.com");
   assert.ok(report.links!.every(({ href }) => href.startsWith("/tools/") && href.includes("#q=")));
-  assert.equal(explainCode("https://klikbca-login.com/").notice.tone, "danger");
-  assert.equal(explainCode("https://xn--80ak6aa92e.com/").notice.tone, "danger");
-  assert.match(explainCode("http://bca.co.id@example.com/app.apk").remarks!.join(" "), /not encrypted.*goes to example\.com.*Do not install/);
+  assert.equal(explainCode("https://klikbca-login.com/").notice.level, "danger");
+  assert.equal(explainCode("https://xn--80ak6aa92e.com/").notice.level, "danger");
+  const app = explainCode("http://bca.co.id@example.com/app.apk").notice;
+  assert.equal(app.level, "danger");
+  assert.match(app.reasons!.join(" "), /goes to example\.com.*not encrypted/);
+});
+
+test("judges links, and only explains the rest", () => {
+  const level = (text: string) => explainCode(text).notice.level;
+  assert.equal(level("https://example.com/menu"), "safe");
+  for (const text of ["https://bit.ly/abc", "http://example.com/", "https://bca.co.id@example.com/", "https://ехample.com/", "otpauth://totp/a?secret=A"]) assert.equal(level(text), "caution", text);
+  for (const text of [fakeQris(), "WIFI:S:Gratis;;", "tel:+62800", "Meja 4", "gojek://pay/1"]) assert.equal(level(text), "neutral", text);
+  assert.equal(level(fakeQris().replace("WARUNG", "WARONG")), "danger");
 });
 
 test("explains Wi-Fi, with escaped characters", () => {

@@ -3,7 +3,9 @@
 import { ExportJsonButton } from "@/components/export-json-button";
 import { FileField, FileStatus, useOpenedFile } from "@/components/file-field";
 import { ReportView } from "@/components/report-tool";
+import { VerdictAura, VerdictRegion } from "@/components/verdict-aura";
 import type { Report } from "@/lib/report";
+import { failedCheck } from "@/lib/verdict";
 
 type Options = {
   slug: string;
@@ -16,18 +18,28 @@ type Options = {
   maxMegabytes: number;
   /** Small print under the result: what it does not cover. */
   about?: string;
+  /** The tool judges a risk: every report of it has a level. */
+  risk?: true;
   /** Throws FileError when the file cannot be used. */
   read: (file: File) => Promise<Report>;
 };
 
 /** Makes the page of a tool that reads a file in the browser and answers with a report. */
-export function fileReportTool({ slug, label, accept, hint, paste, sample, maxMegabytes, about, read }: Options) {
+export function fileReportTool({ slug, label, accept, hint, paste, sample, maxMegabytes, about, risk, read }: Options) {
   return function FileReportTool() {
     const { state, open } = useOpenedFile(read, maxMegabytes * 1024 * 1024);
     return (
       <>
         <FileField label={label} accept={accept} hint={hint} paste={paste} sample={sample} onFile={(getFile) => void open(getFile)} />
-        <FileStatus state={state} />
+        {risk ? (
+          <VerdictRegion>
+            {state.status === "loading" && <VerdictAura key="aura" loading="Reading the file" />}
+            {state.status === "failed" && <VerdictAura key="aura" {...failedCheck(state.message)} />}
+            {state.status === "done" && state.result.notice.level && <VerdictAura key="aura" {...state.result.notice} />}
+          </VerdictRegion>
+        ) : (
+          <FileStatus state={state} />
+        )}
         {state.status === "done" && (
           <div key={state.turn}>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">

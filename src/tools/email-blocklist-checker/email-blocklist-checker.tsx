@@ -6,6 +6,7 @@ import { INVALID_IPV4, parseIpv4 } from "@/lib/ip";
 export const EmailBlocklistChecker = reportTool({
   slug: "email-blocklist-checker",
   field: "ip",
+  risk: true,
   label: "IPv4 address of the mail server",
   parse: parseIpv4,
   invalid: INVALID_IPV4,

@@ -5,12 +5,13 @@ import { useRef, useState, type FormEvent } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { ExampleButton, ExternalLink, Footnote, ResultSection } from "@/components/result";
 import { ToolOutput, useToolRun } from "@/components/server-tool";
-import { RiskNotice, SignList } from "@/components/sign-list";
+import { SignList } from "@/components/sign-list";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { callTool } from "@/lib/call-tool";
 import { formatDate } from "@/lib/format";
+import { judgeSigns } from "@/lib/signs";
 import { toolHref } from "@/tools/registry";
 import { ageText, type WhoisResult } from "@/tools/whois/types";
 import { findAddresses } from "./address-rules";
@@ -142,12 +143,12 @@ export function JobOfferChecker() {
         state={state}
         onRetry={() => check(offer)}
         waiting="Looking up how old the domains are. Some registries need up to 20 seconds."
+        judge={({ signs, domains }) => judgeSigns(signs, ADVICE, domains.flatMap((age) => (age.known ? [] : [`The age of ${age.domain} could not be checked`])))}
         title={() => "Result"}
         filename={() => "telisik-job-offer.json"}
       >
         {(result) => (
           <>
-            <RiskNotice risk={result.risk} advice={ADVICE} />
             <SignList signs={result.signs} quote={(sign, text) => (sign.id === "short-link" ? <ShortLink link={text} /> : text)} />
             {result.domains.length > 0 && <Domains domains={result.domains} />}
             <ManualChecks company={offer.company.trim()} address={offer.address.trim()} />
@@ -162,7 +163,7 @@ export function JobOfferChecker() {
 const ADVICE = {
   high: "Do not pay, install anything or send your ID card, bank details or codes until you have confirmed the job through the company's official contacts.",
   medium: "Some things need an explanation. Do the checks below before you share personal data.",
-  low: "Little or nothing suspicious was found. That does not prove the offer is real, so still do the checks below.",
+  low: "Still do the checks below. This does not prove the offer is real.",
 };
 
 const ShortLink = ({ link }: { link: string }) => (

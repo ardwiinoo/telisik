@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { ExportJsonButton } from "@/components/export-json-button";
 import { ExampleButton, ExternalLink, Footnote, ResultSection } from "@/components/result";
-import { RiskNotice, SignList } from "@/components/sign-list";
+import { SignList } from "@/components/sign-list";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { VerdictAura, VerdictRegion } from "@/components/verdict-aura";
+import { judgeSigns } from "@/lib/signs";
 import { toolHref } from "@/tools/registry";
 import { EXAMPLE } from "./example";
 import { checkChat, type ChatResult } from "./rules";
@@ -15,7 +17,7 @@ const MAX_TEXT = 50_000;
 const ADVICE = {
   high: "Do not click, install, pay or send anything. Call the person or company on a number you already had, not one from the message.",
   medium: "Something needs an explanation. Check with the sender through another channel before you do what is asked.",
-  low: "No known pattern was found. That does not prove the message is honest, so stay careful when it asks for money or data.",
+  low: "Stay careful when it asks for money or data. This does not prove the message is honest.",
 };
 
 export function ScamChatChecker() {
@@ -75,9 +77,7 @@ export function ScamChatChecker() {
         </Button>
       </form>
 
-      <div aria-live="polite" className="mt-8 empty:hidden">
-        {result && <RiskNotice risk={result.risk} advice={ADVICE} />}
-      </div>
+      <VerdictRegion>{result && <VerdictAura {...judgeSigns(result.signs, ADVICE)} />}</VerdictRegion>
       {result && (
         <>
           <SignList signs={result.signs} />

@@ -1,6 +1,3 @@
-import type { TextResult } from "@/lib/text-tool";
-import { InputError } from "@/lib/text-tool";
-import { plural } from "@/lib/format";
 import { decodeLabel } from "./punycode";
 
 /** Letters that look the same as a Latin one in most fonts: pairs of the letter and what it imitates. */
@@ -28,7 +25,7 @@ const INVISIBLE: Record<number, string> = {
 export type Finding = { char: string; code: string; position: number; note: string };
 export type Inspection = { /** The text as it reads in plain letters. */ plain: string; findings: Finding[] };
 
-const isLetter = (char: string) => /[\p{L}\p{N}\p{M}]/u.test(char);
+export const isLetter = (char: string) => /[\p{L}\p{N}\p{M}]/u.test(char);
 const isLatin = (char: string) => /[a-z]/i.test(char);
 /** Full-width and mathematical letters are ordinary letters in disguise. */
 const isStyled = (code: number) => (code >= 0xff01 && code <= 0xff5e) || (code >= 0x1d400 && code <= 0x1d7ff);
@@ -90,23 +87,3 @@ export function inspect(text: string): Inspection {
 
 /** Turns the xn-- parts of domain names into the letters people see. */
 export const decodeNames = (text: string) => text.replace(/(?<![\w-])xn--[a-z0-9-]{1,59}/gi, (label) => decodeLabel(label) ?? label);
-
-export function findLookalikes(input: string): TextResult {
-  if (!input.trim()) throw new InputError("Enter a text, a domain name or a link.");
-  const text = decodeNames(input);
-  const { plain, findings } = inspect(text);
-  const values = text === input ? [] : [{ label: "Decoded name", value: text }];
-  if (findings.length === 0)
-    return { notice: { tone: "neutral", title: "No lookalike characters found", text: "Imitations with ordinary letters, such as rn for m or 0 for o, are not covered." }, values };
-  return {
-    notice: { tone: "danger", title: `${plural(findings.length, "suspicious character")} found`, text: "This text is not what it looks like. In a link or a sender's name, treat it as an imitation." },
-    values: [...values, { label: "What it imitates", value: plain }],
-    lists: [
-      {
-        title: "Characters",
-        what: "character",
-        items: findings.map(({ char, code, note, position }) => ({ value: isLetter(char) || char.normalize("NFKC") !== char ? `${char} ${code}` : code, note: `${note}, character ${position}` })),
-      },
-    ],
-  };
-}

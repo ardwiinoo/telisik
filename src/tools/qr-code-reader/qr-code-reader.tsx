@@ -16,6 +16,7 @@ export const QrCodeReader = fileReportTool({
   sample: { label: "Try an example", file: "qr.png" },
   maxMegabytes: 50,
   about: "The code is only read, not opened. If there are several in the picture, one of them is read.",
+  risk: true,
   async read(file) {
     const image = await openImage(file);
     const { width, height } = fitWithin(image.width, image.height, LONGEST_SIDE);
