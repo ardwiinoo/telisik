@@ -22,7 +22,7 @@
 ## 3. Email tools (one commit each)
 
 - [x] 3.1 DKIM Checker; verify tests for key lengths, revoked keys and no selector
-- [ ] 3.2 BIMI Checker; verify tests for policy, logo and certificate
+- [x] 3.2 BIMI Checker; verify tests for policy, logo and certificate
 - [ ] 3.3 SPF Generator; verify tests for order, invalid input and the lookup limit
 - [ ] 3.4 DMARC Generator, and test mode in the SPF/DMARC Checker; verify tests
 - [ ] 3.5 Disposable Email Checker; verify tests for subdomains and that nothing is sent

@@ -68,7 +68,9 @@ function Verdict({ result: { status, answers, type } }: { result: PropagationRes
   return (
     <Notice tone="neutral" title={`${plural(others.length, "service")} of ${answered.length} gave a different answer`}>
       {wait > 0 && `After a change, they ask again within ${wait < 120 ? plural(wait, "second") : wait < 7200 ? plural(Math.ceil(wait / 60), "minute") : plural(Math.ceil(wait / 3600), "hour")}. `}
-      Differences are normal for large sites, which give each region its own address.
+      {type === "TXT"
+        ? "Some services shorten a long list of TXT records, which also shows as a difference."
+        : "Differences are normal for large sites, which give each region its own address."}
     </Notice>
   );
 }

@@ -96,6 +96,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "domain-availability", name: "Domain Availability", summary: "Check whether a domain name is still free.", category: "Domain", alsoKnownAs: "ketersediaan domain kosong tersedia beli", accepts: [], runsIn: "server", service: "Cloudflare DoH and domain registries (RDAP)", available: true },
   { slug: "punycode-converter", name: "Punycode Converter", summary: "Convert international domain names to xn-- and back.", category: "Domain", alsoKnownAs: "ubah domain idn xn", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "dkim-checker", name: "DKIM Checker", summary: "Look up the keys that sign the email of a domain.", category: "Email", alsoKnownAs: "cek dkim selector kunci email", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "bimi-checker", name: "BIMI Checker", summary: "Check the logo that mail apps show for a domain.", category: "Email", alsoKnownAs: "cek logo email", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH and the site with the logo", available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

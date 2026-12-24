@@ -67,6 +67,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "punycode-converter": dynamic(() => import("./punycode-converter/punycode-converter").then((m) => m.PunycodeConverter)),
   "username-checker": dynamic(() => import("./username-checker/username-checker").then((m) => m.UsernameChecker)),
   "dkim-checker": dynamic(() => import("./dkim-checker/dkim-checker").then((m) => m.DkimChecker)),
+  "bimi-checker": dynamic(() => import("./bimi-checker/bimi-checker").then((m) => m.BimiChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
