@@ -16,7 +16,7 @@
 - [x] 2.5 IP Reputation; verify tests against documented responses and the "Not configured" state
 - [x] 2.6 URL Scanner; verify tests that scans are never public, for progress and refusals, and the "Not configured" state
 - [x] 2.7 File Hash Checker; verify tests against documented responses, and in a browser that only the hash is sent
-- [ ] 2.8 Short Link Expander; verify tests for chains that end, break or are blocked, then a real short link
+- [x] 2.8 Short Link Expander; verify tests for chains that end, break or are blocked, then a real short link
 - [ ] 2.9 Security Headers; verify tests for each check, then a real website
 - [ ] 2.10 Tech Detector; verify tests for the signatures, then real websites
 - [ ] 2.11 Web Archive; verify tests for pages with, without and with partial results, then a real page
