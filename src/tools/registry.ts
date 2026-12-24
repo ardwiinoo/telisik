@@ -121,6 +121,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "cidr-converter", name: "CIDR Converter", summary: "Turn network blocks into ranges, and ranges into blocks.", category: "Network", alsoKnownAs: "cidr ke range rentang ip", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "ipv4-to-ipv6", name: "IPv4 to IPv6", summary: "Write an IPv4 address in its IPv6 forms, and back.", category: "Network", alsoKnownAs: "ubah ipv4 ke ipv6 konversi", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "mac-vendor", name: "MAC Vendor", summary: "Find the maker of a device from its MAC address.", category: "Network", alsoKnownAs: "cek vendor mac address pembuat perangkat oui", accepts: [], runsIn: "server", service: null, available: true },
+  { slug: "lookalike-domains", name: "Lookalike Domains", summary: "Find registered domains that resemble yours, or see whom a domain imitates.", category: "Anti-fraud", alsoKnownAs: "cek domain mirip brand palsu tiruan typosquatting", accepts: ["domain"], narrow: true, runsIn: "server", service: "Cloudflare DoH", available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

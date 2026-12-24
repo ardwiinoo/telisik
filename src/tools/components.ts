@@ -90,6 +90,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "cidr-converter": dynamic(() => import("./cidr-converter/cidr-converter").then((m) => m.CidrConverter)),
   "ipv4-to-ipv6": dynamic(() => import("./ipv4-to-ipv6/ipv4-to-ipv6").then((m) => m.Ipv4ToIpv6)),
   "mac-vendor": dynamic(() => import("./mac-vendor/mac-vendor").then((m) => m.MacVendor)),
+  "lookalike-domains": dynamic(() => import("./lookalike-domains/lookalike-domains").then((m) => m.LookalikeDomains)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
