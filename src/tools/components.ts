@@ -50,4 +50,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "user-agent-parser": dynamic(() => import("./user-agent-parser/user-agent-parser").then((m) => m.UserAgentParser)),
   "chmod-calculator": dynamic(() => import("./chmod-calculator/chmod-calculator").then((m) => m.ChmodCalculator)),
   "bcrypt": dynamic(() => import("./bcrypt/bcrypt").then((m) => m.Bcrypt)),
+  "aes-encryption": dynamic(() => import("./aes-encryption/aes-encryption").then((m) => m.AesEncryption)),
 };

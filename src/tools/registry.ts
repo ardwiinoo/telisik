@@ -84,6 +84,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "user-agent-parser", name: "User-Agent Parser", summary: "Find out which browser and system a user agent claims.", category: "Developer", alsoKnownAs: "baca user agent peramban", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "chmod-calculator", name: "Chmod Calculator", summary: "Work out the permissions of a file on Linux or macOS.", category: "Developer", alsoKnownAs: "hitung izin berkas hak akses", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "bcrypt", name: "Bcrypt", summary: "Hash a password, or check one against a hash.", category: "Encoding", alsoKnownAs: "hash kata sandi", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "aes-encryption", name: "AES Encryption", summary: "Encrypt text with a password, or decrypt it.", category: "Encoding", alsoKnownAs: "enkripsi dekripsi teks rahasia", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
