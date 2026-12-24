@@ -27,19 +27,21 @@ export type ToolMeta = {
   runsIn: "browser" | "server" | "both";
   /** Third-party service it depends on, or null when it needs none. */
   service: string | null;
+  /** The service only works with an API key, which may be missing. */
+  needsKey?: true;
   available: boolean;
 };
 
 export const TOOLS: ToolMeta[] = [
   { slug: "dns-lookup", name: "DNS Lookup", summary: "See where a domain points and who runs its DNS and email.", category: "Domain", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
-  { slug: "whois", name: "WHOIS / RDAP", summary: "Find out when a domain was registered and through whom.", category: "Domain", accepts: ["domain"], runsIn: "server", service: "rdap.org", available: false },
+  { slug: "whois", name: "WHOIS / RDAP", summary: "Find out when a domain was registered and through whom.", category: "Domain", accepts: ["domain"], runsIn: "server", service: "domain registries (RDAP)", available: false },
   { slug: "subdomain-finder", name: "Subdomain Finder", summary: "List subdomains seen in public certificates.", category: "Domain", accepts: ["domain"], runsIn: "server", service: "crt.sh", available: false },
   { slug: "email-auth-checker", name: "SPF/DMARC Checker", summary: "Check whether a domain is protected against email spoofing.", category: "Email", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: false },
   { slug: "email-header-analyzer", name: "Email Header Analyzer", summary: "Trace the route an email took and spot forged senders.", category: "Email", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "ip-info", name: "IP Info", summary: "See open ports and known weaknesses of an IP address.", category: "Network", accepts: ["ip"], runsIn: "server", service: "Shodan InternetDB", available: false },
-  { slug: "ip-reputation", name: "IP Reputation", summary: "Check whether an IP address was reported for abuse.", category: "Network", accepts: ["ip"], runsIn: "server", service: "AbuseIPDB", available: false },
-  { slug: "url-scanner", name: "URL Scanner", summary: "Open a suspicious link in a remote browser instead of yours.", category: "Anti-fraud", accepts: ["url", "domain"], runsIn: "server", service: "urlscan.io", available: false },
-  { slug: "file-hash-checker", name: "File Hash Checker", summary: "Check a file against known malware without uploading it.", category: "Anti-fraud", accepts: [], runsIn: "both", service: "VirusTotal", available: false },
+  { slug: "ip-reputation", name: "IP Reputation", summary: "Check whether an IP address was reported for abuse.", category: "Network", accepts: ["ip"], runsIn: "server", service: "AbuseIPDB", needsKey: true, available: false },
+  { slug: "url-scanner", name: "URL Scanner", summary: "Open a suspicious link in a remote browser instead of yours.", category: "Anti-fraud", accepts: ["url", "domain"], runsIn: "server", service: "urlscan.io", needsKey: true, available: false },
+  { slug: "file-hash-checker", name: "File Hash Checker", summary: "Check a file against known malware without uploading it.", category: "Anti-fraud", accepts: [], runsIn: "both", service: "VirusTotal", needsKey: true, available: false },
   { slug: "short-link-expander", name: "Short Link Expander", summary: "See where a short link leads before opening it.", category: "Anti-fraud", accepts: ["url"], runsIn: "server", service: null, available: false },
   { slug: "security-headers", name: "Security Headers", summary: "Check which browser protections a website turns on.", category: "Website", accepts: ["url", "domain"], runsIn: "server", service: null, available: false },
   { slug: "tech-detector", name: "Tech Detector", summary: "Identify the software a website is built with.", category: "Website", accepts: ["url", "domain"], runsIn: "server", service: null, available: false },

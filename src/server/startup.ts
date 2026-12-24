@@ -1,6 +1,8 @@
 import path from "node:path";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { db } from "@/db";
+import { notConfigured } from "./api-keys";
+import { deleteExpiredCache } from "./cache";
 import { readEnv } from "./env";
 import { deleteExpiredRateLimits } from "./rate-limit";
 
@@ -8,9 +10,9 @@ const CLEANUP_INTERVAL_MS = 30 * 60_000;
 
 async function cleanUp() {
   try {
-    await deleteExpiredRateLimits();
+    await Promise.all([deleteExpiredRateLimits(), deleteExpiredCache()]);
   } catch {
-    console.error("[startup] rate limit cleanup failed, retrying at the next interval");
+    console.error("[startup] cleanup failed, retrying at the next interval");
   }
 }
 
@@ -25,6 +27,7 @@ export async function runStartupTasks() {
     console.error("[startup] failed:", message, cause?.code ?? "", cause?.message ?? "");
     process.exit(1);
   }
+  for (const { slug, name } of notConfigured()) console.log(`[startup] ${slug} is not configured: ${name} is not set`);
   await cleanUp();
   setInterval(cleanUp, CLEANUP_INTERVAL_MS).unref();
   console.log("[startup] ready");

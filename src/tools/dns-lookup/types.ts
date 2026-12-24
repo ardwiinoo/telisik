@@ -8,4 +8,3 @@ export type DnsResult = { domain: string; lookedUpAt: string } & (
   | { status: "not_found" }
 );
 
-export const INVALID_DOMAIN = "Enter a domain name, such as example.com.";

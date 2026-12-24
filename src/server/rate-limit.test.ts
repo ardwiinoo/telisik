@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { after, before, beforeEach, test } from "node:test";
 import { eq, sql } from "drizzle-orm";
-import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { closeDb, db } from "@/db";
+import { migrateForTests } from "@/db/migrate-for-tests";
 import { rateLimits } from "@/db/schema";
 import { consumeRateLimit, deleteExpiredRateLimits } from "./rate-limit";
 
@@ -17,7 +17,7 @@ const expire = () =>
     .set({ resetAt: sql`now() - interval '1 second'` })
     .where(eq(rateLimits.tool, TOOL));
 
-before(() => migrate(db(), { migrationsFolder: "drizzle" }));
+before(migrateForTests);
 beforeEach(clear);
 after(async () => {
   await clear();

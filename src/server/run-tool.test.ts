@@ -65,6 +65,12 @@ test("429 with Retry-After, without running the handler", async () => {
   assert.equal(handler.mock.callCount(), 0);
 });
 
+test("shows long waits in minutes", async () => {
+  const response = await call({ consume: async () => ({ allowed: false, retryAfterSeconds: 1_800 }) });
+  assert.equal(response.headers.get("retry-after"), "1800");
+  assert.match((await response.json()).error.message, /in 30 minutes/);
+});
+
 test("503 when the limit cannot be counted, without running the handler", async () => {
   const handler = mock.fn(async () => ({}));
   const response = await call({ handler, consume: () => Promise.reject(new Error("db down")) });

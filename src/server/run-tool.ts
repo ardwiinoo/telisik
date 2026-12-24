@@ -85,11 +85,13 @@ async function enforceLimit(
     throw new ToolError(
       429,
       "rate_limited",
-      `You have reached the limit for this tool. Try again in ${result.retryAfterSeconds} seconds.`,
+      `You have reached the limit for this tool. Try again in ${waitText(result.retryAfterSeconds)}.`,
       result.retryAfterSeconds,
     );
   }
 }
+
+const waitText = (seconds: number) => (seconds < 120 ? `${seconds} seconds` : `${Math.ceil(seconds / 60)} minutes`);
 
 function errorResponse({ status, code, message, retryAfterSeconds }: ToolError): Response {
   const body: ToolErrorBody = { error: { code, message, retryAfterSeconds } };
