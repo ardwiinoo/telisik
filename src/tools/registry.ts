@@ -82,6 +82,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "timestamp-converter", name: "Timestamp Converter", summary: "Convert Unix time to a date, and back.", category: "Developer", alsoKnownAs: "ubah waktu epoch tanggal unix", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "cron-explainer", name: "Cron Explainer", summary: "Read a cron schedule in words, with its next runs.", category: "Developer", alsoKnownAs: "jadwal cron crontab", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "user-agent-parser", name: "User-Agent Parser", summary: "Find out which browser and system a user agent claims.", category: "Developer", alsoKnownAs: "baca user agent peramban", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "chmod-calculator", name: "Chmod Calculator", summary: "Work out the permissions of a file on Linux or macOS.", category: "Developer", alsoKnownAs: "hitung izin berkas hak akses", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

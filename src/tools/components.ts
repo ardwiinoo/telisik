@@ -48,4 +48,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "timestamp-converter": dynamic(() => import("./timestamp-converter/timestamp-converter").then((m) => m.TimestampConverter)),
   "cron-explainer": dynamic(() => import("./cron-explainer/cron-explainer").then((m) => m.CronExplainer)),
   "user-agent-parser": dynamic(() => import("./user-agent-parser/user-agent-parser").then((m) => m.UserAgentParser)),
+  "chmod-calculator": dynamic(() => import("./chmod-calculator/chmod-calculator").then((m) => m.ChmodCalculator)),
 };
