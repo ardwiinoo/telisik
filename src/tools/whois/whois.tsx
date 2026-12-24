@@ -14,6 +14,7 @@ export function Whois() {
       label="Domain or URL"
       button="Look up"
       verb="Looking up"
+      waiting="Asking the registry. Some need up to 20 seconds."
       example="example.com"
       parse={parseDomain}
       invalid={INVALID_DOMAIN}

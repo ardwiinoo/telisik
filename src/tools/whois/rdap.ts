@@ -7,6 +7,8 @@ import { askService } from "@/server/service";
 import type { Registration, RegistryAnswer } from "./types";
 
 const DAY = 86_400;
+/** The .id registry often needs 5 to 10 seconds. */
+const TIMEOUT_MS = 20_000;
 /** Pairs of domain endings and the addresses of the registry that runs them (RFC 9224). */
 const bootstrapSchema = z.object({ services: z.array(z.tuple([z.array(z.string()), z.array(z.string())])) });
 type Services = z.infer<typeof bootstrapSchema>["services"];
@@ -76,7 +78,7 @@ export async function askRegistry(domain: string, services: () => Promise<Servic
   let response;
   try {
     // Registries may redirect, and their addresses come from a file we do not control.
-    response = await fetcher(`${registry}domain/${domain}`, { maxBytes: 1_000_000, headers: { accept: "application/rdap+json, application/json" } });
+    response = await fetcher(`${registry}domain/${domain}`, { maxBytes: 1_000_000, timeoutMs: TIMEOUT_MS, headers: { accept: "application/rdap+json, application/json" } });
   } catch (error) {
     if (error instanceof ToolError && error.code === "site_timeout")
       throw new ToolError(504, "upstream_timeout", "The registry for this ending took too long to answer. Try again in a moment.");
