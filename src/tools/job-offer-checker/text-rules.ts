@@ -1,18 +1,9 @@
-import type { Sign } from "./types";
+import { splitSentences, type Sign } from "@/lib/signs";
 
 // Job offers come in Indonesian, English, or both at once. The patterns run on one
 // sentence at a time and only repeat over a limited length, so long texts stay fast.
 
-const MAX_SENTENCE = 600;
 const MAX_QUOTES = 3;
-
-/** Sentences, cut again where a contrast starts: "free of charge, only transfer the uniform fee". */
-export function splitSentences(text: string): string[] {
-  return text
-    .split(/\n+|(?<!\brp\.)(?<=[.!?;])\s+|,?\s+(?=(?:tetapi|tapi|namun|hanya|cuma|kecuali|but|however|except|only)\b)/i)
-    .map((sentence) => sentence.trim().slice(0, MAX_SENTENCE))
-    .filter(Boolean);
-}
 
 const PURPOSE = "seragam|administrasi|admin|adm|pelatihan|training|registrasi|pendaftaran|medical(?: check ?up)?|mcu|tes kesehatan|tiket|travel|akomodasi|penginapan|jaminan|materai|id ?card|kartu|berkas|interview|wawancara|seleksi|rekrutmen|perlengkapan|modul|sertifikat";
 const PAYMENT = [

@@ -2,8 +2,9 @@ import { getDomain, getDomainWithoutSuffix } from "tldts";
 import { BARE_LINK, EMAIL, findEmails, findLinks, trimLink } from "@/lib/indicators";
 import { parseIp } from "@/lib/ip";
 import { hasPublicEnding } from "@/lib/public-ending";
+import type { Sign } from "@/lib/signs";
 import { decodeNames, inspect } from "@/tools/lookalike-characters/lookalikes";
-import type { Offer, Sign } from "./types";
+import type { Offer } from "./types";
 
 const list = (text: string) => text.split(" ");
 const FREE_EMAIL = /^(?:gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|live|msn|icloud|proton|protonmail|aol|gmx|mail|yandex|zoho|tutanota)\.(?:[a-z]{2,3}|co\.[a-z]{2}|com\.[a-z]{2})$/;

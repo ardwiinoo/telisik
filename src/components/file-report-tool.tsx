@@ -10,6 +10,8 @@ type Options = {
   label: string;
   accept?: string;
   hint: string;
+  /** Also takes a picture from the clipboard. */
+  paste?: boolean;
   sample: { label: string; file: string; name?: string };
   maxMegabytes: number;
   /** Small print under the result: what it does not cover. */
@@ -19,12 +21,12 @@ type Options = {
 };
 
 /** Makes the page of a tool that reads a file in the browser and answers with a report. */
-export function fileReportTool({ slug, label, accept, hint, sample, maxMegabytes, about, read }: Options) {
+export function fileReportTool({ slug, label, accept, hint, paste, sample, maxMegabytes, about, read }: Options) {
   return function FileReportTool() {
     const { state, open } = useOpenedFile(read, maxMegabytes * 1024 * 1024);
     return (
       <>
-        <FileField label={label} accept={accept} hint={hint} sample={sample} onFile={(getFile) => void open(getFile)} />
+        <FileField label={label} accept={accept} hint={hint} paste={paste} sample={sample} onFile={(getFile) => void open(getFile)} />
         <FileStatus state={state} />
         {state.status === "done" && (
           <div key={state.turn}>

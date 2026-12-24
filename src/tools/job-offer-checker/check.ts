@@ -1,19 +1,11 @@
+import { rate, strongestFirst, type Sign } from "@/lib/signs";
 import { ToolError } from "@/lib/tool-error";
 import { ageInDays, ageText, NEW_DOMAIN_DAYS, type WhoisResult } from "@/tools/whois/types";
 import { checkAddresses, domainsToCheck, findAddresses } from "./address-rules";
 import { checkText } from "./text-rules";
-import type { DomainAge, Offer, OfferResult, Risk, Sign, Strength } from "./types";
+import type { DomainAge, Offer, OfferResult } from "./types";
 
 const YOUNG_DAYS = 365;
-const ORDER: Strength[] = ["strong", "medium", "weak"];
-
-export function rate(signs: Pick<Sign, "strength">[]): Risk {
-  const count = (strength: Strength) => signs.filter((sign) => sign.strength === strength).length;
-  if (count("strong") > 0 || count("medium") > 1) return "high";
-  // Two weak signs, such as Gmail and WhatsApp, are normal for a small shop.
-  return count("medium") > 0 || count("weak") > 2 ? "medium" : "low";
-}
-
 type LookUp = (domain: string) => Promise<WhoisResult>;
 
 async function findAge(domain: string, lookUp: LookUp): Promise<DomainAge> {
@@ -53,6 +45,6 @@ function checkAges(domains: DomainAge[]): Sign[] {
 export async function checkOffer(offer: Offer, lookUp: LookUp): Promise<OfferResult> {
   const addresses = findAddresses(offer);
   const domains = await Promise.all(domainsToCheck(addresses).map((domain) => findAge(domain, lookUp)));
-  const signs = [...checkText(offer.text), ...checkAddresses(addresses), ...checkAges(domains)].sort((a, b) => ORDER.indexOf(a.strength) - ORDER.indexOf(b.strength));
+  const signs = strongestFirst([...checkText(offer.text), ...checkAddresses(addresses), ...checkAges(domains)]);
   return { risk: rate(signs), signs, domains };
 }

@@ -3,8 +3,9 @@ import { test } from "node:test";
 import { ToolError } from "@/lib/tool-error";
 import type { WhoisResult } from "@/tools/whois/types";
 import { checkAddresses, domainsToCheck, findAddresses } from "./address-rules";
-import { checkOffer, rate } from "./check";
-import type { Offer, Strength } from "./types";
+import { rate, type Strength } from "@/lib/signs";
+import { checkOffer } from "./check";
+import type { Offer } from "./types";
 
 const offer = (part: Partial<Offer>): Offer => ({ text: "Staf gudang", link: "", email: "", company: "", address: "", ...part });
 const ids = (part: Partial<Offer>) => checkAddresses(findAddresses(offer(part))).map((sign) => sign.id);

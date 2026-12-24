@@ -91,6 +91,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "ipv4-to-ipv6": dynamic(() => import("./ipv4-to-ipv6/ipv4-to-ipv6").then((m) => m.Ipv4ToIpv6)),
   "mac-vendor": dynamic(() => import("./mac-vendor/mac-vendor").then((m) => m.MacVendor)),
   "lookalike-domains": dynamic(() => import("./lookalike-domains/lookalike-domains").then((m) => m.LookalikeDomains)),
+  "qr-code-reader": dynamic(() => import("./qr-code-reader/qr-code-reader").then((m) => m.QrCodeReader)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
