@@ -29,7 +29,7 @@
 - [x] 3.4 Subnet Calculator; verify tests for IPv4, IPv6, /31 and /32
 - [x] 3.5 CIDR Converter; verify tests in both directions
 - [x] 3.6 IPv4 to IPv6; verify tests in both directions
-- [ ] 3.7 MAC Vendor; verify tests for the three block sizes and random addresses, and that nine digits at most are sent
+- [x] 3.7 MAC Vendor; verify tests for the three block sizes and random addresses, and that nine digits at most are sent
 
 ## 4. Integration
 
