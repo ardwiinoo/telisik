@@ -50,11 +50,15 @@ Application logs MUST NOT contain tool input, IP addresses or lookup results, in
 - **THEN** the log records the tool name and kind of failure without the text `secret-example.com`
 
 ### Requirement: Security headers
-Every page SHALL be sent with a Content-Security-Policy that limits scripts and connections to the site itself and forbids embedding in other sites.
+Every page SHALL be sent with a Content-Security-Policy that limits scripts to the site itself, limits connections to the site itself and the Pwned Passwords API, and forbids embedding in other sites.
 
 #### Scenario: Inspecting headers
 - **WHEN** the home page is requested
 - **THEN** the response has a Content-Security-Policy with `default-src 'self'` and `frame-ancestors 'none'`
+
+#### Scenario: Connecting to another host
+- **WHEN** a script on a page tries to connect to a host other than the site and the Pwned Passwords API
+- **THEN** the browser blocks the connection
 
 ### Requirement: Automatic release from main
 A push to `main` SHALL run type checks and tests, build the image, and install it on the server. A new version that is not healthy MUST be replaced by the previous healthy version if there is one.

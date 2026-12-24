@@ -18,6 +18,6 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Run lint, typecheck, tests and build; verify all pass
-- [ ] 3.2 Check every tool at 360 px and on desktop, by keyboard, with an accessibility scan; verify no sideways scrolling, console errors or violations
-- [ ] 3.3 Check network traffic while using each browser tool, and a form submitted without scripts; verify no input leaves the browser
+- [x] 3.1 Run lint, typecheck, tests and build; verify all pass
+- [x] 3.2 Check every tool at 360 px and on desktop, by keyboard, with an accessibility scan; verify no sideways scrolling, console errors or violations
+- [x] 3.3 Check network traffic while using each browser tool, and a form submitted without scripts; verify no input leaves the browser
