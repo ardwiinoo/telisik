@@ -45,4 +45,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "regex-tester": dynamic(() => import("./regex-tester/regex-tester").then((m) => m.RegexTester)),
   "text-diff": dynamic(() => import("./text-diff/text-diff").then((m) => m.TextDiff)),
   "uuid-generator": dynamic(() => import("./uuid-generator/uuid-generator").then((m) => m.UuidGenerator)),
+  "timestamp-converter": dynamic(() => import("./timestamp-converter/timestamp-converter").then((m) => m.TimestampConverter)),
 };

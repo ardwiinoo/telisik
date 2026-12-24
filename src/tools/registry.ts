@@ -79,6 +79,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "regex-tester", name: "Regex Tester", summary: "Try a regular expression on a text.", category: "Developer", alsoKnownAs: "uji regex pola teks", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "text-diff", name: "Text Diff", summary: "See which lines differ between two texts.", category: "Developer", alsoKnownAs: "diff bandingkan perbedaan teks", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "uuid-generator", name: "UUID Generator", summary: "Make random UUIDs, or read when one was made.", category: "Developer", alsoKnownAs: "buat uuid guid", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "timestamp-converter", name: "Timestamp Converter", summary: "Convert Unix time to a date, and back.", category: "Developer", alsoKnownAs: "ubah waktu epoch tanggal unix", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
