@@ -23,7 +23,7 @@
 - [x] 3.7 Hex & Binary; verify tests for both directions and broken input
 - [x] 3.8 URL Encoder; verify tests for both directions and broken input
 - [x] 3.9 HTML Entities; verify tests for named, numeric and unknown entities
-- [ ] 3.10 ROT13; verify tests
+- [x] 3.10 ROT13; verify tests
 - [ ] 3.11 Morse Code; verify tests for both directions and unknown characters
 - [ ] 3.12 Hash Identifier; verify tests for each format
 - [ ] 3.13 URL Defanger; verify tests for both directions

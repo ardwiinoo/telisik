@@ -66,6 +66,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "hex-binary", name: "Hex & Binary", summary: "Convert text to hexadecimal and binary, and back.", category: "Encoding", alsoKnownAs: "heksadesimal biner", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "url-encoder", name: "URL Encoder", summary: "Encode text for use in a web address, or decode it.", category: "Encoding", alsoKnownAs: "url encode decode persen", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "html-entities", name: "HTML Entities", summary: "Turn special characters into HTML codes, or back.", category: "Encoding", alsoKnownAs: "html entity escape", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "rot13", name: "ROT13", summary: "Hide or reveal text by moving letters 13 places.", category: "Encoding", alsoKnownAs: "sandi caesar", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

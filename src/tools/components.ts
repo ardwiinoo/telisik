@@ -32,4 +32,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "hex-binary": dynamic(() => import("./hex-binary/hex-binary").then((m) => m.HexBinary)),
   "url-encoder": dynamic(() => import("./url-encoder/url-encoder").then((m) => m.UrlEncoder)),
   "html-entities": dynamic(() => import("./html-entities/html-entities").then((m) => m.HtmlEntities)),
+  "rot13": dynamic(() => import("./rot13/rot13").then((m) => m.Rot13)),
 };
