@@ -16,4 +16,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "email-auth-checker": dynamic(() => import("./email-auth-checker/email-auth-checker").then((m) => m.EmailAuthChecker)),
   "ip-info": dynamic(() => import("./ip-info/ip-info").then((m) => m.IpInfo)),
   "ip-reputation": dynamic(() => import("./ip-reputation/ip-reputation").then((m) => m.IpReputation)),
+  "url-scanner": dynamic(() => import("./url-scanner/url-scanner").then((m) => m.UrlScanner)),
 };
