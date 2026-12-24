@@ -44,4 +44,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "json-to-csv": dynamic(() => import("./json-to-csv/json-to-csv").then((m) => m.JsonToCsv)),
   "regex-tester": dynamic(() => import("./regex-tester/regex-tester").then((m) => m.RegexTester)),
   "text-diff": dynamic(() => import("./text-diff/text-diff").then((m) => m.TextDiff)),
+  "uuid-generator": dynamic(() => import("./uuid-generator/uuid-generator").then((m) => m.UuidGenerator)),
 };

@@ -14,7 +14,7 @@
 - [x] 2.5 JSON to CSV; verify tests for quoting, nesting, missing fields and long numbers
 - [x] 2.6 Regex Tester; verify tests for groups and flags, and in a browser that a runaway pattern is stopped
 - [x] 2.7 Text Diff; verify tests, including two large different texts
-- [ ] 2.8 UUID Generator; verify tests for versions 4 and 7 and for reading the time
+- [x] 2.8 UUID Generator; verify tests for versions 4 and 7 and for reading the time
 - [ ] 2.9 Timestamp Converter; verify tests for units, time zones and impossible dates
 - [ ] 2.10 Cron Explainer; verify tests for descriptions and next runs, including impossible schedules
 - [ ] 2.11 User-Agent Parser; verify tests with real user agents
