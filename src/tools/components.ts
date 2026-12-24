@@ -97,6 +97,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "online-shop-checklist": dynamic(() => import("./online-shop-checklist/online-shop-checklist").then((m) => m.OnlineShopChecklist)),
   "pdf-metadata": dynamic(() => import("./pdf-metadata/pdf-metadata").then((m) => m.PdfMetadata)),
   "office-metadata": dynamic(() => import("./office-metadata/office-metadata").then((m) => m.OfficeMetadata)),
+  "file-checksum": dynamic(() => import("./file-checksum/file-checksum").then((m) => m.FileChecksum)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
