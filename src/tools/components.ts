@@ -81,6 +81,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "link-preview": dynamic(() => import("./link-preview/link-preview").then((m) => m.LinkPreview)),
   "cookie-checker": dynamic(() => import("./cookie-checker/cookie-checker").then((m) => m.CookieChecker)),
   "hsts-checker": dynamic(() => import("./hsts-checker/hsts-checker").then((m) => m.HstsChecker)),
+  "compression-checker": dynamic(() => import("./compression-checker/compression-checker").then((m) => m.CompressionChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
