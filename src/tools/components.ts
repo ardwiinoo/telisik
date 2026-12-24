@@ -38,4 +38,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "url-defanger": dynamic(() => import("./url-defanger/url-defanger").then((m) => m.UrlDefanger)),
   "log-extractor": dynamic(() => import("./log-extractor/log-extractor").then((m) => m.LogExtractor)),
   "json-formatter": dynamic(() => import("./json-formatter/json-formatter").then((m) => m.JsonFormatter)),
+  "xml-formatter": dynamic(() => import("./xml-formatter/xml-formatter").then((m) => m.XmlFormatter)),
 };
