@@ -17,7 +17,7 @@
 - [x] 2.7 DNSSEC Checker; verify against a valid, an unsigned and a broken domain
 - [x] 2.8 Domain Age; verify tests for new, old and unknown dates
 - [x] 2.9 Domain Availability; verify tests for taken, free and unknown
-- [ ] 2.10 Punycode Converter; verify tests in both directions
+- [x] 2.10 Punycode Converter; verify tests in both directions
 
 ## 3. Email tools (one commit each)
 
