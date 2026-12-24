@@ -21,4 +21,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "short-link-expander": dynamic(() => import("./short-link-expander/short-link-expander").then((m) => m.ShortLinkExpander)),
   "security-headers": dynamic(() => import("./security-headers/security-headers").then((m) => m.SecurityHeaders)),
   "tech-detector": dynamic(() => import("./tech-detector/tech-detector").then((m) => m.TechDetector)),
+  "web-archive": dynamic(() => import("./web-archive/web-archive").then((m) => m.WebArchive)),
 };

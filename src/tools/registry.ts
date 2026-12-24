@@ -45,7 +45,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "short-link-expander", name: "Short Link Expander", summary: "See where a short link leads before opening it.", category: "Anti-fraud", accepts: ["url"], runsIn: "server", service: null, available: true },
   { slug: "security-headers", name: "Security Headers", summary: "Check which browser protections a website turns on.", category: "Website", accepts: ["url", "domain"], runsIn: "server", service: null, available: true },
   { slug: "tech-detector", name: "Tech Detector", summary: "Identify the software a website is built with.", category: "Website", accepts: ["url", "domain"], runsIn: "server", service: null, available: true },
-  { slug: "web-archive", name: "Web Archive", summary: "Find older copies of a web page.", category: "Website", accepts: ["url", "domain"], runsIn: "server", service: "Wayback Machine", available: false },
+  { slug: "web-archive", name: "Web Archive", summary: "Find older copies of a web page.", category: "Website", accepts: ["url", "domain"], runsIn: "server", service: "Wayback Machine", available: true },
   { slug: "username-checker", name: "Username Checker", summary: "See which sites have an account with a given username.", category: "Username", accepts: ["username"], runsIn: "server", service: "Many sites", available: false },
   { slug: "password-breach-check", name: "Password Breach Check", summary: "Check whether a password has appeared in a data breach.", category: "Account", accepts: [], runsIn: "browser", service: "Pwned Passwords", available: true },
   { slug: "password-generator", name: "Password Generator", summary: "Create a strong random password.", category: "Account", accepts: [], runsIn: "browser", service: null, available: true },
