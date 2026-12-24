@@ -35,6 +35,7 @@ Out of scope: status badges, `/status` and Username Checker (the next change).
 ### Modified Capabilities
 
 - `rate-limiting`: limits for the new tools, and long waits shown in minutes.
+- `tool-catalog`: URL Scanner waits for confirmation instead of running at once.
 - `platform-operations`: optional configuration, and "Not configured".
 
 ## Impact
