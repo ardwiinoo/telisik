@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Footnote, Notice, ResultSection, RowList } from "@/components/result";
 import { ServerTool } from "@/components/server-tool";
 import { INVALID_DOMAIN, parseDomain } from "@/lib/domain";
+import { toolHref } from "@/tools/registry";
 import type { Dmarc, EmailAuthResult, Mail, Spf, SpfAll, Verdict } from "./types";
 
 const VERDICTS: Record<Verdict, { tone: "danger" | "accent" | "neutral"; title: string; text: string }> = {
@@ -45,7 +47,10 @@ export function EmailAuthChecker() {
             <SpfSection spf={result.spf} />
             <MailSection mail={result.mail} />
             <Footnote checkedAt={result.checkedAt}>
-              DKIM is not checked. It needs a selector, which is in the DKIM-Signature header of a real email from this domain.
+              DKIM is not checked here, because it needs a selector.{" "}
+              <Link href={toolHref("dkim-checker", result.domain)} className="text-foreground underline underline-offset-4">
+                Check DKIM
+              </Link>
             </Footnote>
           </>
         )

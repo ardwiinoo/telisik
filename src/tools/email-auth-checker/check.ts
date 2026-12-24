@@ -1,4 +1,5 @@
 import { getDomain } from "tldts";
+import { readTags } from "@/lib/tags";
 import { ToolError } from "@/lib/tool-error";
 import { queryDns, type DnsOutcome } from "@/tools/dns-lookup/doh";
 import type { Dmarc, EmailAuthResult, Mail, Policy, Spf, SpfAll, Verdict } from "./types";
@@ -85,10 +86,7 @@ export function readDmarc(txt: string[] | null, inheritedFrom?: string): Dmarc {
   if (records.length > 1)
     return { ...base, status: "several", problems: ["Only one DMARC record is allowed. With more than one, receivers ignore them all."] };
 
-  const tags = new Map(records[0].split(";").map((tag) => {
-    const [name, ...value] = tag.split("=");
-    return [name.trim().toLowerCase(), value.join("=").trim()];
-  }));
+  const tags = readTags(records[0]);
   const asked = ((inheritedFrom && tags.get("sp")) || tags.get("p"))?.toLowerCase();
   const policy = ["none", "quarantine", "reject"].includes(asked ?? "") ? (asked as Policy) : null;
   const percent = /^\d{1,3}$/.test(tags.get("pct") ?? "") ? Math.min(100, Number(tags.get("pct"))) : 100;
@@ -119,26 +117,26 @@ function readMail(outcome: DnsOutcome): Mail {
   return { status: "found", servers: servers.sort((a, b) => priority(a) - priority(b)) };
 }
 
-export async function checkEmailAuth(domain: string, ask: Ask = askCloudflare()): Promise<EmailAuthResult> {
+/** The DMARC record of a name, or the one it inherits from its registered domain. */
+export async function findDmarc(domain: string, ask: Ask): Promise<Dmarc> {
   const parent = getDomain(domain);
-  const [txt, mx, own, parents] = await Promise.all([
-    ask(domain, "TXT"),
-    ask(domain, "MX"),
-    ask(`_dmarc.${domain}`, "TXT"),
-    parent && parent !== domain ? ask(`_dmarc.${parent}`, "TXT") : null,
-  ]);
+  const [own, parents] = await Promise.all([ask(`_dmarc.${domain}`, "TXT"), parent && parent !== domain ? ask(`_dmarc.${parent}`, "TXT") : null]);
+  const dmarc = readDmarc(values(own));
+  return dmarc.status === "missing" && parents ? readDmarc(values(parents), parent!) : dmarc;
+}
+
+export async function checkEmailAuth(domain: string, ask: Ask = askCloudflare()): Promise<EmailAuthResult> {
+  const [txt, mx, dmarc] = await Promise.all([ask(domain, "TXT"), ask(domain, "MX"), findDmarc(domain, ask)]);
   const checkedAt = new Date().toISOString();
   if ([txt, mx].some((outcome) => "missing" in outcome && outcome.missing)) return { status: "not_found", domain, checkedAt };
-  if ([txt, mx, own].every((outcome) => "failure" in outcome))
+  if ("failure" in txt && "failure" in mx && dmarc.status === "failed")
     throw new ToolError(502, "upstream_error", "The DNS service is having problems. Try again in a moment.");
 
-  let dmarc = readDmarc(values(own));
-  if (dmarc.status === "missing" && parents) dmarc = { ...readDmarc(values(parents), parent!) };
   const spf = await checkSpf(values(txt), ask);
   return { status: "checked", domain, checkedAt, verdict: judge(dmarc), spf, dmarc, mail: readMail(mx) };
 }
 
-function askCloudflare(): Ask {
+export function askCloudflare(fetcher: typeof fetch = fetch): Ask {
   const signal = AbortSignal.timeout(TIMEOUT_MS);
-  return (name, type) => queryDns(name, type, signal);
+  return (name, type) => queryDns(name, type, signal, fetcher);
 }
