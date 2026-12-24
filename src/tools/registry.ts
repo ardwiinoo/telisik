@@ -89,6 +89,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "mx-lookup", name: "MX Lookup", summary: "See which servers receive the email of a domain.", category: "Domain", alsoKnownAs: "cek server email surat", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
   { slug: "txt-lookup", name: "TXT Lookup", summary: "Read the TXT records of a domain and what they are for.", category: "Domain", alsoKnownAs: "verifikasi domain catatan teks", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
   { slug: "ns-lookup", name: "NS Lookup", summary: "See which name servers run a domain, and whether they exist.", category: "Domain", alsoKnownAs: "cek nameserver nslookup", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
+  { slug: "caa-lookup", name: "CAA Lookup", summary: "See who may make certificates for a domain.", category: "Domain", alsoKnownAs: "izin penerbit sertifikat ssl", accepts: ["domain"], runsIn: "server", service: "Cloudflare DoH", available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
