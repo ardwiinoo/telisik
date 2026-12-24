@@ -23,7 +23,7 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Run lint, typecheck, tests and build; verify all pass
-- [ ] 3.2 Check every tool at 360 px and on desktop, by keyboard, with an accessibility scan; verify no sideways scrolling, console errors or violations
-- [ ] 3.3 Try localhost, private addresses and redirects to them against the running app; verify all are refused and no input is in the logs
-- [ ] 3.4 Build the production image and run it with the server's restrictions; verify it is healthy, the migration ran and no key is in the image
+- [x] 3.1 Run lint, typecheck, tests and build; verify all pass
+- [x] 3.2 Check every tool at 360 px and on desktop, by keyboard, with an accessibility scan; verify no sideways scrolling, console errors or violations
+- [x] 3.3 Try localhost, private addresses and redirects to them against the running app; verify all are refused and no input is in the logs
+- [x] 3.4 Build the production image and run it with the server's restrictions; verify it is healthy, the migration ran and no key is in the image

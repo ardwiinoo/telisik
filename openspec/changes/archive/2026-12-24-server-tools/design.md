@@ -55,7 +55,7 @@ crt.sh is often overloaded and answers 502, 429 or 404. One retry and a 24 hour 
 WebCrypto needs the whole file in memory, so files are limited to 256 MB. Users can paste a hash for larger ones.
 
 ### Own signature list for Tech Detector
-The well-known open lists are under GPL or no longer maintained in the open. About 40 signatures of common products, each with the evidence shown, are enough to be useful and easy to check.
+The well-known open lists are under GPL or no longer maintained in the open. About 50 signatures of common products, each with the evidence shown, are enough to be useful and easy to check.
 
 ### Missing keys
 Pages are built without secrets, so whether a key exists is only known at run time. `/api/services` tells the page which tools are not configured, and the tool's own endpoint answers 503 `not_configured`. The startup log names the missing variables.
