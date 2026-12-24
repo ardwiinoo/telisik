@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { ExportJsonButton } from "@/components/export-json-button";
 import { ExampleButton, Notice, ResultSection, ValueList } from "@/components/result";
 import { Button } from "@/components/ui/button";
+import { saveFile, withoutEnding } from "@/lib/save-file";
 import { readMetadata, type Metadata } from "./read";
 import { DamagedPhotoError, detectFormat, stripMetadata, type PhotoFormat } from "./strip";
 
@@ -147,12 +148,7 @@ function CleanCopy({ photo: { name, format, bytes } }: { photo: Photo }) {
       if (!(error instanceof DamagedPhotoError)) throw error;
       return setFailed(true);
     }
-    const url = URL.createObjectURL(new Blob([clean], { type: `image/${format}` }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${name.replace(/\.[^.]*$/, "")}-clean.${format === "jpeg" ? "jpg" : format}`;
-    link.click();
-    URL.revokeObjectURL(url);
+    saveFile(new Blob([clean], { type: `image/${format}` }), `${withoutEnding(name)}-clean.${format === "jpeg" ? "jpg" : format}`);
   }
 
   return (

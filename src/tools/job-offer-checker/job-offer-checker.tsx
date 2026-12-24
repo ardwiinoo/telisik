@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { CopyButton } from "@/components/copy-button";
-import { ExampleButton, ExternalLink, Footnote, Notice, ResultSection } from "@/components/result";
+import { ExampleButton, ExternalLink, Footnote, ResultSection } from "@/components/result";
 import { ToolOutput, useToolRun } from "@/components/server-tool";
+import { RiskNotice, SignList } from "@/components/sign-list";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,7 +16,7 @@ import { ageText, type WhoisResult } from "@/tools/whois/types";
 import { findAddresses } from "./address-rules";
 import { checkOffer } from "./check";
 import { EXAMPLE } from "./example";
-import type { DomainAge, Offer, OfferResult, Risk, Sign } from "./types";
+import type { DomainAge, Offer, OfferResult } from "./types";
 
 const EMPTY: Offer = { text: "", link: "", email: "", company: "", address: "" };
 const MAX_TEXT = 50_000;
@@ -146,16 +147,8 @@ export function JobOfferChecker() {
       >
         {(result) => (
           <>
-            <RiskNotice risk={result.risk} />
-            {result.signs.length > 0 && (
-              <ResultSection title="Why">
-                <ul className="divide-y border-y">
-                  {result.signs.map((sign) => (
-                    <SignRow key={sign.id} sign={sign} />
-                  ))}
-                </ul>
-              </ResultSection>
-            )}
+            <RiskNotice risk={result.risk} advice={ADVICE} />
+            <SignList signs={result.signs} quote={(sign, text) => (sign.id === "short-link" ? <ShortLink link={text} /> : text)} />
             {result.domains.length > 0 && <Domains domains={result.domains} />}
             <ManualChecks company={offer.company.trim()} address={offer.address.trim()} />
             <Footnote>This goes by fixed rules, which miss new tricks and sometimes flag honest offers. You decide.</Footnote>
@@ -166,39 +159,17 @@ export function JobOfferChecker() {
   );
 }
 
-const RISKS: Record<Risk, { tone: "danger" | "accent" | "neutral"; title: string; text: string }> = {
-  high: { tone: "danger", title: "High risk", text: "Do not pay, install anything or send your ID card, bank details or codes until you have confirmed the job through the company's official contacts." },
-  medium: { tone: "accent", title: "Medium risk", text: "Some things need an explanation. Do the checks below before you share personal data." },
-  low: { tone: "neutral", title: "Low risk", text: "Little or nothing suspicious was found. That does not prove the offer is real, so still do the checks below." },
+const ADVICE = {
+  high: "Do not pay, install anything or send your ID card, bank details or codes until you have confirmed the job through the company's official contacts.",
+  medium: "Some things need an explanation. Do the checks below before you share personal data.",
+  low: "Little or nothing suspicious was found. That does not prove the offer is real, so still do the checks below.",
 };
 
-function RiskNotice({ risk }: { risk: Risk }) {
-  const { tone, title, text } = RISKS[risk];
-  return (
-    <Notice tone={tone} title={title}>
-      {text}
-    </Notice>
-  );
-}
-
-const STRENGTH = { strong: "Strong sign", medium: "Medium sign", weak: "Weak sign" };
-
-function SignRow({ sign }: { sign: Sign }) {
-  return (
-    <li className="py-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h3 className="font-medium">{sign.title}</h3>
-        <span className={`text-sm ${sign.strength === "strong" ? "text-destructive" : "text-muted-foreground"}`}>{STRENGTH[sign.strength]}</span>
-      </div>
-      <p className="mt-1 text-sm text-muted-foreground">{sign.detail}</p>
-      {sign.quotes.map((quote) => (
-        <p key={quote} className="mt-1 font-mono text-sm wrap-anywhere">
-          {sign.id === "short-link" ? <Link href={toolHref("short-link-expander", quote)} className="text-foreground underline underline-offset-4">{quote}</Link> : quote}
-        </p>
-      ))}
-    </li>
-  );
-}
+const ShortLink = ({ link }: { link: string }) => (
+  <Link href={toolHref("short-link-expander", link)} className="text-foreground underline underline-offset-4">
+    {link}
+  </Link>
+);
 
 function describeAge(age: DomainAge): string {
   if (!age.known) return `Not checked. ${age.reason}`;

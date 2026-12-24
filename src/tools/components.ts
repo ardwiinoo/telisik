@@ -90,6 +90,23 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "cidr-converter": dynamic(() => import("./cidr-converter/cidr-converter").then((m) => m.CidrConverter)),
   "ipv4-to-ipv6": dynamic(() => import("./ipv4-to-ipv6/ipv4-to-ipv6").then((m) => m.Ipv4ToIpv6)),
   "mac-vendor": dynamic(() => import("./mac-vendor/mac-vendor").then((m) => m.MacVendor)),
+  "lookalike-domains": dynamic(() => import("./lookalike-domains/lookalike-domains").then((m) => m.LookalikeDomains)),
+  "qr-code-reader": dynamic(() => import("./qr-code-reader/qr-code-reader").then((m) => m.QrCodeReader)),
+  "scam-chat-checker": dynamic(() => import("./scam-chat-checker/scam-chat-checker").then((m) => m.ScamChatChecker)),
+  "phishing-quiz": dynamic(() => import("./phishing-quiz/phishing-quiz").then((m) => m.PhishingQuiz)),
+  "online-shop-checklist": dynamic(() => import("./online-shop-checklist/online-shop-checklist").then((m) => m.OnlineShopChecklist)),
+  "pdf-metadata": dynamic(() => import("./pdf-metadata/pdf-metadata").then((m) => m.PdfMetadata)),
+  "office-metadata": dynamic(() => import("./office-metadata/office-metadata").then((m) => m.OfficeMetadata)),
+  "file-checksum": dynamic(() => import("./file-checksum/file-checksum").then((m) => m.FileChecksum)),
+  "file-type-checker": dynamic(() => import("./file-type-checker/file-type-checker").then((m) => m.FileTypeChecker)),
+  "passphrase-generator": dynamic(() => import("./passphrase-generator/passphrase-generator").then((m) => m.PassphraseGenerator)),
+  "password-strength": dynamic(() => import("./password-strength/password-strength").then((m) => m.PasswordStrength)),
+  "totp-codes": dynamic(() => import("./totp-codes/totp-codes").then((m) => m.TotpCodes)),
+  "image-redactor": dynamic(() => import("./image-redactor/image-redactor").then((m) => m.ImageRedactor)),
+  "image-compare": dynamic(() => import("./image-compare/image-compare").then((m) => m.ImageCompare)),
+  "error-level-analysis": dynamic(() => import("./error-level-analysis/error-level-analysis").then((m) => m.ErrorLevelAnalysis)),
+  "video-frames": dynamic(() => import("./video-frames/video-frames").then((m) => m.VideoFrames)),
+  "text-from-image": dynamic(() => import("./text-from-image/text-from-image").then((m) => m.TextFromImage)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */

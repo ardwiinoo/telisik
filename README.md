@@ -3,7 +3,7 @@
 Check before you trust: a set of OSINT and security tools for links, domains, files and accounts.
 No login. Recent results are cached for up to a day without any trace of who asked.
 
-100 tools are planned and added in waves. A listed tool that is not built yet says "Not available yet".
+It has 100 tools. Those that work on files, passwords or keys run in the browser and send nothing.
 Three tools need a free API key, see `.env.example`. Without it they say "Not configured".
 
 ## Run it locally
@@ -23,6 +23,7 @@ Open http://localhost:3000. Database migrations run when the server starts.
 |---|---|
 | `pnpm test` | Unit tests, plus rate limit and cache tests that need `pnpm db:up` |
 | `pnpm lint` and `pnpm typecheck` | Static checks |
+| `pnpm make:samples` | Make the example files that come from code, in `public/samples/` |
 | `pnpm db:generate` | Create a migration after changing `src/db/schema.ts` |
 | `pnpm db:down` | Stop the local database |
 
@@ -37,6 +38,8 @@ A tool that turns text into text needs only a function and its test. Pass the fu
 
 A tool that explains one kind of DNS record needs only a function too. Pass it to `recordTool` from `src/components/record-tool.tsx`, as `src/tools/mx-lookup/` does. Most other server tools answer with a `Report` from `src/lib/report.ts`: a conclusion, facts, lists and advice. Pass their slug and input to `reportTool` from `src/components/report-tool.tsx`, as `src/tools/ssl-checker/` does. Test them with `fakeSite` or `fakeDns` instead of the network. A server tool that finds its results one by one returns `streamLines`, as `src/tools/username-checker/` does.
 
+A tool that reads one file needs only a function that returns a `Report`. Pass it to `fileReportTool` from `src/components/file-report-tool.tsx`, as `src/tools/pdf-metadata/` does. Tools with their own page for a file use `FileField` and `useOpenedFile` from `src/components/file-field.tsx`. Put an example file in `public/samples/`, without real people, numbers or addresses.
+
 Rules for every tool:
 
 - Never log what the user typed, and never put it in a path or query string. Pass it in the URL fragment or a POST body.
@@ -47,6 +50,10 @@ Rules for every tool:
 
 VirusTotal's public API and Shodan InternetDB are for non-commercial use only.
 
+## Text recognition
+
+Text from Image uses [Tesseract.js](https://github.com/naptha/tesseract.js) (Apache 2.0) from this site itself. `scripts/copy-ocr.mjs` copies its files from `node_modules` to `public/ocr/`, which is not in git, before `pnpm dev` and `pnpm build`. Only the files in that folder may run WebAssembly, see `next.config.ts`.
+
 ## Update the lists
 
 Three tools depend on a list in this repository. Update them now and then, and look at the changes before you commit.
@@ -54,6 +61,8 @@ Three tools depend on a list in this repository. Update them now and then, and l
 - `pnpm check:username-sites` asks every site of the Username Checker for an account that exists and for two names that nobody has, and reports the sites that changed. It takes about a minute. Run it a second time before you add `--remove`, because sites can be slow for a moment. The list is adapted from [WhatsMyName](https://github.com/WebBreacher/WhatsMyName) and is licensed under CC BY-SA 4.0, unlike the code around it.
 - `pnpm update:disposable-domains` downloads the newest [list of disposable email domains](https://github.com/disposable-email-domains/disposable-email-domains) (CC0).
 - `pnpm update:mac-vendors` downloads the newest [registry of MAC address blocks](https://standards-oui.ieee.org/) from IEEE.
+
+The words of the Passphrase Generator do not need updates. They are the [large list of the Electronic Frontier Foundation](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) (CC BY 3.0 US) and an [Indonesian list by azophy](https://github.com/azophy/id-wordlist) (CC BY 4.0), without short and unpleasant words. The official addresses in `src/tools/lookalike-domains/brands.ts` do change: check them when a bank or shop moves.
 
 ## Deploy
 

@@ -10,6 +10,9 @@
 next-env.d.ts
 *.tsbuildinfo
 
+# copied from packages by scripts/copy-ocr.mjs
+/public/ocr/
+
 # env files
 .env*
 !.env.example

@@ -2,6 +2,7 @@
 
 import { DownloadIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { saveFile } from "@/lib/save-file";
 
 type Props = { filename: string } & (
   | { data: unknown; json?: never }
@@ -10,15 +11,7 @@ type Props = { filename: string } & (
 );
 
 export function ExportJsonButton({ data, json, filename }: Props) {
-  function download() {
-    const blob = new Blob([json ?? JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    link.click();
-    URL.revokeObjectURL(url);
-  }
+  const download = () => saveFile(new Blob([json ?? JSON.stringify(data, null, 2)], { type: "application/json" }), filename);
 
   return (
     <Button variant="outline" size="sm" onClick={download}>

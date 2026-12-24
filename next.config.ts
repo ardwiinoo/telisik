@@ -10,6 +10,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
+  // Videos that the visitor chose, for Video Frames.
+  "media-src 'self' blob:",
   // Password Breach Check calls this API from the browser. Every page needs it, because
   // moving between pages keeps the policy of the first page loaded.
   "connect-src 'self' https://api.pwnedpasswords.com",
@@ -18,6 +20,9 @@ const csp = [
   "form-action 'self'",
   "frame-ancestors 'none'",
 ].join("; ");
+// A worker follows the policy sent with its own file. Text recognition is WebAssembly, which stays
+// forbidden everywhere else.
+const ocrCsp = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -38,6 +43,11 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: [{ key: "Content-Security-Policy", value: csp }],
+      },
+      // Later rules win.
+      {
+        source: "/ocr/(.*)",
+        headers: [{ key: "Content-Security-Policy", value: ocrCsp }],
       },
     ];
   },
