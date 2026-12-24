@@ -83,6 +83,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "cron-explainer", name: "Cron Explainer", summary: "Read a cron schedule in words, with its next runs.", category: "Developer", alsoKnownAs: "jadwal cron crontab", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "user-agent-parser", name: "User-Agent Parser", summary: "Find out which browser and system a user agent claims.", category: "Developer", alsoKnownAs: "baca user agent peramban", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "chmod-calculator", name: "Chmod Calculator", summary: "Work out the permissions of a file on Linux or macOS.", category: "Developer", alsoKnownAs: "hitung izin berkas hak akses", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "bcrypt", name: "Bcrypt", summary: "Hash a password, or check one against a hash.", category: "Encoding", alsoKnownAs: "hash kata sandi", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

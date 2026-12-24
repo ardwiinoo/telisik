@@ -22,7 +22,7 @@
 
 ## 3. Passwords and secrets
 
-- [ ] 3.1 Bcrypt; verify tests for hashing, checking and passwords over 72 bytes
+- [x] 3.1 Bcrypt; verify tests for hashing, checking and passwords over 72 bytes
 - [ ] 3.2 AES Encryption; verify tests for a round trip, a wrong password and changed data
 
 ## 4. Integration
