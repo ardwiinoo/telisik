@@ -108,6 +108,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "redirect-checker", name: "Redirect Checker", summary: "Follow the redirects of a page and find mistakes in them.", category: "Website", alsoKnownAs: "rantai pengalihan redirect chain 301 302 www", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
   { slug: "ssl-checker", name: "SSL Checker", summary: "Check the certificate of a website and when it expires.", category: "Website", alsoKnownAs: "cek sertifikat ssl tls https kedaluwarsa", accepts: ["domain"], narrow: true, runsIn: "server", service: null, available: true },
   { slug: "robots-txt-checker", name: "Robots.txt Checker", summary: "See which search engines and AI crawlers may visit a page.", category: "Website", alsoKnownAs: "cek robots txt crawler perayap", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
+  { slug: "sitemap-checker", name: "Sitemap Checker", summary: "Find the sitemap of a website, count its pages and spot mistakes.", category: "Website", alsoKnownAs: "cek peta situs sitemap xml", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
