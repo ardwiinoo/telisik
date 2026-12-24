@@ -46,7 +46,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "web-archive", name: "Web Archive", summary: "Find older copies of a web page.", category: "Website", accepts: ["url", "domain"], runsIn: "server", service: "Wayback Machine", available: false },
   { slug: "username-checker", name: "Username Checker", summary: "See which sites have an account with a given username.", category: "Username", accepts: ["username"], runsIn: "server", service: "Many sites", available: false },
   { slug: "password-breach-check", name: "Password Breach Check", summary: "Check whether a password has appeared in a data breach.", category: "Account", accepts: [], runsIn: "browser", service: "Pwned Passwords", available: true },
-  { slug: "password-generator", name: "Password Generator", summary: "Create a strong random password.", category: "Account", accepts: [], runsIn: "browser", service: null, available: false },
+  { slug: "password-generator", name: "Password Generator", summary: "Create a strong random password.", category: "Account", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "exif-reader", name: "EXIF Reader & Remover", summary: "See and remove hidden data in a photo, such as its location.", category: "File", accepts: [], runsIn: "browser", service: null, available: false },
   { slug: "jwt-decoder", name: "JWT Decoder", summary: "Read the contents and expiry of a JSON Web Token.", category: "Developer", accepts: [], runsIn: "browser", service: null, available: false },
   { slug: "dork-builder", name: "Dork Builder", summary: "Build precise search engine queries.", category: "Research", accepts: [], runsIn: "browser", service: null, available: false },

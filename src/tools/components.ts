@@ -6,4 +6,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "dns-lookup": dynamic(() => import("./dns-lookup/dns-lookup").then((m) => m.DnsLookup)),
   "email-header-analyzer": dynamic(() => import("./email-header-analyzer/email-header-analyzer").then((m) => m.EmailHeaderAnalyzer)),
   "password-breach-check": dynamic(() => import("./password-breach-check/password-breach-check").then((m) => m.PasswordBreachCheck)),
+  "password-generator": dynamic(() => import("./password-generator/password-generator").then((m) => m.PasswordGenerator)),
 };
