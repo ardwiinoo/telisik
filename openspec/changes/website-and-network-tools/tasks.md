@@ -27,7 +27,7 @@
 - [x] 3.2 ASN Lookup; verify tests for IPv4, IPv6, AS numbers and unannounced addresses
 - [x] 3.3 Email Blocklist Checker; verify tests for listed, clean and dead lists
 - [x] 3.4 Subnet Calculator; verify tests for IPv4, IPv6, /31 and /32
-- [ ] 3.5 CIDR Converter; verify tests in both directions
+- [x] 3.5 CIDR Converter; verify tests in both directions
 - [ ] 3.6 IPv4 to IPv6; verify tests in both directions
 - [ ] 3.7 MAC Vendor; verify tests for the three block sizes and random addresses, and that nine digits at most are sent
 

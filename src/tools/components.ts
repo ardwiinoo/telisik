@@ -87,6 +87,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "asn-lookup": dynamic(() => import("./asn-lookup/asn-lookup").then((m) => m.AsnLookup)),
   "email-blocklist-checker": dynamic(() => import("./email-blocklist-checker/email-blocklist-checker").then((m) => m.EmailBlocklistChecker)),
   "subnet-calculator": dynamic(() => import("./subnet-calculator/subnet-calculator").then((m) => m.SubnetCalculator)),
+  "cidr-converter": dynamic(() => import("./cidr-converter/cidr-converter").then((m) => m.CidrConverter)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
