@@ -1,7 +1,7 @@
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
-import { DnsLookup } from "./dns-lookup/dns-lookup";
 
-/** Page component of every available tool, by slug. */
+/** Page component of every available tool, by slug. Each one is downloaded only on its own page. */
 export const TOOL_COMPONENTS: Record<string, ComponentType> = {
-  "dns-lookup": DnsLookup,
+  "dns-lookup": dynamic(() => import("./dns-lookup/dns-lookup").then((m) => m.DnsLookup)),
 };

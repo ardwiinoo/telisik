@@ -69,3 +69,12 @@ export function suggestTools({ kind, value, domain }: Detection): Suggestion[] {
 /** The input goes in the fragment, which browsers never send to the server. */
 export const toolHref = (slug: string, input?: string) =>
   `/tools/${slug}${input ? `#q=${encodeURIComponent(input)}` : ""}`;
+
+/** Tells visitors where their input goes. */
+export function processingNote({ runsIn, service }: ToolMeta): string {
+  if (runsIn === "server") return `Runs on Telisik's server${service ? ` and uses ${service}` : ""}.`;
+  if (runsIn === "both") return `Runs partly in your browser and partly on Telisik's server${service ? `, using ${service}` : ""}.`;
+  return service
+    ? `Runs in your browser and uses ${service}.`
+    : "Runs in your browser. Nothing you enter is sent anywhere.";
+}

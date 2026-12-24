@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TOOL_COMPONENTS } from "@/tools/components";
-import { findTool, TOOLS } from "@/tools/registry";
+import { findTool, processingNote, TOOLS } from "@/tools/registry";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,10 +23,8 @@ export default async function ToolPage({ params }: Props) {
   return (
     <>
       <h1 className="text-2xl font-semibold tracking-tight">{tool.name}</h1>
-      <p className="mt-1 mb-6 text-muted-foreground">
-        {tool.summary}
-        {tool.service && ` Uses ${tool.service}.`}
-      </p>
+      <p className="mt-1">{tool.summary}</p>
+      <p className="mt-1 mb-6 text-sm text-muted-foreground">{processingNote(tool)}</p>
       <ToolComponent />
     </>
   );
