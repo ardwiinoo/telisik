@@ -2,4 +2,5 @@ allowBuilds:
   esbuild: false
   exifreader: false
   sharp: false
+  tesseract.js: false
   unrs-resolver: false
