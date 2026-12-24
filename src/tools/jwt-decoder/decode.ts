@@ -1,3 +1,4 @@
+import { parseJson, writeJson } from "@/lib/json";
 export type TimeClaim = { name: "exp" | "nbf" | "iat"; label: string; time: Date | null };
 export type DecodedToken = {
   /** Formatted from the original text, so large numbers keep every digit. */
@@ -59,21 +60,4 @@ function decodePart(part: string): { text: string; json: Record<string, unknown>
 }
 
 /** Indents valid JSON without touching its values. */
-export function formatJson(json: string): string {
-  const tokens = json.match(/"(?:[^"\\]|\\.)*"|[{}[\],:]|[^\s{}[\],:"]+/g) ?? [];
-  let depth = 0;
-  let output = "";
-  const newline = () => `\n${"  ".repeat(depth)}`;
-  tokens.forEach((token, i) => {
-    if (token === "{" || token === "[") {
-      depth++;
-      output += token;
-      if (!/^[}\]]$/.test(tokens[i + 1])) output += newline();
-    } else if (token === "}" || token === "]") {
-      depth--;
-      output += /^[{[]$/.test(tokens[i - 1]) ? token : newline() + token;
-    } else if (token === ",") output += token + newline();
-    else output += token === ":" ? ": " : token;
-  });
-  return output;
-}
+export const formatJson = (json: string) => writeJson(parseJson(json), "  ");

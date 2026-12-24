@@ -7,7 +7,7 @@
 
 ## 2. Developer tools (one commit each)
 
-- [ ] 2.1 JSON Formatter; verify tests for long numbers, repeated keys and the position of errors
+- [x] 2.1 JSON Formatter; verify tests for long numbers, repeated keys and the position of errors
 - [ ] 2.2 XML Formatter; verify tests for mixed content, CDATA, comments and broken tags
 - [ ] 2.3 SQL Formatter; verify tests for each dialect and broken input
 - [ ] 2.4 YAML Converter; verify tests in both directions, several documents and alias bombs
