@@ -44,6 +44,7 @@ function Generator() {
   return (
     <>
       <form
+        noValidate
         onSubmit={(event) => {
           event.preventDefault();
           generate(version);

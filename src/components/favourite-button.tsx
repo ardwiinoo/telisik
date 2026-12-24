@@ -15,7 +15,7 @@ export function FavouriteButton({ slug, name, compact = false }: { slug: string;
       </Button>
     );
   return (
-    <Button variant="ghost" size="sm" aria-pressed={isFavourite} onClick={() => toggleFavourite(slug)} className="text-muted-foreground">
+    <Button variant="ghost" size="sm" aria-pressed={isFavourite} onClick={() => toggleFavourite(slug)} className="-mx-2.5 text-muted-foreground">
       {icon}
       Favourite
     </Button>

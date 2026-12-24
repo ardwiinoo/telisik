@@ -1,5 +1,9 @@
+"use client";
+
+// Has to be a client file: Next.js does not split code that a server component loads with dynamic().
+
 import dynamic from "next/dynamic";
-import type { ComponentType } from "react";
+import { createElement, type ComponentType } from "react";
 
 /** Page component of every available tool, by slug. Each one is downloaded only on its own page. */
 export const TOOL_COMPONENTS: Record<string, ComponentType> = {
@@ -52,3 +56,8 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "bcrypt": dynamic(() => import("./bcrypt/bcrypt").then((m) => m.Bcrypt)),
   "aes-encryption": dynamic(() => import("./aes-encryption/aes-encryption").then((m) => m.AesEncryption)),
 };
+
+/** The page of one tool. Only the code of that tool is downloaded. */
+export function ToolView({ slug }: { slug: string }) {
+  return createElement(TOOL_COMPONENTS[slug]);
+}
