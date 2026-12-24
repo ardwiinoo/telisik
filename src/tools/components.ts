@@ -98,6 +98,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "pdf-metadata": dynamic(() => import("./pdf-metadata/pdf-metadata").then((m) => m.PdfMetadata)),
   "office-metadata": dynamic(() => import("./office-metadata/office-metadata").then((m) => m.OfficeMetadata)),
   "file-checksum": dynamic(() => import("./file-checksum/file-checksum").then((m) => m.FileChecksum)),
+  "file-type-checker": dynamic(() => import("./file-type-checker/file-type-checker").then((m) => m.FileTypeChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
