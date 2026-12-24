@@ -11,7 +11,7 @@
 - [x] 2.1 Email Header Analyzer; verify tests for folding, encoded words, topmost authentication result, domain comparison, route order and delay, then the page in a browser
 - [x] 2.2 Password Breach Check; verify tests for the range request, padding and failures, then a real check of `password` whose only outside request is the 5 character range
 - [x] 2.3 Password Generator; verify tests for sets, lookalikes, length and even distribution, then the page in a browser
-- [ ] 2.4 EXIF Reader & Remover; verify tests that JPEG, PNG and WebP copies keep image data and orientation and hold no other metadata, that damaged files are refused, then identical pixels in a browser
+- [x] 2.4 EXIF Reader & Remover; verify tests that JPEG, PNG and WebP copies keep image data and orientation and hold no other metadata, that damaged files are refused, then identical pixels in a browser
 - [ ] 2.5 JWT Decoder; verify tests for UTF-8, large numbers, broken and encrypted tokens, validity times and `none`, then the page in a browser
 - [ ] 2.6 Dork Builder; verify tests for every field on both engines, then the page in a browser
 - [ ] 2.7 Lost Phone Guide with contacts confirmed on official sites; verify the steps, copying what remains, and that a reload clears progress
