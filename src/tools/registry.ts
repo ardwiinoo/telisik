@@ -125,6 +125,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "qr-code-reader", name: "QR Code Reader", summary: "See what a QR code holds before you open or pay it.", category: "Anti-fraud", alsoKnownAs: "baca pindai scan qr decoder qris palsu barcode", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "scam-chat-checker", name: "Scam Chat Checker", summary: "Find signs of a scam in a message.", category: "Anti-fraud", alsoKnownAs: "cek pola chat penipuan wa whatsapp sms otp undangan apk", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "phishing-quiz", name: "Phishing Quiz", summary: "Practise telling fake messages from real ones.", category: "Anti-fraud", alsoKnownAs: "kuis phishing latihan belajar penipuan", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "online-shop-checklist", name: "Online Shop Checklist", summary: "Check a shop step by step before you pay.", category: "Anti-fraud", alsoKnownAs: "checklist cek toko online olshop penipu rekening", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
