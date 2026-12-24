@@ -72,6 +72,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "dmarc-generator": dynamic(() => import("./dmarc-generator/dmarc-generator").then((m) => m.DmarcGenerator)),
   "disposable-email-checker": dynamic(() => import("./disposable-email-checker/disposable-email-checker").then((m) => m.DisposableEmailChecker)),
   "up-or-down": dynamic(() => import("./up-or-down/up-or-down").then((m) => m.UpOrDown)),
+  "response-time": dynamic(() => import("./response-time/response-time").then((m) => m.ResponseTime)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
