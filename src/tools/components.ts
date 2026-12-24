@@ -29,4 +29,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "hmac": dynamic(() => import("./hmac/hmac").then((m) => m.Hmac)),
   "base64": dynamic(() => import("./base64/base64").then((m) => m.Base64)),
   "base32": dynamic(() => import("./base32/base32").then((m) => m.Base32)),
+  "hex-binary": dynamic(() => import("./hex-binary/hex-binary").then((m) => m.HexBinary)),
 };

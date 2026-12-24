@@ -63,6 +63,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "hmac", name: "HMAC", summary: "Sign a message with a secret key.", category: "Encoding", alsoKnownAs: "tanda tangan webhook", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "base64", name: "Base64", summary: "Encode text as Base64, or decode it.", category: "Encoding", alsoKnownAs: "ubah encode decode", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "base32", name: "Base32", summary: "Encode text as Base32, or decode it.", category: "Encoding", alsoKnownAs: "ubah encode decode", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "hex-binary", name: "Hex & Binary", summary: "Convert text to hexadecimal and binary, and back.", category: "Encoding", alsoKnownAs: "heksadesimal biner", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
