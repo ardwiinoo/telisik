@@ -39,4 +39,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "log-extractor": dynamic(() => import("./log-extractor/log-extractor").then((m) => m.LogExtractor)),
   "json-formatter": dynamic(() => import("./json-formatter/json-formatter").then((m) => m.JsonFormatter)),
   "xml-formatter": dynamic(() => import("./xml-formatter/xml-formatter").then((m) => m.XmlFormatter)),
+  "sql-formatter": dynamic(() => import("./sql-formatter/sql-formatter").then((m) => m.SqlFormatter)),
 };

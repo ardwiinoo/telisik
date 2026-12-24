@@ -73,6 +73,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "log-extractor", name: "Log Extractor", summary: "Pull links, IP addresses and emails out of a log.", category: "Research", alsoKnownAs: "ekstrak url ip email dari log ioc", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "json-formatter", name: "JSON Formatter", summary: "Indent or minify JSON, and find mistakes in it.", category: "Developer", alsoKnownAs: "rapikan json validasi beautify", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "xml-formatter", name: "XML Formatter", summary: "Indent or minify XML, and find mistakes in it.", category: "Developer", alsoKnownAs: "rapikan xml validasi beautify", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "sql-formatter", name: "SQL Formatter", summary: "Lay out an SQL query so that it is easy to read.", category: "Developer", alsoKnownAs: "rapikan query database beautify", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
