@@ -2,16 +2,16 @@
 
 ## Purpose
 
-Helps users find the right one of Telisik's 20 tools, whether by browsing, searching, or pasting the data they want to check.
+Helps users find the right one of Telisik's tools, whether by browsing, searching, or pasting the data they want to check.
 
 ## Requirements
 
 ### Requirement: Catalog shows every tool
-The home page SHALL show all 20 tools, grouped by category, each with its name and a short description of what it does.
+The home page SHALL show every tool in the catalog, grouped by category, each with its name and a short description of what it does.
 
 #### Scenario: Opening the home page
 - **WHEN** a user opens the home page
-- **THEN** all 20 tools are visible under their categories
+- **THEN** all tools are visible under their categories
 
 ### Requirement: Unavailable tools are marked honestly
 The system SHALL mark tools that are not built yet with the text "Not available yet" and MUST NOT link to their pages.
@@ -108,3 +108,18 @@ Tools that run in the browser MUST NOT send files, passwords, tokens or email co
 #### Scenario: Form submitted before the page is ready
 - **WHEN** a form on a browser tool is submitted before its script has loaded
 - **THEN** the input does not appear in the page address
+
+### Requirement: Search and filter the catalog
+The home page SHALL offer a search field and a category filter that work together. Search SHALL match names, descriptions, categories and Indonesian names, whatever the order or case of the words. The number of matches SHALL be stated, also to screen readers.
+
+#### Scenario: Indonesian name
+- **WHEN** a user searches for `cek loker`
+- **THEN** Job Offer Checker is listed
+
+#### Scenario: Category
+- **WHEN** a user picks the category "Encoding"
+- **THEN** only tools in that category are listed
+
+#### Scenario: No match
+- **WHEN** nothing matches
+- **THEN** the page says so and offers to clear the search and filter
