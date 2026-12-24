@@ -71,6 +71,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "spf-generator": dynamic(() => import("./spf-generator/spf-generator").then((m) => m.SpfGenerator)),
   "dmarc-generator": dynamic(() => import("./dmarc-generator/dmarc-generator").then((m) => m.DmarcGenerator)),
   "disposable-email-checker": dynamic(() => import("./disposable-email-checker/disposable-email-checker").then((m) => m.DisposableEmailChecker)),
+  "up-or-down": dynamic(() => import("./up-or-down/up-or-down").then((m) => m.UpOrDown)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */

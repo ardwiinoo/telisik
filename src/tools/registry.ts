@@ -102,6 +102,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "spf-generator", name: "SPF Generator", summary: "Write an SPF record for your domain.", category: "Email", alsoKnownAs: "buat spf record email", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "dmarc-generator", name: "DMARC Generator", summary: "Write a DMARC record for your domain.", category: "Email", alsoKnownAs: "buat dmarc record email", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "disposable-email-checker", name: "Disposable Email Checker", summary: "Find out whether an address is from a throwaway email service.", category: "Email", alsoKnownAs: "email sekali pakai sementara temp mail", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "up-or-down", name: "Up or Down", summary: "Find out whether a website is down for everyone or just for you.", category: "Website", alsoKnownAs: "cek web down mati error tidak bisa dibuka uptime", accepts: ["url","domain"], narrow: true, runsIn: "server", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
