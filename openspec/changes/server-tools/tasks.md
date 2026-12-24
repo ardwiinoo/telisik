@@ -10,7 +10,7 @@
 ## 2. Tools (one commit each)
 
 - [x] 2.1 WHOIS / RDAP; verify tests for registry choice, subdomains, unknown domains and endings without RDAP, then real `.com` and `.id` domains
-- [ ] 2.2 Subdomain Finder; verify tests for wildcards, duplicates, foreign names and failures, then the real service or its failure message
+- [x] 2.2 Subdomain Finder; verify tests for wildcards, duplicates, foreign names and failures, then the real service or its failure message
 - [ ] 2.3 SPF/DMARC Checker; verify tests for missing, duplicate and weak records, the 10 lookup limit and inherited policy, then a real domain
 - [ ] 2.4 IP Info; verify tests for private addresses and unknown addresses, then `1.1.1.1`
 - [ ] 2.5 IP Reputation; verify tests against documented responses and the "Not configured" state
