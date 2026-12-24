@@ -71,10 +71,11 @@ function parseInput<Schema extends z.ZodType>(body: string, schema: Schema): z.o
   return result.data;
 }
 
-async function enforceLimit(
+/** Counts one use by this visitor and refuses it when there were too many. */
+export async function enforceLimit(
   request: Request,
   tool: { slug: string; limit: Limit },
-  consume: typeof consumeRateLimit,
+  consume = consumeRateLimit,
 ) {
   let result;
   try {

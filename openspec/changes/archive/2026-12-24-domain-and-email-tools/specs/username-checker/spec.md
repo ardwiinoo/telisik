@@ -39,11 +39,15 @@ The page SHALL state next to the results that accounts with the same username ca
 - **THEN** the warning is visible above the list
 
 ### Requirement: Protected against abuse
-The system SHALL limit this tool more strictly than any other and limit how many checks run at the same time. Usernames MUST NOT be stored in readable form or logged.
+The system SHALL limit how many checks a visitor can start and how many run at the same time. A check that is answered from a recent result, or refused because the system is busy, MUST NOT count as a started check. Usernames MUST NOT be stored in readable form or logged.
 
 #### Scenario: Too many checks
-- **WHEN** a user starts a sixth check within ten minutes
+- **WHEN** a user starts an eleventh check within ten minutes
 - **THEN** it is refused with the time to wait
+
+#### Scenario: Recent result
+- **WHEN** a user has started ten checks and asks for a username that was checked within the last hour
+- **THEN** the recent result is shown
 
 #### Scenario: Invalid username
 - **WHEN** a user enters text with a slash, a space or another character that usernames cannot have

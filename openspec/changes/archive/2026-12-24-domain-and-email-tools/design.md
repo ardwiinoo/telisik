@@ -36,7 +36,7 @@ Left out besides adult and dating sites: sites about health, politics, sexual or
 A `fetch` response that is read line by line needs no extra library and stops when the visitor leaves. `runTool` passes a stream through after the same checks. Caddy does not buffer (`flush_interval -1`).
 
 ### Load
-20 sites at a time, 8 seconds and 1 MB per site, two checks at once on the server, five checks per visitor in ten minutes. Statuses are cached for an hour under a hash of the name, without the name.
+20 sites at a time, 8 seconds and 1 MB per site, two checks at once on the server, ten checks per visitor in ten minutes. Recent results and refusals because the server is busy do not count, since they ask no site; all requests together are limited to 60 in ten minutes. Statuses are cached for an hour under a hash of the name, without the name.
 
 ### No disguise
 Requests identify themselves as an automated checker. Sites that refuse are shown as "could not be checked".
