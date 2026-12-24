@@ -76,6 +76,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "http-headers": dynamic(() => import("./http-headers/http-headers").then((m) => m.HttpHeaders)),
   "redirect-checker": dynamic(() => import("./redirect-checker/redirect-checker").then((m) => m.RedirectChecker)),
   "ssl-checker": dynamic(() => import("./ssl-checker/ssl-checker").then((m) => m.SslChecker)),
+  "robots-txt-checker": dynamic(() => import("./robots-txt-checker/robots-txt-checker").then((m) => m.RobotsTxtChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
