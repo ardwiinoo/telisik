@@ -13,7 +13,7 @@
 - [x] 2.3 TXT Lookup; verify tests for known and unknown purposes
 - [x] 2.4 NS Lookup; verify tests for name servers without address
 - [x] 2.5 CAA Lookup; verify tests for inheritance and `;`
-- [ ] 2.6 DNS Propagation; verify tests for order, differences and failing services
+- [x] 2.6 DNS Propagation; verify tests for order, differences and failing services
 - [ ] 2.7 DNSSEC Checker; verify against a valid, an unsigned and a broken domain
 - [ ] 2.8 Domain Age; verify tests for new, old and unknown dates
 - [ ] 2.9 Domain Availability; verify tests for taken, free and unknown
