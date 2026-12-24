@@ -117,6 +117,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "my-ip", name: "My IP", summary: "See the address that websites see when you visit.", category: "Network", alsoKnownAs: "ip saya alamat ip publik", accepts: [], runsIn: "server", service: null, available: true },
   { slug: "asn-lookup", name: "ASN Lookup", summary: "Find out which network an IP address belongs to.", category: "Network", alsoKnownAs: "cek asn penyedia internet isp jaringan pemilik ip", accepts: ["ip"], runsIn: "server", service: "Team Cymru, through Cloudflare DoH, and RIPEstat", available: true },
   { slug: "email-blocklist-checker", name: "Email Blocklist Checker", summary: "Check whether a mail server is on a spam list.", category: "Network", alsoKnownAs: "cek blacklist ip email daftar hitam rbl dnsbl", accepts: ["ip"], narrow: true, runsIn: "server", service: "ten blocklists, through Cloudflare DoH", available: true },
+  { slug: "subnet-calculator", name: "Subnet Calculator", summary: "Work out the addresses of a network, and split it.", category: "Network", alsoKnownAs: "kalkulator subnet mask netmask hitung", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
