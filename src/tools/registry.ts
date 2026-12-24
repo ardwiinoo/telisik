@@ -134,6 +134,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "password-strength", name: "Password Strength", summary: "See how long a password would stand up to guessing.", category: "Account", alsoKnownAs: "cek kekuatan password kata sandi kuat lemah", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "totp-codes", name: "TOTP Codes", summary: "Get the one-time codes for a two-step login key.", category: "Account", alsoKnownAs: "kode totp otp authenticator 2fa verifikasi dua langkah", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "image-redactor", name: "Image Redactor", summary: "Cover private parts of an image for good.", category: "File", alsoKnownAs: "sensor gambar foto ktp blur tutup", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "image-compare", name: "Image Compare", summary: "See whether two images are the same and where they differ.", category: "File", alsoKnownAs: "banding gambar foto perbedaan mirip", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

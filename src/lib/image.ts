@@ -24,6 +24,7 @@ export function drawOn(canvas: HTMLCanvasElement, image: CanvasImageSource, widt
   canvas.height = height;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new FileError("This browser cannot draw the image. Close other tabs, then try again.");
+  context.imageSmoothingQuality = "high";
   context.drawImage(image, 0, 0, width, height);
   return context;
 }
