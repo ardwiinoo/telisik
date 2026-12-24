@@ -8,7 +8,7 @@
 
 ## 2. Domain tools (one commit each)
 
-- [ ] 2.1 Reverse DNS; verify tests for IPv4, IPv6, confirmed and unconfirmed names
+- [x] 2.1 Reverse DNS; verify tests for IPv4, IPv6, confirmed and unconfirmed names
 - [ ] 2.2 MX Lookup; verify tests for order, providers and domains without mail
 - [ ] 2.3 TXT Lookup; verify tests for known and unknown purposes
 - [ ] 2.4 NS Lookup; verify tests for name servers without address

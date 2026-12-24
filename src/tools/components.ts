@@ -55,6 +55,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "chmod-calculator": dynamic(() => import("./chmod-calculator/chmod-calculator").then((m) => m.ChmodCalculator)),
   "bcrypt": dynamic(() => import("./bcrypt/bcrypt").then((m) => m.Bcrypt)),
   "aes-encryption": dynamic(() => import("./aes-encryption/aes-encryption").then((m) => m.AesEncryption)),
+  "reverse-dns": dynamic(() => import("./reverse-dns/reverse-dns").then((m) => m.ReverseDns)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
