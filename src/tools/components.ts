@@ -33,4 +33,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "url-encoder": dynamic(() => import("./url-encoder/url-encoder").then((m) => m.UrlEncoder)),
   "html-entities": dynamic(() => import("./html-entities/html-entities").then((m) => m.HtmlEntities)),
   "rot13": dynamic(() => import("./rot13/rot13").then((m) => m.Rot13)),
+  "morse-code": dynamic(() => import("./morse-code/morse-code").then((m) => m.MorseCode)),
 };
