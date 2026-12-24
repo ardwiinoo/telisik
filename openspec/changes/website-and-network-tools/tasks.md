@@ -19,7 +19,7 @@
 - [x] 2.9 Cookie Checker; verify tests for lifetimes, refused cookies and hidden values
 - [x] 2.10 HSTS Checker; verify tests for preload conditions
 - [x] 2.11 Compression Checker; verify tests for sizes and missing Vary
-- [ ] 2.12 Security.txt Checker; verify tests for required fields and expiry
+- [x] 2.12 Security.txt Checker; verify tests for required fields and expiry
 
 ## 3. Network tools (one commit each)
 

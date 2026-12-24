@@ -82,6 +82,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "cookie-checker": dynamic(() => import("./cookie-checker/cookie-checker").then((m) => m.CookieChecker)),
   "hsts-checker": dynamic(() => import("./hsts-checker/hsts-checker").then((m) => m.HstsChecker)),
   "compression-checker": dynamic(() => import("./compression-checker/compression-checker").then((m) => m.CompressionChecker)),
+  "security-txt-checker": dynamic(() => import("./security-txt-checker/security-txt-checker").then((m) => m.SecurityTxtChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
