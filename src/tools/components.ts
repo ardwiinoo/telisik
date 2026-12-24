@@ -41,4 +41,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "xml-formatter": dynamic(() => import("./xml-formatter/xml-formatter").then((m) => m.XmlFormatter)),
   "sql-formatter": dynamic(() => import("./sql-formatter/sql-formatter").then((m) => m.SqlFormatter)),
   "yaml-converter": dynamic(() => import("./yaml-converter/yaml-converter").then((m) => m.YamlConverter)),
+  "json-to-csv": dynamic(() => import("./json-to-csv/json-to-csv").then((m) => m.JsonToCsv)),
 };

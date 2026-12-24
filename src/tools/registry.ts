@@ -75,6 +75,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "xml-formatter", name: "XML Formatter", summary: "Indent or minify XML, and find mistakes in it.", category: "Developer", alsoKnownAs: "rapikan xml validasi beautify", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "sql-formatter", name: "SQL Formatter", summary: "Lay out an SQL query so that it is easy to read.", category: "Developer", alsoKnownAs: "rapikan query database beautify", accepts: [], runsIn: "browser", service: null, available: true },
   { slug: "yaml-converter", name: "YAML Converter", summary: "Convert YAML to JSON and back, or tidy it.", category: "Developer", alsoKnownAs: "ubah yml rapikan", accepts: [], runsIn: "browser", service: null, available: true },
+  { slug: "json-to-csv", name: "JSON to CSV", summary: "Turn a list in JSON into a table for a spreadsheet.", category: "Developer", alsoKnownAs: "ubah json tabel excel", accepts: [], runsIn: "browser", service: null, available: true },
 ];
 
 export const findTool = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
