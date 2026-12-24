@@ -25,4 +25,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "lookalike-characters": dynamic(() => import("./lookalike-characters/lookalike-characters").then((m) => m.LookalikeCharacters)),
   "job-offer-checker": dynamic(() => import("./job-offer-checker/job-offer-checker").then((m) => m.JobOfferChecker)),
   "tracking-link-cleaner": dynamic(() => import("./tracking-link-cleaner/tracking-link-cleaner").then((m) => m.TrackingLinkCleaner)),
+  "text-hash": dynamic(() => import("./text-hash/text-hash").then((m) => m.TextHash)),
 };
