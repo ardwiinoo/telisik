@@ -85,6 +85,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "security-txt-checker": dynamic(() => import("./security-txt-checker/security-txt-checker").then((m) => m.SecurityTxtChecker)),
   "my-ip": dynamic(() => import("./my-ip/my-ip").then((m) => m.MyIp)),
   "asn-lookup": dynamic(() => import("./asn-lookup/asn-lookup").then((m) => m.AsnLookup)),
+  "email-blocklist-checker": dynamic(() => import("./email-blocklist-checker/email-blocklist-checker").then((m) => m.EmailBlocklistChecker)),
 };
 
 /** The page of one tool. Only the code of that tool is downloaded. */
