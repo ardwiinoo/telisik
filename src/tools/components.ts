@@ -10,4 +10,5 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "exif-reader": dynamic(() => import("./exif-reader/exif-reader").then((m) => m.ExifReader)),
   "jwt-decoder": dynamic(() => import("./jwt-decoder/jwt-decoder").then((m) => m.JwtDecoder)),
   "dork-builder": dynamic(() => import("./dork-builder/dork-builder").then((m) => m.DorkBuilder)),
+  "lost-phone-guide": dynamic(() => import("./lost-phone-guide/lost-phone-guide").then((m) => m.LostPhoneGuide)),
 };
