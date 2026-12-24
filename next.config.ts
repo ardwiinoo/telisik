@@ -10,7 +10,9 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  // Password Breach Check calls this API from the browser. Every page needs it, because
+  // moving between pages keeps the policy of the first page loaded.
+  "connect-src 'self' https://api.pwnedpasswords.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
