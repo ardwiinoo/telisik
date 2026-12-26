@@ -3,7 +3,7 @@
 Check before you trust: a set of OSINT and security tools for links, domains, files and accounts.
 No login. Recent results are cached for up to a day without any trace of who asked.
 
-It has 101 tools. Those that work on files, passwords or keys run in the browser and send nothing.
+It has 102 tools. Those that work on files, passwords or keys run in the browser and send nothing.
 Three tools need a free API key, see `.env.example`. Without it they say "Not configured".
 
 ## Run it locally

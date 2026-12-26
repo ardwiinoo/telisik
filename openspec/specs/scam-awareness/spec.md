@@ -21,6 +21,14 @@ The system SHALL look for known scam patterns in an Indonesian or English messag
 - **WHEN** no pattern matches
 - **THEN** the page says that this does not prove the message is honest
 
+#### Scenario: Pressure to transfer
+- **WHEN** a message tells the reader to transfer money at once
+- **THEN** the pressure is a sign, and the sentence is quoted
+
+#### Scenario: Fee for a job
+- **WHEN** a message about a job asks for a fee, such as for a uniform
+- **THEN** the level is High risk
+
 ### Requirement: Phishing quiz
 The system SHALL show messages one at a time, let the user judge each as phishing or genuine, and explain the answer after each one. Companies and addresses MUST be invented.
 

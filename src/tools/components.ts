@@ -94,6 +94,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "qr-code-reader": dynamic(() => import("./qr-code-reader/qr-code-reader").then((m) => m.QrCodeReader)),
   "scam-chat-checker": dynamic(() => import("./scam-chat-checker/scam-chat-checker").then((m) => m.ScamChatChecker)),
   "social-account-checker": dynamic(() => import("./social-account-checker/social-account-checker").then((m) => m.SocialAccountChecker)),
+  "scam-number-checker": dynamic(() => import("./scam-number-checker/scam-number-checker").then((m) => m.ScamNumberChecker)),
   "phishing-quiz": dynamic(() => import("./phishing-quiz/phishing-quiz").then((m) => m.PhishingQuiz)),
   "online-shop-checklist": dynamic(() => import("./online-shop-checklist/online-shop-checklist").then((m) => m.OnlineShopChecklist)),
   "pdf-metadata": dynamic(() => import("./pdf-metadata/pdf-metadata").then((m) => m.PdfMetadata)),
