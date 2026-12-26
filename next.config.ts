@@ -15,6 +15,8 @@ const csp = [
   // Password Breach Check calls this API from the browser. Every page needs it, because
   // moving between pages keeps the policy of the first page loaded.
   "connect-src 'self' https://api.pwnedpasswords.com",
+  // The official profile embed in Social Account Checker. A frame cannot read the page around it.
+  "frame-src https://www.tiktok.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

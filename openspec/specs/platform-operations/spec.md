@@ -50,7 +50,7 @@ Application logs MUST NOT contain tool input, IP addresses or lookup results, in
 - **THEN** the log records the tool name and kind of failure without the text `secret-example.com`
 
 ### Requirement: Security headers
-Every page SHALL be sent with a Content-Security-Policy that limits scripts to the site itself, limits connections to the site itself and the Pwned Passwords API, limits videos to the site itself and files chosen by the user, and forbids embedding in other sites. WebAssembly MUST only be allowed for the text recognition worker, not for pages.
+Every page SHALL be sent with a Content-Security-Policy that limits scripts to the site itself, limits connections to the site itself and the Pwned Passwords API, limits videos to the site itself and files chosen by the user, limits frames to www.tiktok.com, and forbids embedding in other sites. WebAssembly MUST only be allowed for the text recognition worker, not for pages.
 
 #### Scenario: Inspecting headers
 - **WHEN** the home page is requested
@@ -63,6 +63,10 @@ Every page SHALL be sent with a Content-Security-Policy that limits scripts to t
 #### Scenario: WebAssembly
 - **WHEN** a page is requested
 - **THEN** its policy does not allow WebAssembly, while the policy of the files under `/ocr/` does
+
+#### Scenario: Script of a third party
+- **WHEN** a page tries to load a script from TikTok
+- **THEN** the browser blocks it
 
 ### Requirement: Automatic release from main
 A push to `main` SHALL run type checks and tests, build the image, and install it on the server. A new version that is not healthy MUST be replaced by the previous healthy version if there is one.

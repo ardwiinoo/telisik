@@ -3,7 +3,7 @@
 Check before you trust: a set of OSINT and security tools for links, domains, files and accounts.
 No login. Recent results are cached for up to a day without any trace of who asked.
 
-It has 100 tools. Those that work on files, passwords or keys run in the browser and send nothing.
+It has 101 tools. Those that work on files, passwords or keys run in the browser and send nothing.
 Three tools need a free API key, see `.env.example`. Without it they say "Not configured".
 
 ## Run it locally
@@ -46,10 +46,11 @@ A tool that judges a risk returns a `Judgement` from `src/lib/verdict.ts`: a lev
 
 Rules for every tool:
 
-- Never log what the user typed, and never put it in a path or query string. Pass it in the URL fragment or a POST body.
+- Never log what the user typed, and never put it in a path or query string. Pass it in the URL fragment or a POST body. A tool that promises to keep nothing, such as Social Account Checker, uses no fragment and no cache.
 - Files, passwords and tokens stay in the browser. Give their fields no `name`, so the browser cannot submit them.
 - Open an address that came from a user only with `safeFetch`. It refuses private networks, also behind redirects.
 - Ask fixed third parties with `askService`, and wrap slow or limited ones in `cached`.
+- Never load a script of a third party into a page. Show such content in a sandboxed frame, and only after the user asked for it, as `src/tools/social-account-checker/` does.
 - Throw `ToolError` with a message that tells the user what to do next.
 
 VirusTotal's public API and Shodan InternetDB are for non-commercial use only.
