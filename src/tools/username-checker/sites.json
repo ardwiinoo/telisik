@@ -2738,21 +2738,6 @@
    "known": "alice"
   },
   {
-   "name": "Poweredbygay.social (Mastodon)",
-   "category": "Social",
-   "check": "https://poweredbygay.social/api/v1/accounts/lookup?acct={account}",
-   "page": "https://poweredbygay.social/@{account}",
-   "found": {
-    "status": 200,
-    "text": "display_name"
-   },
-   "missing": {
-    "status": 404,
-    "text": "Record not found"
-   },
-   "known": "aggiepm"
-  },
-  {
    "name": "Pravda.me",
    "category": "Social",
    "check": "https://pravda.me/@{account}",

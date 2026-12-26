@@ -24,6 +24,7 @@ export const PROBES: Partial<Record<ServiceId, () => Promise<unknown>>> = {
   ripestat: json("RIPEstat", "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS3333"),
   hstspreload: json("hstspreload.org", "https://hstspreload.org/api/v2/status?domain=example.com"),
   wayback: json("The Wayback Machine", "https://web.archive.org/cdx/search/cdx?url=example.com&output=json&limit=1"),
+  tiktok: json("TikTok", "https://www.tiktok.com/oembed?url=https%3A%2F%2Fwww.tiktok.com%2F%40tiktok"),
   "pwned-passwords": async () => {
     // It answers in plain text. The five characters are the usual example, not a password of anyone.
     const response = await fetch("https://api.pwnedpasswords.com/range/21BD1", { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });

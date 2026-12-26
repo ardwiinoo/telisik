@@ -26,6 +26,7 @@ const LIST = [
   { id: "hstspreload", name: "hstspreload.org", tools: ["hsts-checker"] },
   { id: "wayback", name: "Wayback Machine", tools: ["web-archive"] },
   { id: "pwned-passwords", name: "Pwned Passwords", tools: ["password-breach-check"] },
+  { id: "tiktok", name: "TikTok", tools: ["social-account-checker"] },
   { id: "abuseipdb", name: "AbuseIPDB", hasQuota: true, tools: ["ip-reputation"] },
   { id: "urlscan", name: "urlscan.io", hasQuota: true, tools: ["url-scanner"] },
   { id: "virustotal", name: "VirusTotal", hasQuota: true, tools: ["file-hash-checker"] },

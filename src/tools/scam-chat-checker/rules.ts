@@ -1,5 +1,6 @@
 import { rate, splitSentences, strongestFirst, type Risk, type Sign } from "@/lib/signs";
 import { checkAddresses, findAddresses } from "@/tools/job-offer-checker/address-rules";
+import { checkText } from "@/tools/job-offer-checker/text-rules";
 import { findImitation } from "@/tools/lookalike-domains/brands";
 
 // Fixed rules for messages in Indonesian and English. The patterns run on one sentence at a time and
@@ -15,6 +16,11 @@ const SECRET = "(?:kode\\s+)?(?:otp|pin|cvv|cvc|m-?pin|token)\\b|kode\\s+(?:veri
 const GIVE = "kirim(?:kan)?|kirimin|sebut(?:kan)?|sebutin|beri(?:kan|tahu)?|kasih(?:kan)?|bagi(?:kan)?|infokan|masukkan|isi(?:kan)?|minta|teruskan|forward|send|share|give|tell|provide|enter|read out|need";
 const MONEY = "(?:rp\\.?\\s?\\d|idr\\s?\\d|\\$\\s?\\d|\\b\\d[\\d.,]*\\s?(?:rb|ribu|k|jt|juta)\\b|uang|dana|saldo|pulsa|money)";
 const PAY = "(?:transfer|tf|kirim|bayar(?:kan)?|setor|deposit|top ?up|isi|send|pay)";
+
+const PAY_VERB = "(?:di)?(?:transfer|bayar(?:kan)?|setor(?:kan)?)|tf|pembayaran|kirim(?:kan)?\\s+(?:uang|dana|saldo|rp)|pay|send (?:the )?money";
+const HURRY = "segera|secepatnya|cepetan|buruan|sekarang juga|sebelum (?:jam|pukul)|hari ini juga|immediately|right now|asap";
+/** A message that is about work, where a fee means something else than in a shop. */
+const ABOUT_WORK = /\b(?:loker|lowongan|pekerjaan|kerja|karyawan|pelamar|melamar|lamaran|interview|wawancara|hrd|rekrutmen|recruitment|job|vacancy|applicants?|hiring)\b/i;
 
 const RULES: Rule[] = [
   {
@@ -43,6 +49,19 @@ const RULES: Rule[] = [
     ],
   },
   {
+    id: "pay-now", strength: "medium", title: "Hurries you to pay",
+    detail: "Whoever hurries you does not want you to check. Wait, and ask the person or company through a number you already had.",
+    patterns: [
+      new RegExp(`\\b(?:${HURRY})\\b.{0,40}\\b(?:${PAY_VERB})\\b`, "i"),
+      new RegExp(`\\b(?:${PAY_VERB})\\b.{0,40}\\b(?:${HURRY})\\b`, "i"),
+      /\bcepat(?:an)?\s+(?:transfer|tf|bayar|kirim(?:kan)?\s+(?:uang|dana))\b/i,
+      /\b(?:transfer|tf|bayar|setor)\s+(?:dulu\s+)?sekarang\b/i,
+      /\b(?:harus|harap|wajib|must)\b.{0,20}\b(?:transfer|ditransfer|bayar|dibayar(?:kan)?|setor|pay|paid)\b.{0,30}\b(?:hari ini|today)\b/i,
+    ],
+    // Money that was already sent, or that someone else will send.
+    unless: /\b(?:sudah|udah|telah|already|(?:kami|saya|aku|we|i)(?:'ll| will| akan)?\s+(?:segera\s+)?(?:transfer|bayar|kirim|pay|send))\b/i,
+  },
+  {
     id: "investment", strength: "strong", title: "Promises a sure profit",
     detail: "Every investment can lose money. A promise of a fixed high return is how fake investments and money games begin. Check the company with the OJK.",
     patterns: [/\b(?:profit|untung|keuntungan|cuan|return|hasil|income)\b.{0,30}\b(?:pasti|dijamin|tanpa ri[sz]iko|guaranteed|risk[- ]free)\b/i, /\b(?:pasti|dijamin|guaranteed|risk[- ]free)\b.{0,20}\b(?:profit|untung|cuan|return)/i, /\b\d{1,3}\s?%\s*(?:per|\/|se)\s?(?:hari|minggu|day|week)\b/i, /\b(?:modal|deposit|invest\w*)\b.{0,40}\b(?:jadi|menjadi|dapat|become|get)\b.{0,20}\d.{0,40}\b(?:hari|jam|days?|hours?)\b/i],
@@ -56,7 +75,7 @@ const RULES: Rule[] = [
   {
     id: "prize", strength: "medium", title: "You won something",
     detail: "You cannot win a draw you did not enter. Look for the promotion on the official site of the company.",
-    patterns: [/\b(?:selamat|anda|kamu|nomor (?:anda|hp))\b.{0,60}\b(?:pemenang|memenangkan|menang|mendapat(?:kan)?|terpilih|berhak)\b.{0,60}\b(?:hadiah|undian|bonus|voucher|motor|mobil|uang|rp|saldo|giveaway)\b/i, /\b(?:congratulations|you(?:'ve| have)?)\b.{0,40}\b(?:won|been selected|winner)\b/i, /\bklaim\b.{0,20}\b(?:hadiah|bonus|saldo)\b/i],
+    patterns: [/\b(?:selamat|anda|kamu|nomor (?:anda|hp))\b.{0,60}\b(?:pemenang|memenangkan|menang|(?:men)?dapat(?:kan)?|terpilih|berhak)\b.{0,60}\b(?:hadiah|undian|bonus|voucher|motor|mobil|uang|rp|saldo|giveaway)\b/i, /\b(?:congratulations|you(?:'ve| have)?)\b.{0,40}\b(?:won|been selected|winner)\b/i, /\bklaim\b.{0,20}\b(?:hadiah|bonus|saldo)\b/i],
   },
   {
     id: "threat", strength: "medium", title: "Threatens or hurries you",
@@ -65,7 +84,7 @@ const RULES: Rule[] = [
       /\b(?:akun|rekening|kartu|nomor|account|card|paket|listrik)\b.{0,60}\b(?:diblokir|dibekukan|ditutup|dinonaktifkan|ditangguhkan|hangus|diputus|terblokir|blocked|suspended|closed|deactivated|locked)\b/i,
       /\b(?:dalam|within)\s+(?:waktu\s+)?(?:\d+\s?x\s?)?\d+\s?(?:jam|menit|hours?|minutes)\b/i,
       /\b(?:surat (?:penangkapan|panggilan)|terlibat (?:kasus|pencucian)|ditangkap|dipidana|arrest warrant|money laundering|legal action)\b/i,
-      /\b(?:sekarang juga|hari ini juga|segera (?:transfer|konfirmasi|klik|verifikasi|hubungi|bayar)|immediately|right now|act now|urgent)\b/i,
+      /\b(?:sekarang juga|hari ini juga|segera (?:konfirmasi|klik|verifikasi|hubungi)|immediately|right now|act now|urgent)\b/i,
     ],
   },
   {
@@ -137,6 +156,8 @@ export function checkChat(text: string): ChatResult {
     const { id, strength, title, detail } = rule;
     return quotes.length > 0 ? [{ id, strength, title, detail, quotes }] : [];
   });
+
+  if (ABOUT_WORK.test(text) && !signs.some(({ id }) => id === "advance-fee")) signs.push(...checkText(text).filter(({ id }) => id === "payment"));
 
   const addresses = findAddresses({ text, link: "", email: "" });
   for (const sign of checkAddresses({ ...addresses, emails: [] })) {
